@@ -74,12 +74,37 @@ try {
   await text("Oxford");
   await btn("Default").click();
   await btn("Reset").click();
+  const original = await editor.inputValue();
+  const speed = page.getByLabel("Replay speed");
+  const progress = page.getByRole("progressbar", { name: "Replay progress" });
+  assert.equal(await speed.inputValue(), "1");
   await btn("Replay stream").click();
   await btn("Stop").waitFor();
-  await btn("Replay stream").waitFor();
+  await progress.waitFor();
+  await btn("1W").waitFor();
+  const partial = await editor.inputValue();
+  assert.ok(original.startsWith(partial) && partial.length < original.length);
+  assert.equal(await btn("View statement").count(), 0);
+  await shot("streaming");
+  await speed.selectOption("2");
+  assert.ok((await editor.inputValue()).length >= partial.length);
+  await btn("Replay stream").waitFor({ timeout: 10000 });
+  assert.equal(await editor.inputValue(), original);
+  assert.equal(await progress.count(), 0);
   await btn("View statement").click();
   await page.getByText(/click · Button/).waitFor();
 
+  await options.selectOption("shipment");
+  const short = await editor.inputValue();
+  await speed.selectOption("0.5");
+  await btn("Replay stream").click();
+  await page.waitForFunction(
+    () => document.querySelector(".editor textarea").value.length >= 5,
+  );
+  await btn("Stop").click();
+  assert.equal(await editor.inputValue(), short);
+  assert.ok(await editor.isEditable());
+  await speed.selectOption("2");
   await options.selectOption("mixed");
   const stage = page.locator(".stage");
   await stage.getByRole("heading", { name: "Weekly sales" }).waitFor();
@@ -195,6 +220,7 @@ try {
       await page.locator(".stage img").first().waitFor();
   }
   await options.selectOption("counter");
+  assert.equal(await speed.count(), 0);
   await btn("Add one").click();
   await text("2");
   await editor.fill(

@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useLayoutEffect, useState, useRef } from "react";
 import {
   CodeXml,
   Monitor,
@@ -67,6 +67,7 @@ export default function Playground({
   answer?: EditorInput;
 }) {
   const highlight = useRef<HTMLPreElement>(null);
+  const editor = useRef<HTMLTextAreaElement>(null);
   const key =
     initial &&
     (Object.hasOwn(presets, initial) || Object.hasOwn(samples, initial))
@@ -76,8 +77,8 @@ export default function Playground({
   const [draft, edit] = useState(answer?.source ?? get(key).source),
     [view, setView] = useState("Desktop"),
     [theme, style] = useState("Default");
-  const [running, run] = useState(false),
-    [pos, position] = useState(0),
+  const [elapsed, seek] = useState<number | null>(null),
+    [speed, setSpeed] = useState(1),
     [revision, setRevision] = useState(0);
   const [mode, switchMode] = useState(
     (answer?.interactive ?? get(key).interactive) ? "Interactive" : "Display",
@@ -86,9 +87,17 @@ export default function Playground({
     [repairs, setRepairs] = useState<readonly Repair[]>([]),
     [code, commit] = useState(draft),
     [strict, toggle] = useState(false);
-  const displayed = running ? draft.slice(0, pos) : draft;
+  // Keep small examples readable and cap the wait for large pasted responses.
+  const duration = Math.min(14000, Math.max(2500, draft.length * 30));
+  const running = elapsed !== null;
+  const progress = (elapsed ?? duration) / duration;
+  const end = Math.floor(draft.length * progress);
+  // Never send half of a UTF-16 surrogate pair to the streaming parser.
+  const displayed = running
+    ? draft.slice(0, /[\uDC00-\uDFFF]/.test(draft.charAt(end)) ? end - 1 : end)
+    : draft;
   function clear() {
-    run(false);
+    seek(null);
     report("");
     setRepairs([]);
     setRevision((n) => n + 1);
@@ -104,16 +113,23 @@ export default function Playground({
   }
   useEffect(() => {
     if (!running) return;
-    if (pos >= draft.length) {
-      run(false);
-      return;
+    const tick = 50;
+    const timer = window.setInterval(() => {
+      seek((ms) => {
+        if (ms === null) return null;
+        const next = ms + tick * speed;
+        return next >= duration ? null : next;
+      });
+    }, tick);
+    return () => clearInterval(timer);
+  }, [running, duration, speed]);
+  useLayoutEffect(() => {
+    const input = editor.current;
+    if (running && input && highlight.current) {
+      input.scrollTop = input.scrollHeight;
+      highlight.current.scrollTop = input.scrollTop;
     }
-    const timer = window.setTimeout(
-      () => position((n) => n + Math.max(4, Math.ceil(draft.length / 65))),
-      35,
-    );
-    return () => clearTimeout(timer);
-  }, [running, pos, draft]);
+  }, [running, displayed]);
   const interactive = mode === "Interactive";
   const custom = theme === "Custom";
   return (
@@ -166,15 +182,12 @@ export default function Playground({
             disabled={!draft.trim()}
             onClick={() => {
               if (running) {
-                run(false);
+                seek(null);
                 return;
               }
               clear();
               if (interactive) commit(draft);
-              else {
-                position(0);
-                run(true);
-              }
+              else seek(0);
             }}
           >
             {running ? <Square /> : <Play />}
@@ -185,11 +198,27 @@ export default function Playground({
           <div className="editor">
             <div className="bar">
               <CodeXml /> {interactive ? "Interactive DIL" : "Display source"}
+              <div className="spacer" />
+              {!interactive && (
+                <select
+                  className="replaySpeed"
+                  aria-label="Replay speed"
+                  title="Replay speed"
+                  value={speed}
+                  onChange={(event) => setSpeed(Number(event.target.value))}
+                >
+                  {[0.5, 1, 2].map((rate) => (
+                    <option key={rate} value={rate}>
+                      {rate}×
+                    </option>
+                  ))}
+                </select>
+              )}
               <CopyButton text={draft} />
             </div>
             <div className="editorBody">
               <pre aria-hidden="true" ref={highlight}>
-                {draft
+                {displayed
                   .split(
                     /("[^"\n]*"|<\/?[A-Za-z][\w-]*|[a-zA-Z]+(?==)|\{[^{}\n]*\}|\/?>)/g,
                   )
@@ -213,20 +242,22 @@ export default function Playground({
                       token
                     ),
                   )}
+                {running && <span className="streamCursor" />}
                 {"\n"}
               </pre>
               <textarea
+                ref={editor}
                 onScroll={(e) => {
                   if (highlight.current)
                     highlight.current.scrollTop = e.currentTarget.scrollTop;
                 }}
                 aria-label="Response source"
                 spellCheck={false}
-                value={draft}
+                value={displayed}
+                readOnly={running}
                 maxLength={20000}
                 onChange={(e) => {
                   report("");
-                  run(false);
                   edit(e.target.value);
                 }}
               />
@@ -248,11 +279,21 @@ export default function Playground({
                   Strict validation
                 </label>
               )}
-              <span>{draft.length} chars</span>
+              <span>
+                {running && displayed.length + " / "}
+                {draft.length} chars
+              </span>
             </div>
           </div>
           <div className="preview">
             <div className="bar">
+              {running && (
+                <progress
+                  className="streamProgress"
+                  aria-label="Replay progress"
+                  value={progress}
+                />
+              )}
               <PanelRight />
               Preview
               <div className="spacer" />
