@@ -90,6 +90,32 @@ try {
     );
     await page.setViewportSize({ width: 1440, height: 960 });
   }
+  await page.locator("#default-link").click();
+  await text("Default prompt · Intelligent UI");
+  assert.equal(await page.locator("#systems details").count(), 1);
+  for (const [label, count, passed, stable] of [
+    ["Everyday display", 80, 80, 20],
+    ["Screen tasks", 184, 177, 41],
+  ]) {
+    await btn(label).click();
+    assert.equal(await page.locator("#matrix button").count(), count);
+    assert.equal(await page.locator("#matrix button.pass").count(), passed);
+    const cells = await page.locator("#metrics tbody td").allTextContents();
+    assert.deepEqual(cells.slice(0, 4), [
+      "Intelligent UI",
+      passed + "/" + count,
+      stable + "/" + count / 4,
+      "1,059",
+    ]);
+  }
+  await page.locator("#matrix button.fail").first().click();
+  assert.equal(
+    await page.locator("dialog pre").last().textContent(),
+    readFileSync("prompts/generated-display.txt", "utf8").trim(),
+  );
+  await btn("Close").click();
+  await page.locator("#edition-link").click();
+  await text("Release candidate results");
   await page.goto(url + "everyday.html");
   assert.equal(await page.locator("section").count(), 20);
   assert.equal(

@@ -8,10 +8,11 @@ if (
     arg === "ui" || arg === "everyday" ? arg : undefined,
     mode === "original" ? "original" : "release",
   );
+else if (mode === "default" && !arg) replay(undefined, "default");
 else if (mode === "report" && arg) liveReport(arg);
 else if (mode === "snapshot" && arg) pack(arg);
 else if (mode === "build") publishLocal("output/benchmark/v1");
 else
   throw Error(
-    "Use replay or original [ui|everyday], build, report or snapshot <id>",
+    "Use replay or original [ui|everyday], default, build, report or snapshot <id>",
   );

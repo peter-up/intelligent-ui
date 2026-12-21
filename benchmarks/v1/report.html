@@ -372,7 +372,7 @@
       $("integrations").textContent =
         "The renderer uses complete numeric lists and adjacent series from the response. Screenshots wait for Markdown to finish rendering. The same rules apply to both prompts at 1100 and 390 px.";
     }
-    if (data.edition)
+    if (data.edition && data.edition !== "default")
       document.querySelector("h1").textContent =
         data.edition === "release"
           ? "Release candidate results"
@@ -383,7 +383,16 @@
       link.textContent = "Compare renderer fixes";
       document.querySelector("nav:not(#tracks)").prepend(link);
     }
-    const keys = Object.keys(names);
+    const latest = data.edition === "default";
+    if (latest) {
+      document.querySelector("h1").textContent =
+        "Default prompt · Intelligent UI";
+      $("sampling").textContent =
+        "GPT-6 Luna generated 264 new English answers using the 1,059-token default prompt and 70 components. Each task ran four times without retries. This batch tested Intelligent UI alone.";
+      $("integrations").textContent =
+        "The current renderer received only the model output. Browser checks covered 390 and 1100 px. The project assistant reviewed rendered content and controls with automated checks and selected screenshots. The earlier five-framework comparison remains separate.";
+    }
+    const keys = Object.keys(names).filter((k) => Object.hasOwn(m.systems, k));
     const esc = (x) =>
       String(x ?? "")
         .replaceAll("&", "&amp;")
@@ -422,7 +431,13 @@
           (other
             ? "Inspect the original run"
             : "View fresh release candidate results") +
-          " →</a></p>";
+          " →</a>" +
+          (other
+            ? ' · <a id="default-link" href="./default/#' +
+              active +
+              '">Latest default prompt results →</a>'
+            : "") +
+          "</p>";
       }
       if (data.prior) {
         $("comparison").hidden = false;
@@ -604,11 +619,11 @@
       const folder = r.format === "release" ? "release" : "images";
       $("body").innerHTML =
         `<small>${esc(q.name)} · RUN ${r.repeat} · #${r.index}</small><h2>${names[r.format]} · ${r.pass ? "Pass" : "Fail"}</h2><p style="white-space:pre-line">${esc(q.prompt)}</p><p>${esc(q.rubric)}</p><p>${esc(r.note)}</p>
- <p>${r.system} system · ${r.input} input · ${r.cached ?? "—"} cached · ${r.output} output · ${r.firstMs} ms first text · ${r.totalMs} ms total</p>
- <details><summary>Protocol, browser and repairs</summary><pre>${esc(JSON.stringify({ raw: r.protocol || "pass", browser: r.issues || "pass", diagnostics: r.diagnostics, repairs: r.repairs }, null, 2))}</pre></details>
- <details><summary>Raw response</summary><pre>${esc(data.study ? answers[r.format][r.index] : answers[r.index])}</pre></details>
- <details><summary>System prompt</summary><pre>${esc(m.systems[r.format])}</pre></details>
- ${data.images ? `<div class="images">${[1100, 390].map((w) => `<a href="./${folder}/${r.index}-${w}.jpg" target="_blank" rel="noreferrer"><img alt="${w} px" src="./${folder}/${r.index}-${w}.jpg"></a>`).join("")}</div>` : "<p>Run npm run benchmark to regenerate local screenshots.</p>"}`;
+    <p>${r.system} system · ${r.input} input · ${r.cached ?? "—"} cached · ${r.output} output · ${r.firstMs} ms first text · ${r.totalMs} ms total</p>
+    <details><summary>Protocol, browser and repairs</summary><pre>${esc(JSON.stringify({ raw: r.protocol || "pass", browser: r.issues || "pass", diagnostics: r.diagnostics, repairs: r.repairs }, null, 2))}</pre></details>
+    <details><summary>Raw response</summary><pre>${esc(data.study ? answers[r.format][r.index] : answers[r.index])}</pre></details>
+    <details><summary>System prompt</summary><pre>${esc(m.systems[r.format])}</pre></details>
+    ${data.images ? `<div class="images">${[1100, 390].map((w) => `<a href="./${folder}/${r.index}-${w}.jpg" target="_blank" rel="noreferrer"><img alt="${w} px" src="./${folder}/${r.index}-${w}.jpg"></a>`).join("")}</div>` : `<p>Run npm run ${latest ? "benchmark:default" : "benchmark"} to regenerate local screenshots.</p>`}`;
       $("detail").showModal();
       $("detail").scrollTop = 0;
     };

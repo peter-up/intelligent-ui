@@ -6,7 +6,7 @@
 
 Inspired by [How we built Intelligent UI at OpenAI](https://openai.com/index/how-we-built-intelligent-ui/). This is an independent TypeScript implementation for React, with a compiler, an isolated client runtime and a replaceable UI adapter. It has no affiliation with OpenAI.
 
-**[Benchmark v1.0 · Release candidate](#benchmarks)** · 178/184 screen tasks passed · 77/80 everyday answers passed · [Explore the results locally](http://127.0.0.1:4174/v1/)
+**[Default prompt · GPT-6 Luna](#benchmarks)** · 177/184 screen answers passed (96.20%) · 80/80 everyday answers passed (100%) · [Results and raw data](benchmarks/v1/default.md)
 
 ![Playground with editable JSX-like tags on the left and a working React portfolio chart on the right](docs/assets/playground.png)
 
@@ -113,9 +113,22 @@ Use `UIProvider` to override one view or `@intelligent-ui/react/headless-react` 
 
 ## Benchmarks
 
-**Current renderer** · The 70-component Display prompt keeps the 1,059-token release wording. [Replaying the same responses](benchmarks/v1/prompt-types.md#renderer-replay) with chart recovery yielded 179/184 screen passes and 79/80 everyday passes. Run `npm run benchmark:series` to inspect the screenshots and repairs. The 1,100-token version is opt-in with `displayTemplate: "typed"`.
+### Latest Intelligent UI run
 
-**SDK prompt experiment** · [264 fresh Intelligent UI responses](benchmarks/v1/prompt-types.md) used more specific prop types. Screen results fell from 178/184 to 170/184, everyday results stayed at 77/80 and the system message grew from 1,059 to 1,100 tokens. Run `npm run benchmark:types` to compare both prompts and rendered answers offline. The five-framework tables below retain the release prompt.
+GPT-6 Luna answered 66 English questions four times each using the [default Display prompt](prompts/generated-display.txt), 70 components and the current renderer. All 264 requests completed without retries. We checked each answer at 390 and 1,100 px and reviewed the visible content and controls against the task requirements.
+
+| Track | Task pass | All 4 | System | Input | Output | Total | Tokens / pass | Mean | P95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Screen tasks | **177/184 (96.20%)** | 41/46 | 1,059 | 1,164 | 851 | 2,015 | 2,095 | 5.96 s | 13.15 s |
+| Everyday display | **80/80 (100%)** | 20/20 | 1,059 | 1,100 | 54 | 1,154 | 1,154 | 1.24 s | 1.70 s |
+
+All 4 counts questions that passed every time. Input includes system and cached tokens. Compared with the previous generation batch, one fewer screen answer and three more everyday answers passed. These tasks have informed development. This internal evaluation uses automated checks and assistant review.
+
+Run `npm run benchmark:default` to replay these answers offline. [Seven failures and methodology](benchmarks/v1/default.md) · [Per-question results](benchmarks/v1/default-questions.csv) · [Metrics CSV](benchmarks/v1/default-summary.csv) · [Raw data](benchmarks/archive/display-default.json.gz)
+
+### Five-framework comparison
+
+The tables below preserve the original five-framework run. The latest batch tested Intelligent UI alone. The [renderer replay](benchmarks/v1/prompt-types.md#renderer-replay) and [optional typed prompt](benchmarks/v1/prompt-types.md) are separate experiments.
 
 **Release candidate results** come from 1,320 fresh GPT-6 Luna responses. All calls completed and returned usage. Each framework received the same English questions, four attempts per task. We froze all five prompts, the updated renderer, 70 components and the original sampling plan. Each integration uses its own protocol and React rendering path with shared shadcn/ui views. Each renderer received only the output. We checked every answer at 1,100 and 390 px.
 

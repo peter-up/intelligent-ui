@@ -149,9 +149,11 @@ export function csv(records: object[]) {
 }
 export function score(dir: string, id: string, filter?: Group, only?: Format) {
   const m: Manifest = JSON.parse(read(join(dir, "manifest.json")));
-  const typed = m.experiment === "display-types";
-  const formats: readonly Format[] = typed ? ["display"] : allFormats;
-  if (!typed) assert.equal(m.experiment, "benchmark-v1");
+  const displayOnly = ["display-types", "display-default"].includes(
+    m.experiment,
+  );
+  const formats: readonly Format[] = displayOnly ? ["display"] : allFormats;
+  if (!displayOnly) assert.equal(m.experiment, "benchmark-v1");
   assert.deepEqual(
     m.plan,
     buildPlan().filter((t) => formats.includes(t.format)),

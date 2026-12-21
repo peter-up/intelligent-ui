@@ -37,7 +37,7 @@ The pinned A2UI packages require Zod 3. Keep the benchmark local with frozen inp
 
 ## Benchmark provenance
 
-Check the current [release candidate archive](../benchmarks/archive/v1-release.json.gz) and [initial archive](../benchmarks/archive/v1.json.gz) separately. The README headline uses fresh generations with the updated renderer. Keep the prior renderer replay labeled as a regression check. Browser checks and the anonymized assisted review do not constitute an independent certification.
+Check the current [release candidate archive](../benchmarks/archive/v1-release.json.gz) and [initial archive](../benchmarks/archive/v1.json.gz) separately. The README headline uses the [default prompt run](../benchmarks/v1/default.md) with 264 fresh generations. The five-framework tables use the earlier release candidate archive. Keep the prior renderer replay labeled as a regression check. Browser checks and the anonymized assisted review do not constitute an independent certification.
 
 ## Publishing later
 

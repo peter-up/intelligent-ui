@@ -89,6 +89,7 @@
     "benchmark:legacy:everyday": "tsx benchmarks/everyday/replay.ts",
     "benchmark:legacy:everyday:live": "tsx benchmarks/openui/run.ts --everyday --live",
     "benchmark:legacy:everyday:plan": "tsx benchmarks/openui/run.ts --everyday",
+    "benchmark:default": "tsx benchmarks/v1/cli.ts default",
     "benchmark:series": "tsx benchmarks/v1/types.ts current",
     "benchmark:types": "tsx benchmarks/v1/types.ts replay",
     "benchmark:types:check": "tsx benchmarks/v1/generate.ts --display-types",

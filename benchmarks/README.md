@@ -1,5 +1,9 @@
 # Generative UI Benchmark
 
+## Latest default prompt run
+
+[264 fresh GPT-6 Luna answers](v1/default.md) cover 46 screen tasks and 20 everyday tasks, four attempts each. After installing dependencies and Chromium as shown below, run `npm run benchmark:default` to reproduce the grades and screenshots without a key. Open `output/replay-v1/2026-12-21T08-35-19-356Z/rendered/index.html`. The [archive](archive/display-default.json.gz) includes prompts, replies, timing, token usage and review decisions.
+
 ## Benchmark v1.0
 
 Run from the root with Node 24. The release candidate is the default dataset. The default path does not call the model. Both tracks share the same frozen inputs as the live run. Use the [full method and review procedure](v1/README.md) for prompt sources, dependencies and a new paid experiment.
@@ -19,7 +23,7 @@ Open [the v1.0 explorer](http://127.0.0.1:4174/v1/). It includes raw English tas
 | `npm run benchmark:replay`      | 1,320 fresh release-candidate answers | Verify the current renderer and CSVs                |
 | `npm run benchmark:v1:original` | 1,320 earlier answers                 | Reproduce the first run with the initial renderer   |
 | `npm run benchmark:v1:fixed`    | Same earlier answers                  | Check the renderer fixes on known examples          |
-| `npm run benchmark:build`       | Both frozen archives                  | Build the explorer with available local screenshots |
+| `npm run benchmark:build`       | All three v1 datasets                 | Build the explorer with available local screenshots |
 
 **Billing** Only the separate `npm run benchmark:live` command starts a fresh v1.0 collection of up to 1,320 API requests. Keep the server key out of frontend code and archives.
 

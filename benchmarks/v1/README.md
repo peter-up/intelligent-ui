@@ -4,7 +4,7 @@
 
 This independent project run compares five complete React integrations. Results describe these packages, prompts and adapters. They are not the upstream leaderboard. The screen tasks have informed earlier tuning. The 20 everyday tasks have also been used during development. The two tracks are kept separate.
 
-See the separate [prompt type experiment](prompt-types.md) for 264 new Intelligent UI responses with the updated SDK.
+The [latest default prompt run](default.md) tested Intelligent UI alone on 264 fresh responses. It passed 177/184 screen attempts and 80/80 everyday attempts. The [typed prompt experiment](prompt-types.md) and the five-framework release results below retain their original samples.
 
 ## Frozen release run
 

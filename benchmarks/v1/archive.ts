@@ -20,7 +20,12 @@ import { checkContents } from "../../scripts/release-files";
 
 const originalArchive = "benchmarks/archive/v1.json.gz";
 const releaseArchive = "benchmarks/archive/v1-release.json.gz";
-export type Edition = "original" | "release";
+const archives = {
+  original: originalArchive,
+  release: releaseArchive,
+  default: "benchmarks/archive/display-default.json.gz",
+};
+export type Edition = keyof typeof archives;
 export function priorScores() {
   const { id, report } = unpack();
   assert.equal(id, edits.id);
@@ -54,7 +59,7 @@ const csvNames = groups.flatMap((g) =>
   ["summary", "bands", "results"].map((n) => g + "-" + n + ".csv"),
 );
 export function unpack(edition: Edition = "original") {
-  const archive = edition === "release" ? releaseArchive : originalArchive;
+  const archive = archives[edition];
   const bytes = readFileSync(archive);
   checkContents(archive, bytes);
   const data = JSON.parse(gunzipSync(bytes).toString()) as {
@@ -62,9 +67,18 @@ export function unpack(edition: Edition = "original") {
     files: Record<string, string>;
     expected: Record<string, string>;
     report: Report;
+    sources?: Record<string, string>;
   };
   assert.match(data.id, /^[0-9TZ-]+$/);
   assert.equal(data.report.id, data.id);
+  if (edition === "default") {
+    const m = JSON.parse(data.files["manifest.json"]);
+    assert.equal(m.experiment, "display-default");
+    for (const file of Object.keys(m.freeze).filter((k) =>
+      k.startsWith("output/"),
+    ))
+      assert.equal(hash(data.sources?.[file] ?? ""), m.freeze[file], file);
+  }
   return data;
 }
 function page(
@@ -97,10 +111,11 @@ function page(
 }
 export function publishLocal(out: string) {
   exportEdition(join(out, "original"), "original");
+  exportEdition(join(out, "default"), "default");
   exportEdition(out, "release");
 }
 function exportEdition(out: string, edition: Edition) {
-  const archive = edition === "release" ? releaseArchive : originalArchive;
+  const archive = archives[edition];
   const { id, files, report, expected } = unpack(edition);
   const dir = join("output/bench-v1-explorer", id);
   mkdirSync(dir, { recursive: true });
@@ -168,8 +183,8 @@ export function pack(id: string) {
   console.log("Local reference written", bytes.length, hash(bytes));
 }
 export function replay(group?: Group, edition: Edition = "original") {
-  const archive = edition === "release" ? releaseArchive : originalArchive;
-  const { id, files, expected } = unpack(edition);
+  const archive = archives[edition];
+  const { id, files, expected, report: recorded, sources } = unpack(edition);
   const root =
     process.env.IUI_BASELINE_DIR ??
     (group ? "output/replay-v1-" + group : "output/replay-v1");
@@ -180,7 +195,10 @@ export function replay(group?: Group, edition: Edition = "original") {
   mkdirSync(out, { recursive: true });
   for (const f of inputs) writeFileSync(join(dir, f), files[f]);
   for (const [file, sha] of Object.entries(m.freeze)) {
-    if (!existsSync(file) || hash(readFileSync(file)) !== sha)
+    if (
+      !sources?.[file] &&
+      (!existsSync(file) || hash(readFileSync(file)) !== sha)
+    )
       console.warn("Changed since generation", file);
   }
   const selected = m.plan.flatMap((t: { brief: string }, i: number) =>
@@ -188,7 +206,8 @@ export function replay(group?: Group, edition: Edition = "original") {
   );
   assert.equal(
     selected.length,
-    group === "ui" ? 920 : group === "everyday" ? 400 : 1320,
+    (group === "ui" ? 184 : group === "everyday" ? 80 : 264) *
+      (edition === "default" ? 1 : 5),
   );
   execFileSync(
     process.execPath,
@@ -198,7 +217,7 @@ export function replay(group?: Group, edition: Edition = "original") {
       "benchmarks/openui/visual.ts",
       id,
       "--v1",
-      "--frozen-series",
+      ...(edition === "default" ? [] : ["--frozen-series"]),
       ...(group ? ["--only=" + selected.join(",")] : []),
     ],
     {
@@ -207,6 +226,7 @@ export function replay(group?: Group, edition: Edition = "original") {
     },
   );
   const report = score(dir, id, group);
+  if (edition === "default" && !group) assert.deepEqual(report, recorded);
   for (const f of csvNames) {
     if (group && !f.startsWith(group + "-")) continue;
     assert.ok(expected[f] === read(join(out, f)), "Mismatch " + f);

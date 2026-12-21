@@ -88,12 +88,14 @@ const rows: Raw[] = readFileSync(join(base, "outputs.jsonl"), "utf8")
   .map((s) => JSON.parse(s))
   .sort((a, b) => a.index - b.index);
 const manifest = JSON.parse(readFileSync(join(base, "manifest.json"), "utf8"));
-const typed = manifest.experiment === "display-types";
-const v1 = typed || manifest.experiment === "benchmark-v1";
+const displayOnly = ["display-types", "display-default"].includes(
+  manifest.experiment,
+);
+const v1 = displayOnly || manifest.experiment === "benchmark-v1";
 if (v1) {
   assert.ok(process.argv.includes("--v1"));
-  assert.equal(manifest.plan.length, typed ? 264 : 1320);
-  if (typed) assert.ok(rows.every((r) => r.format === "display"));
+  assert.equal(manifest.plan.length, displayOnly ? 264 : 1320);
+  if (displayOnly) assert.ok(rows.every((r) => r.format === "display"));
 } else studyLayout(manifest);
 const { plan } = manifest;
 const partial = process.argv.includes("--partial");

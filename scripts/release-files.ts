@@ -48,7 +48,7 @@ const textFile =
   /(?:\.(?:ts|tsx|js|mjs|md|css|html|json|dil|txt|svg|yml)|\/LICENSE)$/;
 
 const archive = (f: string) =>
-  /^benchmarks\/archive\/(138|552|920|prompts|sdk|sdk-v2|abc|mixed|daily|everyday|syntax-replay|v1|v1-original|v1-release|display-types)\.json\.gz$/.test(
+  /^benchmarks\/archive\/(138|552|920|prompts|sdk|sdk-v2|abc|mixed|daily|everyday|syntax-replay|v1|v1-original|v1-release|display-types|display-default)\.json\.gz$/.test(
     f,
   );
 export function checkContents(file: string, bytes: Buffer) {
@@ -112,6 +112,7 @@ export function releaseFiles(root: string) {
         !binaryAssets.has(file) &&
         file !== "fixtures/billing.sse.gz" &&
         !archive(file) &&
+        !/^benchmarks\/v1\/default-(questions|summary)\.csv$/.test(file) &&
         !textFile.test(file))
     )
       throw Error("Unrecognized release file: " + file);

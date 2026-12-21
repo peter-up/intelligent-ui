@@ -6,7 +6,7 @@
 
 本项目参考了 [OpenAI 的 Intelligent UI 工程文章](https://openai.com/index/how-we-built-intelligent-ui/)，独立实现了 TypeScript 编译器、客户端运行时和 React 适配器，与 OpenAI 无隶属关系。[研究记录](RESEARCH.md)列出了公开资料、样本来源和兼容范围。
 
-**[Benchmark v1.0 · 发布候选版](#benchmark)** · 复杂 UI 通过 178/184 · 日常展示通过 77/80 · [本地逐题对比](http://127.0.0.1:4174/v1/)
+**[默认提示词 · GPT-6 Luna](#benchmark)** · 复杂 UI 通过 177/184（96.20%）· 日常展示通过 80/80（100%）· [评测详情与原始数据](benchmarks/v1/default.md)
 
 ![在 Playground 左侧编辑组件代码，右侧即时显示可切换时间范围的图表](docs/assets/playground.png)
 
@@ -113,9 +113,22 @@ export function Tracking() {
 
 ## Benchmark
 
-**当前渲染器** · 默认保留 1,059 Token 的发布版提示词。用新渲染器[重放同一批回答](benchmarks/v1/prompt-types.md#renderer-replay)，复杂 UI 通过 179/184，日常展示通过 79/80。运行 `npm run benchmark:series` 可查看每次修复和渲染截图。
+### Intelligent UI 最新实测
 
-**新版 SDK 提示词实验** · [单独重测 Intelligent UI 的 264 次请求](benchmarks/v1/prompt-types.md)。细化属性类型后，复杂 UI 从 178/184 降至 170/184，日常展示仍为 77/80，系统提示词从 1,059 增至 1,100 Token。运行 `npm run benchmark:types` 可离线对比两轮的原始回答和渲染截图。下面的五框架表格保留发布版成绩。
+采用 [Display 默认提示词](prompts/generated-display.txt)、70 个组件和当前渲染器。GPT-6 Luna 对 66 道英文题各生成 4 次，264 次请求全部完成，未重试。每份回答都在 390 和 1,100 像素宽度下检查，并按题目要求复核可见内容和控件。
+
+| 场景 | 任务通过率 | 4/4 | System | 平均输入 | 平均输出 | 平均总量 | 每次成功 Token | 平均延迟 | P95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 复杂 UI | **177/184（96.20%）** | 41/46 | 1,059 | 1,164 | 851 | 2,015 | 2,095 | 5.96 s | 13.15 s |
+| 日常展示 | **80/80（100%）** | 20/20 | 1,059 | 1,100 | 54 | 1,154 | 1,154 | 1.24 s | 1.70 s |
+
+4/4 表示四次全部通过的题数，输入已含系统提示词和缓存 Token。与上次重新生成相比，复杂 UI 少通过 1 份，日常展示多通过 3 份。题库参与过开发调优，本次为自动检查与助手复核相结合的内部评测。
+
+运行 `npm run benchmark:default` 可离线复现。[七份失败样本与方法](benchmarks/v1/default.md) · [逐题结果](benchmarks/v1/default-questions.csv) · [指标 CSV](benchmarks/v1/default-summary.csv) · [原始归档](benchmarks/archive/display-default.json.gz)
+
+### 五框架同批对比
+
+本次只重新测试了 Intelligent UI。以下表格保留五框架同批实测数据。[渲染器重放](benchmarks/v1/prompt-types.md#renderer-replay)与[可选精确类型提示词实验](benchmarks/v1/prompt-types.md)单独列出。
 
 **发布候选版实测** 使用 GPT-6 Luna 重新生成了 1,320 份英文回答，全部完成并返回用量。每题每框架独立生成 4 次。五份系统提示词、70 个组件、题库和采样参数与上轮一致。五个框架分别使用自己的协议与 React 渲染路径，共用修复后的 shadcn/ui 视图。渲染器只接收模型输出。所有回答均在 1,100 和 390 像素宽度下检查。
 
