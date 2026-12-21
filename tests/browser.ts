@@ -95,6 +95,19 @@ try {
   await page.getByRole("tab", { name: "门店明细" }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByText("¥12,640", { exact: true }).waitFor();
+  // The revenue label is already mounted at desktop width. Wait for both
+  // Recharts ResizeObservers to publish their mobile geometry.
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => {
+    const charts = document.querySelectorAll(".iui-plot svg.recharts-surface");
+    return (
+      charts.length === 2 &&
+      Array.from(charts).every((chart) => {
+        const box = chart.getBoundingClientRect();
+        return box.width > 0 && box.right <= innerWidth + 1;
+      })
+    );
+  });
   assert.ok(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth + 1,
