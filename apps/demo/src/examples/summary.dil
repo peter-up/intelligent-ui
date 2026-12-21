@@ -1,0 +1,13 @@
+本周共完成 **128 单**，周五订单最多。
+
+<card title="本周订单">
+  <grid columns={2}>
+    <stat label="订单总数" value={128} unit=" 单"/>
+    <stat label="日均订单" value={25.6} unit=" 单"/>
+  </grid>
+  <barchart data={[{"label":"周一","value":18},{"label":"周二","value":24},{"label":"周三","value":22},{"label":"周四","value":28},{"label":"周五","value":36}]} unit=" 单"/>
+  <row wrap="wrap">
+    <button action="suggest" value="帮我分析本周订单趋势">分析趋势</button>
+    <button action="copy" value="本周共完成 128 单，日均 25.6 单。" variant="outline">复制摘要</button>
+  </row>
+</card>

@@ -1,0 +1,70 @@
+:where(.iui-document) {
+  .sky {
+    position: relative;
+    background: #060c1a;
+    color: white;
+    isolation: isolate;
+    line-height: 1.4;
+  }
+  .sky canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1600/688;
+    object-fit: cover;
+    min-height: 230px;
+  }
+  .sky:fullscreen {
+    display: grid;
+    align-content: center;
+  }
+  .sky:fullscreen canvas {
+    height: 100vh;
+  }
+  .sky .glass {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    background: #1c253e8c;
+    border: 1px solid #ffffff4a;
+    backdrop-filter: blur(12px);
+    color: white;
+  }
+  .glass:hover:not(:disabled) {
+    background: #ffffff42;
+  }
+  .glass svg {
+    width: 16px;
+    height: 16px;
+  }
+  .expand {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+  }
+  .playbar {
+    position: absolute;
+    bottom: 15px;
+    left: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pole {
+    position: absolute;
+    top: calc(37.5% - 36px);
+    left: calc(47.6% + 31px);
+    font-size: 13px;
+    text-shadow: 0 0 5px black;
+  }
+  .pole:before {
+    content: "";
+    position: absolute;
+    border-bottom: 1px solid #fffc;
+    width: 28px;
+    transform: rotate(-44deg);
+    left: -28px;
+    top: 23px;
+  }
+}

@@ -1,0 +1,69 @@
+@media (max-width: 800px) {
+  aside {
+    position: absolute;
+    z-index: 4;
+    background: white;
+    width: min(310px, 85%);
+  }
+  .shade {
+    display: block;
+    z-index: 3;
+  }
+  header {
+    min-height: 54px;
+    padding-inline: 10px;
+  }
+  .conversation,
+  footer {
+    width: calc(100% - 32px);
+  }
+  article {
+    padding-top: 16px;
+  }
+  .question {
+    margin-bottom: 22px;
+  }
+  .document {
+    gap: 15px;
+  }
+  .ticks span:nth-child(even) {
+    display: none;
+  }
+  .segments button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  [data-size="xl"] {
+    font-size: 19px;
+  }
+  .layout {
+    font-size: 14px;
+  }
+  .sky canvas {
+    min-height: 205px;
+  }
+  .modal {
+    padding: 12px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .share {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 480px) {
+  .layout[data-d-component="row"] {
+    flex-wrap: wrap;
+  }
+  .question {
+    max-width: 91%;
+  }
+  .layout[data-d-component="grid"] .layout.bordered {
+    height: 100%;
+  }
+  .chart text {
+    font-size: 16px;
+  }
+}

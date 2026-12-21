@@ -1,0 +1,632 @@
+:root {
+  --ink: #161723;
+  --muted: #555b6e;
+  --purple: #5c42ed;
+  --line: #e2e4ed;
+  --mono: JB, ui-monospace, monospace;
+  font:
+    15px/1.55 Inter,
+    Arial,
+    sans-serif;
+  font-synthesis: none;
+  color: var(--ink);
+  background: white;
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 36px;
+}
+body:has(.trial[open]) {
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+}
+h1 {
+  letter-spacing: -0.066em;
+  font-size: clamp(42px, 4.4vw, 58px);
+  font-weight: 650;
+}
+h2 {
+  letter-spacing: -0.048em;
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 640;
+}
+p {
+  line-height: 1.64;
+  color: var(--muted);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+p a,
+.downloads > a:not(.btn) {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+a,
+button,
+select {
+  transition:
+    color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+:focus-visible {
+  outline: 3px solid #948aff;
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(1190px, 88%);
+  margin-inline: auto;
+}
+.nav,
+.brand,
+.links,
+.btn,
+.inline,
+.between,
+.balanceHead,
+.balanceHead > div,
+.amount,
+.chartBox h3,
+.meter,
+.eyebrow,
+.footer,
+.footer > div,
+.downloads,
+.bar,
+.status,
+.sizes,
+.workTools,
+.filter label,
+.workTools label,
+.plain,
+.checks,
+.copy,
+.shipment,
+.alternate {
+  display: flex;
+  align-items: center;
+}
+.between,
+.balanceHead,
+.footer {
+  justify-content: space-between;
+  gap: 14px;
+}
+.between {
+  flex-wrap: wrap;
+}
+.tabs[aria-label="Benchmark run"] {
+  flex-wrap: wrap;
+}
+.tabs {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  background: #f1f2f7;
+  border-radius: 9px;
+  gap: 2px;
+}
+.tabs button {
+  padding: 6px 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: 6px;
+  font-weight: 550;
+  color: #626579;
+  font-size: 13px;
+}
+.tabs button:hover {
+  color: var(--purple);
+}
+.tabs [aria-pressed="true"] {
+  color: var(--purple);
+  background: white;
+  box-shadow: 0 1px 4px #20204320;
+}
+.inline {
+  color: #5037d9;
+  font-weight: 560;
+  gap: 7px;
+  font-size: 14px;
+  width: fit-content;
+}
+.inline:hover {
+  color: #2a169d;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.charts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin: 26px 0 16px;
+}
+.surface,
+.chartBox,
+.table,
+.workbench {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 2px 4px #161a3705;
+  background: #fff;
+  overflow: hidden;
+}
+.chartBox {
+  padding: 23px 22px 24px;
+}
+.chartBox h3 {
+  gap: 9px;
+  font-size: 16px;
+  letter-spacing: -0.035em;
+  font-weight: 615;
+}
+.chartBox h3 svg {
+  height: 19px;
+  width: 19px;
+  color: var(--purple);
+}
+.trend {
+  color: #686c7f;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.trend svg {
+  height: 13px;
+  width: 13px;
+}
+.chartBox .between {
+  gap: 5px;
+  min-height: 24px;
+}
+.meter {
+  gap: 10px;
+  margin-top: 17px;
+  font-size: 13px;
+  font-weight: 480;
+  color: var(--muted);
+}
+.meter span {
+  width: 88px;
+  white-space: nowrap;
+}
+.meter b {
+  min-width: 51px;
+  text-align: right;
+  color: #303442;
+  letter-spacing: -0.025em;
+  font-weight: 590;
+  font-variant-numeric: tabular-nums;
+}
+.meter > div {
+  flex: 1;
+  height: 10px;
+  border-radius: 3px;
+  background: #f3f4f8;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #abb3cd;
+}
+.m2 i {
+  background: #a6b0c9;
+}
+.m0,
+.m0 b {
+  color: var(--purple);
+  font-weight: 650;
+}
+.m0 i {
+  background: var(--purple);
+}
+.fine {
+  font-size: 13px;
+  color: #717586;
+}
+.eyebrow {
+  font-size: 13px;
+  color: var(--purple);
+  font-weight: 600;
+  gap: 8px;
+}
+.eyebrow svg {
+  width: 17px;
+}
+.page {
+  padding-block: 62px 88px;
+  min-height: calc(100vh - 194px);
+}
+.page h1 {
+  margin-block: 12px 14px;
+}
+.page > p:not(.fine) {
+  font-size: 16px;
+  max-width: 780px;
+}
+.page > h2,
+.page section > h2 {
+  margin: 52px 0 15px;
+  font-size: 29px;
+}
+.method p {
+  margin-bottom: 12px;
+  max-width: 78ch;
+}
+.table {
+  overflow: auto;
+  margin: 20px 0 12px;
+}
+.table table {
+  border-collapse: collapse;
+  white-space: nowrap;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.table th,
+.table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.table th {
+  background: #f8f8fc;
+  color: #54576c;
+  font-weight: 540;
+}
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+.table td b,
+.table td strong {
+  font-weight: 600;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.trials {
+  max-height: 610px;
+}
+.trials th {
+  position: sticky;
+  top: 0;
+}
+.trials td:first-child strong {
+  display: block;
+  text-transform: capitalize;
+}
+.trials td small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.trials td,
+.trials th {
+  text-align: center;
+  padding: 9px 12px;
+}
+.trials button,
+.replayDiff button,
+.checks b {
+  font-size: 13px;
+  min-width: 36px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-weight: 550;
+  margin: 2px;
+}
+.passed {
+  color: #136748;
+  background: #dcf7ea;
+}
+.failed {
+  color: #a13932;
+  background: #ffeae7;
+}
+.replayDiff td:last-child {
+  max-width: 415px;
+  white-space: normal;
+  text-align: left;
+}
+.replayDiff th:last-child {
+  text-align: left;
+}
+.replayDiff button:hover,
+.trials button:hover {
+  box-shadow: 0 0 0 2px currentColor;
+}
+.filter {
+  margin: 22px auto 12px;
+}
+.filter label,
+select {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 14px;
+  background: #fff;
+}
+.filter label svg {
+  width: 18px;
+  margin-right: 8px;
+  color: var(--muted);
+}
+.filter input {
+  border: 0;
+  background: none;
+  outline: 0;
+}
+.filter label:focus-within {
+  border-color: var(--purple);
+}
+.downloads {
+  flex-wrap: wrap;
+  margin: 12px 0 26px;
+  gap: 18px;
+  font-size: 14px;
+}
+.downloads .btn {
+  height: 42px;
+}
+dialog.trial {
+  border: 0;
+  border-radius: 18px;
+  max-height: 90dvh;
+  width: min(800px, 94vw);
+  max-width: none;
+  padding: 0;
+  color: var(--ink);
+}
+dialog.trial::backdrop {
+  background: #17183180;
+}
+.detail {
+  padding: 26px;
+}
+.detail h2 {
+  margin: 18px 0 10px;
+  font-size: 25px;
+}
+.detail .checks {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.detail .tabs {
+  margin-top: 14px;
+}
+.detail .snippet pre {
+  max-height: 42vh;
+  overflow: auto;
+}
+.detail .between button {
+  display: grid;
+  padding: 6px;
+}
+.snippet {
+  background: #191b29;
+  color: #e8ebff;
+  padding: 12px 20px 20px;
+  margin: 15px 0 21px;
+  border-radius: 13px;
+  min-width: 0;
+}
+.snippet > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #c5cadb;
+  font-size: 12px;
+}
+.copy {
+  position: relative;
+  justify-content: center;
+  color: inherit;
+  width: 34px;
+  height: 34px;
+}
+.copy span {
+  position: absolute;
+  right: 34px;
+  font-size: 12px;
+}
+.snippet pre {
+  font: 13px/1.75 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 10px 0 0;
+}
+.snippet pre code {
+  font: inherit;
+}
+.liveTrial {
+  display: block;
+  width: 100%;
+  height: clamp(250px, 49vh, 660px);
+  margin: 15px 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+@media (max-width: 420px) {
+  .trial .tabs button {
+    font-size: 11.5px;
+    padding: 7px 6px;
+  }
+  .trial .tabs {
+    overflow: auto;
+  }
+}
+
+:root {
+  font-family: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
+}
+.reportBrand {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+  font-size: 14px;
+}
+.reportBrand a {
+  color: var(--purple);
+}
+.wrap {
+  width: min(1390px, 93%);
+}
+.page {
+  padding-top: 28px;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.table thead th {
+  font-size: 12px;
+  padding: 14px 12px;
+}
+.table td {
+  padding: 13px 12px;
+}
+.table tr > :first-child {
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 1;
+}
+.table thead tr > :first-child {
+  background: #f8f8fc;
+  z-index: 2;
+}
+.copy {
+  width: auto;
+}
+@media (max-width: 1080px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .page h1 {
+    font-size: 36px;
+  }
+  .tabs {
+    flex-wrap: wrap;
+  }
+  .table th,
+  .table td {
+    padding: 8px;
+  }
+  .detail {
+    padding: 14px;
+  }
+}
+.reportBrand b {
+  color: var(--purple);
+}
+.meter span {
+  width: 100px;
+}
+.table table {
+  min-width: 100%;
+}
+.trials th:first-child,
+.trials td:first-child {
+  text-align: left;
+}
+.trials th {
+  z-index: 1;
+}
+.trials th:first-child {
+  z-index: 2;
+}
+.trials button:focus-visible {
+  outline: 2px solid #382daf;
+}
+@media (max-width: 600px) {
+  .table td,
+  .table th {
+    padding: 8px;
+  }
+  .page > p {
+    font-size: 14px;
+  }
+  .chartBox {
+    padding: 16px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .table td button {
+    min-width: 29px;
+    padding: 7px;
+  }
+  .trials td:first-child {
+    max-width: 114px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .filter label {
+    min-width: 0;
+    width: 100%;
+  }
+  .filter input {
+    width: 100%;
+  }
+  .trial .detail h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 480px) {
+  .tabs[aria-label="Benchmark run"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+.replayDiff .unchanged {
+  color: #45475a;
+  background: #ededf3;
+}

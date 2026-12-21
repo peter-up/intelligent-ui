@@ -1,0 +1,19 @@
+<Card direction="column" gap="m">
+  <CardHeader title="Low inventory" subtitle="Items at or below their reorder warning threshold"/>
+  <TextCallout variant="warning" title="Low-stock alerts" description="Review remaining units and reorder items before they run out."/>
+  <Form name="search-inventory">
+    <Buttons>
+      <Button label="Search" variant="primary"/>
+    </Buttons>
+    <FormControl label="Search items" hint="Search by product name or SKU">
+      <Input name="search" placeholder="e.g. House Blend Coffee or SKU-1042"/>
+    </FormControl>
+  </Form>
+  <Table>
+    <Col label="Item" data={["House Blend Coffee · SKU-1042","Oat Milk · SKU-2088","Paper Cups (12 oz) · SKU-3310","Vanilla Syrup · SKU-1564"]}/>
+    <Col label="Remaining" data={["6 units","9 units","18 units","3 bottles"]}/>
+    <Col label="Warning threshold" data={["10 units","12 units","20 units","5 bottles"]}/>
+    <Col label="Reorder" data={["Reorder House Blend Coffee","Reorder Oat Milk","Reorder Paper Cups","Reorder Vanilla Syrup"]} type="action"/>
+  </Table>
+  <TextContent size="small">Warnings trigger when stock reaches the threshold shown for each item.</TextContent>
+</Card>

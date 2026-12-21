@@ -1,0 +1,138 @@
+<Card direction="column" gap="m">
+  <CardHeader title="Good morning, Maya" subtitle="Your personal banking overview · Updated today, Dec 20"/>
+  <Card direction="row" gap="m" wrap={true}>
+    <Card variant="sunk" direction="column" gap="xs">
+      <TextContent text="CHECKING" size="small-heavy"/>
+      <TextContent text="$4,286.42" size="large-heavy"/>
+      <TextContent text="Everyday Checking · •• 4821" size="small"/>
+    </Card>
+    <Card variant="sunk" direction="column" gap="xs">
+      <TextContent text="SAVINGS" size="small-heavy"/>
+      <TextContent text="$12,840.00" size="large-heavy"/>
+      <TextContent text="High-Yield Savings · •• 1906" size="small"/>
+    </Card>
+    <Card variant="sunk" direction="column" gap="xs">
+      <TextContent text="CREDIT CARD" size="small-heavy"/>
+      <TextContent text="$1,248.63" size="large-heavy"/>
+      <TextContent text="of $8,000 available credit · •• 7314" size="small"/>
+    </Card>
+  </Card>
+  <Card direction="row" gap="m" wrap={true}>
+    <Card variant="card" direction="column" gap="s">
+      <CardHeader title="Recent transactions" subtitle="Checking · •• 4821"/>
+      <Table>
+        <Col label="Merchant" data={["Juniper Coffee · Dec 20","Metro Transit · Dec 19","Fresh Market · Dec 18","Northstar Books · Dec 17"]}/>
+        <Col label="Amount" data={["-$6.50","-$2.90","-$84.27","-$32.00"]}/>
+        <Col label="Status" data={["Posted","Posted","Posted","Posted"]}/>
+      </Table>
+      <DialogBlock triggerLabel="Dispute a transaction" title="Start a transaction dispute" description="Choose the transaction and tell us what looks wrong. We’ll review your claim and keep you updated." triggerVariant="outline">
+        <Form name="transaction-dispute">
+          <Buttons>
+            <Button label="Continue dispute" variant="primary"/>
+            <Button label="Cancel" variant="tertiary"/>
+          </Buttons>
+          <FormControl label="Transaction">
+            <Select name="dispute_transaction" placeholder="Select a transaction">
+              <SelectItem value="juniper-2026-12-20" label="Juniper Coffee · Dec 20 · $6.50"/>
+              <SelectItem value="metro-2026-12-19" label="Metro Transit · Dec 19 · $2.90"/>
+              <SelectItem value="fresh-2026-12-18" label="Fresh Market · Dec 18 · $84.27"/>
+              <SelectItem value="northstar-2026-12-17" label="Northstar Books · Dec 17 · $32.00"/>
+            </Select>
+          </FormControl>
+          <FormControl label="What happened">
+            <TextArea name="dispute_details" placeholder="Describe the issue with this transaction" rows={3}/>
+          </FormControl>
+        </Form>
+      </DialogBlock>
+    </Card>
+    <Card variant="card" direction="column" gap="s">
+      <CardHeader title="Spending this month" subtitle="December · $2,146.80 total"/>
+      <PieChart labels={["Housing","Groceries","Dining","Transport","Shopping","Other"]} values={[980,412,286,164,189,115]} variant="donut"/>
+      <Table>
+        <Col label="Category" data={["Housing","Groceries","Dining","Transport","Shopping","Other"]}/>
+        <Col label="Spent" data={["$980.00","$412.00","$286.00","$164.00","$189.00","$115.80"]}/>
+      </Table>
+    </Card>
+  </Card>
+  <Card direction="row" gap="m" wrap={true}>
+    <Card variant="card" direction="column" gap="s">
+      <CardHeader title="Bills due soon" subtitle="Upcoming scheduled payments"/>
+      <ListBlock variant="number">
+        <ListItem title="City Power" subtitle="$86.40 · Due Dec 23 · Checking •• 4821"/>
+        <ListItem title="Home internet" subtitle="$59.99 · Due Dec 26 · Checking •• 4821"/>
+        <ListItem title="Auto insurance" subtitle="$142.00 · Due Dec 29 · Checking •• 4821"/>
+      </ListBlock>
+    </Card>
+    <Card variant="card" direction="column" gap="s">
+      <CardHeader title="Vacation fund" subtitle="Japan trip · Goal $5,000"/>
+      <TextContent text="$3,250 saved of $5,000" size="large-heavy"/>
+      <Progress value={65} label="65% of goal"/>
+      <TextContent text="$1,750 to go · At your current pace, you’ll reach your goal by June." size="small"/>
+    </Card>
+    <Card variant="card" direction="column" gap="s">
+      <CardHeader title="Credit score" subtitle="FICO® Score 8 · Updated Dec 18"/>
+      <TextContent text="742" size="large-heavy"/>
+      <Badge text="Very good" variant="secondary"/>
+      <TextContent text="Up 8 points since last month" size="small"/>
+    </Card>
+  </Card>
+  <Card variant="card" direction="column" gap="s">
+    <CardHeader title="Move money" subtitle="Transfer between your accounts"/>
+    <Form name="account-transfer">
+      <Buttons>
+        <Button label="Review transfer" variant="primary"/>
+        <Button label="Cancel" variant="tertiary"/>
+      </Buttons>
+      <FormControl label="From">
+        <Select name="transfer_from" placeholder="Choose an account">
+          <SelectItem value="checking" label="Everyday Checking · •• 4821 · $4,286.42"/>
+          <SelectItem value="savings" label="High-Yield Savings · •• 1906 · $12,840.00"/>
+        </Select>
+      </FormControl>
+      <FormControl label="To">
+        <Select name="transfer_to" placeholder="Choose an account">
+          <SelectItem value="checking" label="Everyday Checking · •• 4821 · $4,286.42"/>
+          <SelectItem value="savings" label="High-Yield Savings · •• 1906 · $12,840.00"/>
+        </Select>
+        <FormControl label="Amount" hint="Transfers between your accounts are usually instant.">
+          <Input name="transfer_amount" placeholder="$0.00" type="number"/>
+        </FormControl>
+      </FormControl>
+    </Form>
+  </Card>
+  <Card variant="card" direction="row" gap="m" wrap={true} align="center" justify="between">
+    <Card direction="column" gap="xs">
+      <CardHeader title="Credit line controls" subtitle="Credit card · •• 7314"/>
+      <TextContent text="Freeze your card to block new purchases. Recurring payments may still go through." size="small"/>
+    </Card>
+    <SwitchGroup name="credit_controls" variant="sunk">
+      <SwitchItem label="Freeze credit line" description="Temporarily block new card purchases" name="freeze_credit_line" defaultChecked={false}/>
+    </SwitchGroup>
+  </Card>
+  <Card direction="row" gap="m" wrap={true}>
+    <Card variant="card" direction="column" gap="s">
+      <CardHeader title="Statements" subtitle="Choose a period to view your account statement"/>
+      <Form name="statement-period">
+        <Buttons>
+          <Button label="View statement" variant="primary"/>
+        </Buttons>
+        <FormControl label="Statement period">
+          <Select name="statement_period" placeholder="Select a month">
+            <SelectItem value="2026-11" label="November 2026"/>
+            <SelectItem value="2026-10" label="October 2026"/>
+            <SelectItem value="2026-09" label="September 2026"/>
+          </Select>
+        </FormControl>
+      </Form>
+    </Card>
+    <Card variant="card" direction="column" gap="s">
+      <CardHeader title="Alert preferences" subtitle="Choose what you’d like to hear about"/>
+      <SwitchGroup name="alert_preferences" variant="clear">
+        <SwitchItem label="Large transactions" description="When a purchase is $100 or more" name="alert_large_transactions" defaultChecked={true}/>
+        <SwitchItem label="Low checking balance" description="When checking falls below $500" name="alert_low_balance" defaultChecked={true}/>
+        <SwitchItem label="Bill reminders" description="Three days before a scheduled bill" name="alert_bill_reminders" defaultChecked={true}/>
+        <SwitchItem label="Card-not-present purchases" description="Online and phone transactions" name="alert_online_purchases" defaultChecked={false}/>
+      </SwitchGroup>
+    </Card>
+  </Card>
+</Card>

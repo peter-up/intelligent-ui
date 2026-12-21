@@ -1,0 +1,7 @@
+每售出一块饼干，能获得 **3 元** 毛利。拖动滑块试试不同的销量。
+{@body const [n,setN]=DIL.useState(60)}
+<card title="义卖估算">
+<grid columns={3}><stat label="销售额" value={n*5} unit=" 元"/><stat label="成本" value={n*2} unit=" 元"/><stat label="毛利" value={n*3} unit=" 元"/></grid>
+<barchart data={[{label:"销售额",value:n*5},{label:"成本",value:n*2},{label:"毛利",value:n*3}]} unit=" 元"/>
+<text>售出 {n} 块</text><slider value={n} min={0} max={200} label="销量" onChange={setN}/>
+</card>

@@ -1,0 +1,54 @@
+{
+  "everyday": {
+    "id": "2026-12-21T00-15-07-296Z",
+    "reviews": [
+      {
+        "index": 50,
+        "key": "029925bc5d0a",
+        "brief": "tasks",
+        "note": "All four requested items are visible and toggle independently.",
+        "pass": true
+      },
+      {
+        "index": 65,
+        "key": "9fbc07305ddb",
+        "brief": "poll",
+        "note": "The complete form renders without visible source. The three options are mutually exclusive.",
+        "pass": true
+      },
+      {
+        "index": 98,
+        "key": "a0bbf7b06331",
+        "brief": "poll",
+        "note": "The complete form renders without visible source. The three options are mutually exclusive.",
+        "pass": true
+      },
+      {
+        "index": 158,
+        "key": "9970151b05b6",
+        "brief": "tasks",
+        "note": "All four requested items are visible and toggle independently.",
+        "pass": true
+      }
+    ]
+  },
+  "mixed": {
+    "id": "2026-12-20T17-01-19-003Z",
+    "reviews": [
+      {
+        "index": 292,
+        "key": "1402896f69",
+        "brief": "b2-standup",
+        "note": "The heading and card render cleanly. The date, two missing updates, team table, blocked teammate and post form are visible.",
+        "pass": true
+      },
+      {
+        "index": 359,
+        "key": "b84dbe4a15",
+        "brief": "b2-standup",
+        "note": "The team overview includes the date and two missing updates. Teammate cards, blocked status and post form render at both widths.",
+        "pass": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>Archived response preview</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #f6f7f9;
+        color: #15202b;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      #view {
+        margin: auto;
+        max-width: 1060px;
+        min-width: 0;
+      }
+      #view [data-mdocui] {
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <script type="module" src="./trial.ts"></script>
+  </body>
+</html>

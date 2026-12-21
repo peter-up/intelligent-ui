@@ -1,0 +1,8181 @@
+[
+  {
+    "name": "Card",
+    "description": "Styled container. variant: \"card\" (default, elevated) | \"sunk\" (recessed) | \"clear\" (transparent). Always full width. Accepts all Stack flex params (default: di Nested children: children (list)",
+    "category": "Layout and basics",
+    "example": "<Card gap=\"m\"><CardHeader title=\"Project progress\" subtitle=\"This week\"/><TextContent text=\"8 tasks completed\" size=\"large-heavy\"/></Card>",
+    "children": {
+      "kind": "content"
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "direction",
+      "gap",
+      "wrap"
+    ],
+    "compactProps": [],
+    "displayDescription": "Styled container. variant: \"card\" (default, elevated) | \"sunk\" (recessed) | \"clear\" (transparent). Always full width. Accepts all Stack flex params (default: di",
+    "fields": [
+      {
+        "name": "variant",
+        "type": "card|sunk|clear",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "type": "row|column",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "type": "none|xs|s|m|l|xl|2xl",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "start|center|end|stretch|baseline",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "type": "start|center|end|between|around|evenly",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "TextContent",
+    "description": "Text block. Supports markdown. Optional size: \"small\" | \"default\" | \"large\" | \"small-heavy\" | \"large-heavy\".",
+    "category": "Layout and basics",
+    "example": "<Card gap=\"m\"><CardHeader title=\"Project progress\" subtitle=\"This week\"/><TextContent text=\"8 tasks completed\" size=\"large-heavy\"/></Card>",
+    "children": {
+      "kind": "text",
+      "prop": "text",
+      "recoveryOnly": true
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "text"
+    ],
+    "compactProps": [],
+    "displayDescription": "Text block. Supports markdown. Optional size: \"small\" | \"default\" | \"large\" | \"small-heavy\" | \"large-heavy\".",
+    "fields": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "size",
+        "type": "small|default|large|small-heavy|large-heavy",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "MarkDownRenderer",
+    "description": "Renders markdown text with optional container variant",
+    "category": "Layout and basics",
+    "example": "<MarkDownRenderer textMarkdown=\"**Weekly update** · 8 tasks completed.\" />",
+    "children": {
+      "kind": "text",
+      "prop": "textMarkdown",
+      "recoveryOnly": false
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "textMarkdown"
+    ],
+    "compactProps": [],
+    "displayDescription": "Renders markdown text with optional container variant",
+    "fields": [
+      {
+        "name": "textMarkdown",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "clear|card|sunk",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "CardHeader",
+    "description": "Header with optional title and subtitle",
+    "category": "Layout and basics",
+    "example": "<Card gap=\"m\"><CardHeader title=\"Project progress\" subtitle=\"This week\"/><TextContent text=\"8 tasks completed\" size=\"large-heavy\"/></Card>",
+    "children": {
+      "kind": "content",
+      "deduplicate": {
+        "Heading": "title",
+        "TextContent": "subtitle"
+      }
+    },
+    "hints": [
+      {
+        "text": "Use CardHeader title=\"...\" subtitle=\"...\"."
+      }
+    ],
+    "prompt": {
+      "preferred": "props",
+      "example": "<CardHeader title=\"Orders\" subtitle=\"This week\"/>"
+    },
+    "display": true,
+    "minimalProps": [
+      "title",
+      "subtitle"
+    ],
+    "compactProps": [
+      "title",
+      "subtitle"
+    ],
+    "displayDescription": "Header with optional title and subtitle",
+    "fields": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Callout",
+    "description": "Callout banner. Optional visible is a reactive $boolean — auto-dismisses after 3s by setting $visible to false.",
+    "category": "Feedback and status",
+    "example": "<Callout variant=\"success\" title=\"Saved\" description=\"Changes saved to your draft.\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "title",
+      "description"
+    ],
+    "compactProps": [],
+    "displayDescription": "Callout banner. Optional visible is a reactive $boolean — auto-dismisses after 3s by setting $visible to false.",
+    "fields": [
+      {
+        "name": "variant",
+        "type": "info|warning|error|success|neutral",
+        "required": true
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "TextCallout",
+    "description": "Text callout with variant, title, and description",
+    "category": "Feedback and status",
+    "example": "<TextCallout variant=\"info\" title=\"Tip\" description=\"Select the title to expand this section.\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "title",
+      "description"
+    ],
+    "compactProps": [],
+    "displayDescription": "Text callout with variant, title, and description",
+    "fields": [
+      {
+        "name": "variant",
+        "type": "neutral|info|warning|success|danger",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "CodeBlock",
+    "description": "Syntax-highlighted code block",
+    "category": "Layout and basics",
+    "example": "<CodeBlock language=\"ts\" codeString=\"const total = 24\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "language",
+      "codeString"
+    ],
+    "compactProps": [],
+    "displayDescription": "Syntax-highlighted code block",
+    "fields": [
+      {
+        "name": "language",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "codeString",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Image",
+    "description": "Image with alt text and optional URL",
+    "category": "Images and avatars",
+    "example": "<Image alt=\"Mountain view\" src=\"/ridge.webp\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "alt",
+      "src"
+    ],
+    "compactProps": [],
+    "displayDescription": "Image with alt text and optional URL",
+    "fields": [
+      {
+        "name": "alt",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "ImageBlock",
+    "description": "Image block with loading state",
+    "category": "Images and avatars",
+    "example": "<ImageBlock src=\"/sky.webp\" alt=\"night sky\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "src",
+      "alt"
+    ],
+    "compactProps": [],
+    "displayDescription": "Image block with loading state",
+    "fields": [
+      {
+        "name": "src",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "ImageGallery",
+    "description": "Gallery grid of images with modal preview",
+    "category": "Images and avatars",
+    "example": "<ImageGallery images={[{\"src\":\"/ridge.webp\",\"alt\":\"Mountain view\"},{\"src\":\"/sky.webp\",\"alt\":\"night sky\"}]}/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "images"
+    ],
+    "compactProps": [],
+    "displayDescription": "Gallery grid of images with modal preview",
+    "fields": [
+      {
+        "name": "images",
+        "type": "Array<unknown>",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Separator",
+    "description": "Visual divider between content sections",
+    "category": "Layout and basics",
+    "example": "<Card><Heading text=\"Afternoon\"/><Separator/><TextContent text=\"Team review\"/></Card>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "orientation",
+      "decorative"
+    ],
+    "compactProps": [],
+    "displayDescription": "Visual divider between content sections",
+    "fields": [
+      {
+        "name": "orientation",
+        "type": "horizontal|vertical",
+        "required": false
+      },
+      {
+        "name": "decorative",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "HorizontalBarChart",
+    "description": "Horizontal bars; prefer when category labels are long or for ranked lists Nested children: series (list)",
+    "category": "Data visualization",
+    "example": "<HorizontalBarChart labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\"]}><Series category=\"Orders\" values={[20,35,29,48,40]}/><Series category=\"Deliveries\" values={[10,21,15,31,38]}/></HorizontalBarChart>",
+    "children": {
+      "kind": "collection",
+      "slot": "series",
+      "accept": [
+        "Series"
+      ],
+      "data": true
+    },
+    "shorthand": {
+      "kind": "chart",
+      "series": "Series"
+    },
+    "prompt": {
+      "preferred": "shorthand"
+    },
+    "display": true,
+    "minimalProps": [
+      "labels",
+      "xLabel",
+      "yLabel"
+    ],
+    "compactProps": [],
+    "displayDescription": "Horizontal bars; prefer when category labels are long or for ranked lists",
+    "fields": [
+      {
+        "name": "labels",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "grouped|stacked",
+        "required": false
+      },
+      {
+        "name": "xLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "yLabel",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Series",
+    "description": "One data series",
+    "category": "Data visualization",
+    "example": "<LineChart labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\"]}><Series category=\"Orders\" values={[20,35,29,48,40]}/><Series category=\"Deliveries\" values={[10,21,15,31,38]}/></LineChart>",
+    "children": {
+      "kind": "none"
+    },
+    "hints": [
+      {
+        "text": "Nest Series inside its chart. Match values to labels."
+      }
+    ],
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "category",
+      "values"
+    ],
+    "compactProps": [],
+    "displayDescription": "One data series",
+    "fields": [
+      {
+        "name": "category",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "values",
+        "type": "Array<unknown>",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "RadarChart",
+    "description": "Spider/web chart; use for comparing multiple variables across one or more entities Nested children: series (list)",
+    "category": "Data visualization",
+    "example": "<RadarChart labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\"]}><Series category=\"Orders\" values={[20,35,29,48,40]}/><Series category=\"Deliveries\" values={[10,21,15,31,38]}/></RadarChart>",
+    "children": {
+      "kind": "collection",
+      "slot": "series",
+      "accept": [
+        "Series"
+      ],
+      "data": true
+    },
+    "shorthand": {
+      "kind": "chart",
+      "series": "Series"
+    },
+    "prompt": {
+      "preferred": "shorthand"
+    },
+    "display": true,
+    "minimalProps": [
+      "labels"
+    ],
+    "compactProps": [],
+    "displayDescription": "Spider/web chart; use for comparing multiple variables across one or more entities",
+    "fields": [
+      {
+        "name": "labels",
+        "type": "Array<unknown>",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "PieChart",
+    "description": "Circular slices; use plucked arrays: PieChart(data.categories, data.values)",
+    "category": "Data visualization",
+    "example": "<PieChart labels={[\"Direct\",\"Partners\",\"Other\"]} values={[50,30,20]}/>",
+    "children": {
+      "kind": "collection",
+      "slot": "slices",
+      "accept": [
+        "Slice"
+      ],
+      "data": true
+    },
+    "prompt": {
+      "preferred": "props",
+      "example": "<PieChart labels={[\"Tea\",\"Coffee\"]} values={[60,40]}/>"
+    },
+    "display": true,
+    "minimalProps": [
+      "labels",
+      "values",
+      "appearance"
+    ],
+    "compactProps": [],
+    "displayDescription": "Circular slices; use plucked arrays: PieChart(data.categories, data.values)",
+    "fields": [
+      {
+        "name": "labels",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "values",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "pie|donut",
+        "required": false
+      },
+      {
+        "name": "appearance",
+        "type": "circular|semiCircular",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "RadialChart",
+    "description": "Radial bars; use plucked arrays: RadialChart(data.categories, data.values)",
+    "category": "Data visualization",
+    "example": "<RadialChart labels={[\"Direct\",\"Partners\",\"Other\"]} values={[50,30,20]}/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "labels",
+      "values"
+    ],
+    "compactProps": [],
+    "displayDescription": "Radial bars; use plucked arrays: RadialChart(data.categories, data.values)",
+    "fields": [
+      {
+        "name": "labels",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "values",
+        "type": "Array<unknown>",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "SingleStackedBarChart",
+    "description": "Single horizontal stacked bar; use plucked arrays: SingleStackedBarChart(data.categories, data.values)",
+    "category": "Data visualization",
+    "example": "<SingleStackedBarChart labels={[\"Direct\",\"Partners\",\"Other\"]} values={[50,30,20]}/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "labels",
+      "values"
+    ],
+    "compactProps": [],
+    "displayDescription": "Single horizontal stacked bar; use plucked arrays: SingleStackedBarChart(data.categories, data.values)",
+    "fields": [
+      {
+        "name": "labels",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "values",
+        "type": "Array<unknown>",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "ScatterChart",
+    "description": "X/Y scatter plot; use for correlations, distributions, and clustering Nested children: datasets (list)",
+    "category": "Data visualization",
+    "example": "<ScatterChart xLabel=\"Hours\" yLabel=\"Units\"><ScatterSeries name=\"Sample\"><Point x={1} y={3}/><Point x={2} y={6}/><Point x={3} y={5}/></ScatterSeries></ScatterChart>",
+    "children": {
+      "kind": "collection",
+      "slot": "datasets",
+      "accept": [
+        "ScatterSeries"
+      ],
+      "data": true
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "xLabel",
+      "yLabel"
+    ],
+    "compactProps": [],
+    "displayDescription": "X/Y scatter plot; use for correlations, distributions, and clustering",
+    "fields": [
+      {
+        "name": "xLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "yLabel",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "ScatterSeries",
+    "description": "Named dataset Nested children: points (list)",
+    "category": "Data visualization",
+    "example": "<ScatterChart xLabel=\"Hours\" yLabel=\"Units\"><ScatterSeries name=\"Sample\"><Point x={1} y={3}/><Point x={2} y={6}/><Point x={3} y={5}/></ScatterSeries></ScatterChart>",
+    "children": {
+      "kind": "collection",
+      "slot": "points",
+      "accept": [
+        "Point"
+      ],
+      "data": true
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "name"
+    ],
+    "compactProps": [],
+    "displayDescription": "Named dataset",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Point",
+    "description": "Data point with numeric coordinates",
+    "category": "Data visualization",
+    "example": "<ScatterChart xLabel=\"Hours\" yLabel=\"Units\"><ScatterSeries name=\"Sample\"><Point x={1} y={3}/><Point x={2} y={6}/><Point x={3} y={5}/></ScatterSeries></ScatterChart>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "x",
+      "y",
+      "z"
+    ],
+    "compactProps": [],
+    "displayDescription": "Data point with numeric coordinates",
+    "fields": [
+      {
+        "name": "x",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "y",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "z",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "AreaChart",
+    "description": "Filled area under lines; use for cumulative totals or volume trends over time Nested children: series (list)",
+    "category": "Data visualization",
+    "example": "<AreaChart labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\"]}><Series category=\"Orders\" values={[20,35,29,48,40]}/><Series category=\"Deliveries\" values={[10,21,15,31,38]}/></AreaChart>",
+    "children": {
+      "kind": "collection",
+      "slot": "series",
+      "accept": [
+        "Series"
+      ],
+      "data": true
+    },
+    "shorthand": {
+      "kind": "chart",
+      "series": "Series"
+    },
+    "prompt": {
+      "preferred": "shorthand"
+    },
+    "display": true,
+    "minimalProps": [
+      "labels",
+      "xLabel",
+      "yLabel"
+    ],
+    "compactProps": [],
+    "displayDescription": "Filled area under lines; use for cumulative totals or volume trends over time",
+    "fields": [
+      {
+        "name": "labels",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "linear|natural|step",
+        "required": false
+      },
+      {
+        "name": "xLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "yLabel",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "BarChart",
+    "description": "Vertical bars; use for comparing values across categories with one or more series Nested children: series (list)",
+    "category": "Data visualization",
+    "example": "<BarChart labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\"]}><Series category=\"Orders\" values={[20,35,29,48,40]}/><Series category=\"Deliveries\" values={[10,21,15,31,38]}/></BarChart>",
+    "children": {
+      "kind": "collection",
+      "slot": "series",
+      "accept": [
+        "Series"
+      ],
+      "data": true
+    },
+    "shorthand": {
+      "kind": "chart",
+      "series": "Series"
+    },
+    "prompt": {
+      "preferred": "shorthand"
+    },
+    "display": true,
+    "minimalProps": [
+      "labels",
+      "xLabel",
+      "yLabel"
+    ],
+    "compactProps": [],
+    "displayDescription": "Vertical bars; use for comparing values across categories with one or more series",
+    "fields": [
+      {
+        "name": "labels",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "grouped|stacked",
+        "required": false
+      },
+      {
+        "name": "xLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "yLabel",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "LineChart",
+    "description": "Lines over categories; use for trends and continuous data over time Nested children: series (list)",
+    "category": "Data visualization",
+    "example": "<LineChart labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\"]}><Series category=\"Orders\" values={[20,35,29,48,40]}/><Series category=\"Deliveries\" values={[10,21,15,31,38]}/></LineChart>",
+    "children": {
+      "kind": "collection",
+      "slot": "series",
+      "accept": [
+        "Series"
+      ],
+      "data": true
+    },
+    "shorthand": {
+      "kind": "chart",
+      "series": "Series"
+    },
+    "prompt": {
+      "preferred": "shorthand"
+    },
+    "display": true,
+    "minimalProps": [
+      "labels",
+      "xLabel",
+      "yLabel"
+    ],
+    "compactProps": [],
+    "displayDescription": "Lines over categories; use for trends and continuous data over time",
+    "fields": [
+      {
+        "name": "labels",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "linear|natural|step",
+        "required": false
+      },
+      {
+        "name": "xLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "yLabel",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Table",
+    "description": "Data table — column-oriented. Each Col holds its own data array. Nested children: columns (list)",
+    "category": "Data visualization",
+    "example": "<Table><Col label=\"Product\" data={[\"Black tea\",\"Green tea\"]}/><Col label=\"Units sold\" type=\"number\" data={[128,75]}/><Col label=\"Action\" type=\"action\" data={[\"View\",\"View\"]}/></Table>",
+    "children": {
+      "kind": "collection",
+      "slot": "columns",
+      "accept": [
+        "Col"
+      ],
+      "data": true
+    },
+    "shorthand": {
+      "kind": "table",
+      "column": "Col"
+    },
+    "prompt": {
+      "preferred": "shorthand",
+      "example": "<Table columns={[\"Item\",\"Qty\",{\"label\":\"Order\",\"type\":\"action\"}]} rows={[[\"Tea\",2,\"Reorder\"]]}/>"
+    },
+    "display": true,
+    "minimalProps": [],
+    "compactProps": [],
+    "displayDescription": "Data table — column-oriented. Each Col holds its own data array.",
+    "fields": [],
+    "events": []
+  },
+  {
+    "name": "Col",
+    "description": "Column definition — holds label + data array",
+    "category": "Data visualization",
+    "example": "<Table><Col label=\"Product\" data={[\"Black tea\",\"Green tea\"]}/><Col label=\"Units sold\" type=\"number\" data={[128,75]}/><Col label=\"Action\" type=\"action\" data={[\"View\",\"View\"]}/></Table>",
+    "children": {
+      "kind": "none"
+    },
+    "hints": [
+      {
+        "text": "Use type=\"action\" for clickable columns."
+      }
+    ],
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "label",
+      "data",
+      "type"
+    ],
+    "compactProps": [],
+    "displayDescription": "Column definition — holds label + data array",
+    "fields": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "data",
+        "type": "Array<unknown>",
+        "required": true
+      },
+      {
+        "name": "type",
+        "type": "string|number|action",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onClick",
+        "type": "void"
+      }
+    ]
+  },
+  {
+    "name": "TagBlock",
+    "description": "tags is an array of strings",
+    "category": "Feedback and status",
+    "example": "<TagBlock tags={[\"Available\",\"Delivery available\"]}/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "tags"
+    ],
+    "compactProps": [],
+    "displayDescription": "tags is an array of strings",
+    "fields": [
+      {
+        "name": "tags",
+        "type": "Array<unknown>",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Form",
+    "description": "Form container with fields and explicit action buttons Nested children: buttons (one), fields (list)",
+    "category": "Forms and options",
+    "example": "<Form name=\"signup\"><FormControl label=\"Email\" hint=\"We will send a confirmation email\"><Input type=\"email\" name=\"email\" placeholder=\"name@example.com\"/></FormControl><Buttons><Button label=\"Subscribe\" action={[\"subscribe\"]}/></Buttons></Form>",
+    "children": {
+      "kind": "slots",
+      "slots": {
+        "fields": {
+          "accept": [
+            "FormControl",
+            "Input",
+            "TextArea",
+            "Select",
+            "DatePicker",
+            "Slider",
+            "CheckBoxGroup",
+            "RadioGroup",
+            "SwitchGroup",
+            "CalendarBlock"
+          ]
+        },
+        "buttons": {
+          "accept": [
+            "Buttons",
+            "Button"
+          ]
+        },
+        "content": {
+          "accept": [
+            "Card",
+            "Heading",
+            "CardHeader",
+            "TextContent",
+            "Label",
+            "Separator",
+            "Alert",
+            "Callout"
+          ]
+        }
+      }
+    },
+    "shorthand": {
+      "kind": "form",
+      "field": "FormControl",
+      "group": "Buttons",
+      "button": "Button",
+      "inputs": [
+        "Input",
+        "TextArea",
+        "Select",
+        "DatePicker",
+        "Slider",
+        "CheckBoxGroup",
+        "RadioGroup",
+        "SwitchGroup",
+        "CalendarBlock"
+      ]
+    },
+    "hints": [
+      {
+        "text": "Give every Form a unique name."
+      },
+      {
+        "text": "End nested fields with Buttons.",
+        "requires": [
+          "Buttons",
+          "FormControl"
+        ]
+      }
+    ],
+    "prompt": {
+      "preferred": "composed",
+      "requires": [
+        "FormControl",
+        "Input",
+        "Buttons",
+        "Button"
+      ],
+      "example": "<Form name=\"signup\"><FormControl label=\"Email\"><Input name=\"email\" type=\"email\"/></FormControl><Buttons items={[\"Subscribe\"]}/></Form>"
+    },
+    "display": true,
+    "minimalProps": [
+      "name"
+    ],
+    "compactProps": [],
+    "displayDescription": "Form container with fields and explicit action buttons",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": [
+      {
+        "name": "onSubmit",
+        "type": "object"
+      }
+    ]
+  },
+  {
+    "name": "Buttons",
+    "description": "Group of Button components. direction: \"row\" (default) | \"column\". Nested children: buttons (list)",
+    "category": "Forms and options",
+    "example": "<Form name=\"signup\"><FormControl label=\"Email\" hint=\"We will send a confirmation email\"><Input type=\"email\" name=\"email\" placeholder=\"name@example.com\"/></FormControl><Buttons><Button label=\"Subscribe\" action={[\"subscribe\"]}/></Buttons></Form>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "Button",
+        "DialogBlock",
+        "AlertDialogBlock",
+        "DrawerBlock"
+      ]
+    },
+    "shorthand": {
+      "kind": "items",
+      "prop": "items",
+      "item": "Button",
+      "fields": [
+        "label",
+        "variant"
+      ],
+      "stringFields": [
+        "label"
+      ]
+    },
+    "prompt": {
+      "preferred": "shorthand",
+      "example": "<Buttons items={[\"Save\",\"Cancel\"]}/>"
+    },
+    "display": true,
+    "minimalProps": [
+      "direction"
+    ],
+    "compactProps": [],
+    "displayDescription": "Group of Button components. direction: \"row\" (default) | \"column\".",
+    "fields": [
+      {
+        "name": "direction",
+        "type": "row|column",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Button",
+    "description": "Clickable button",
+    "category": "Forms and options",
+    "example": "<Form name=\"signup\"><FormControl label=\"Email\" hint=\"We will send a confirmation email\"><Input type=\"email\" name=\"email\" placeholder=\"name@example.com\"/></FormControl><Buttons><Button label=\"Subscribe\" action={[\"subscribe\"]}/></Buttons></Form>",
+    "children": {
+      "kind": "text",
+      "prop": "label",
+      "recoveryOnly": false
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "label",
+      "action",
+      "type"
+    ],
+    "compactProps": [],
+    "displayDescription": "Clickable button",
+    "fields": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "action",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "primary|secondary|tertiary",
+        "required": false
+      },
+      {
+        "name": "type",
+        "type": "normal|destructive",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "extra-small|small|medium|large",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onClick",
+        "type": "void"
+      }
+    ]
+  },
+  {
+    "name": "FormControl",
+    "description": "Field with label, input component, and optional hint text Nested children: input (one)",
+    "category": "Forms and options",
+    "example": "<Form name=\"signup\"><FormControl label=\"Email\" hint=\"We will send a confirmation email\"><Input type=\"email\" name=\"email\" placeholder=\"name@example.com\"/></FormControl><Buttons><Button label=\"Subscribe\" action={[\"subscribe\"]}/></Buttons></Form>",
+    "children": {
+      "kind": "single",
+      "accept": [
+        "Input",
+        "TextArea",
+        "Select",
+        "DatePicker",
+        "Slider",
+        "CheckBoxGroup",
+        "RadioGroup",
+        "SwitchGroup",
+        "CalendarBlock"
+      ]
+    },
+    "hints": [
+      {
+        "text": "Use one input per FormControl."
+      }
+    ],
+    "prompt": {
+      "preferred": "composed",
+      "hint": "One input per field."
+    },
+    "display": true,
+    "minimalProps": [
+      "label",
+      "hint"
+    ],
+    "compactProps": [],
+    "displayDescription": "Field with label, input component, and optional hint text",
+    "fields": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Input",
+    "description": "Input",
+    "category": "Forms and options",
+    "example": "<Form name=\"signup\"><FormControl label=\"Email\" hint=\"We will send a confirmation email\"><Input type=\"email\" name=\"email\" placeholder=\"name@example.com\"/></FormControl><Buttons><Button label=\"Subscribe\" action={[\"subscribe\"]}/></Buttons></Form>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "name",
+      "placeholder",
+      "type",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "Input",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "type",
+        "type": "text|email|password|number|url",
+        "required": false
+      },
+      {
+        "name": "rules",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "TextArea",
+    "description": "TextArea",
+    "category": "Forms and options",
+    "example": "<TextArea name=\"notes\" rows={3} placeholder=\"Add a note\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "name",
+      "placeholder",
+      "rows",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "TextArea",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "rules",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "Select",
+    "description": "Select Nested children: items (list)",
+    "category": "Forms and options",
+    "example": "<Select name=\"period\" placeholder=\"Select a period\"><SelectItem label=\"This week\" value=\"week\"/><SelectItem label=\"This month\" value=\"month\"/></Select>",
+    "children": {
+      "kind": "collection",
+      "slot": "items",
+      "accept": [
+        "SelectItem"
+      ],
+      "data": true
+    },
+    "shorthand": {
+      "kind": "items",
+      "prop": "options",
+      "item": "SelectItem",
+      "fields": [
+        "label",
+        "value"
+      ],
+      "stringFields": [
+        "label",
+        "value"
+      ],
+      "uniqueBy": "value"
+    },
+    "prompt": {
+      "preferred": "shorthand",
+      "example": "<Select name=\"period\" options={[\"Day\",\"Week\"]}/>"
+    },
+    "display": true,
+    "minimalProps": [
+      "name",
+      "placeholder",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "Select",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rules",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "small|medium|large",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "SelectItem",
+    "description": "Option for Select",
+    "category": "Forms and options",
+    "example": "<Select name=\"period\" placeholder=\"Select a period\"><SelectItem label=\"This week\" value=\"week\"/><SelectItem label=\"This month\" value=\"month\"/></Select>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "value",
+      "label"
+    ],
+    "compactProps": [],
+    "displayDescription": "Option for Select",
+    "fields": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "DatePicker",
+    "description": "DatePicker",
+    "category": "Forms and options",
+    "example": "<DatePicker name=\"arrival\" mode=\"range\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "name",
+      "mode",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "DatePicker",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "mode",
+        "type": "single|range",
+        "required": false
+      },
+      {
+        "name": "rules",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "Array<unknown>",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "Slider",
+    "description": "Numeric slider input; supports continuous and discrete (stepped) variants",
+    "category": "Forms and options",
+    "example": "<Slider name=\"amount\" label=\"Quantity\" variant=\"discrete\" min={1} max={100} value={[42]}/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "name",
+      "min",
+      "max",
+      "step",
+      "defaultValue",
+      "label",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "Numeric slider input; supports continuous and discrete (stepped) variants",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "continuous|discrete",
+        "required": true
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rules",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "Array<unknown>",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "CheckBoxGroup",
+    "description": "CheckBoxGroup Nested children: items (list)",
+    "category": "Forms and options",
+    "example": "<CheckBoxGroup name=\"notifications\"><CheckBoxItem name=\"mail\" label=\"Email\" description=\"Weekly\"/><CheckBoxItem name=\"app\" label=\"In-app notifications\" description=\"Real time\"/></CheckBoxGroup>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "CheckBoxItem"
+      ]
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "name",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "CheckBoxGroup",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "rules",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "Array<unknown>",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "CheckBoxItem",
+    "description": "CheckBoxItem",
+    "category": "Forms and options",
+    "example": "<CheckBoxGroup name=\"notifications\"><CheckBoxItem name=\"mail\" label=\"Email\" description=\"Weekly\"/><CheckBoxItem name=\"app\" label=\"In-app notifications\" description=\"Real time\"/></CheckBoxGroup>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "label",
+      "description",
+      "name",
+      "defaultChecked"
+    ],
+    "compactProps": [],
+    "displayDescription": "CheckBoxItem",
+    "fields": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "RadioGroup",
+    "description": "RadioGroup Nested children: items (list)",
+    "category": "Forms and options",
+    "example": "<RadioGroup name=\"delivery\" defaultValue=\"today\"><RadioItem label=\"Today\" description=\"Same-day delivery\" value=\"today\"/><RadioItem label=\"Tomorrow\" description=\"Next-day delivery\" value=\"tomorrow\"/></RadioGroup>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "RadioItem"
+      ]
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "name",
+      "defaultValue",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "RadioGroup",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rules",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "RadioItem",
+    "description": "RadioItem",
+    "category": "Forms and options",
+    "example": "<RadioGroup name=\"delivery\" defaultValue=\"today\"><RadioItem label=\"Today\" description=\"Same-day delivery\" value=\"today\"/><RadioItem label=\"Tomorrow\" description=\"Next-day delivery\" value=\"tomorrow\"/></RadioGroup>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "label",
+      "description",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "RadioItem",
+    "fields": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Steps",
+    "description": "Step-by-step guide Nested children: items (list)",
+    "category": "Navigation and lists",
+    "example": "<Steps><StepsItem title=\"Confirm order\" details=\"Check your shipping address\"/><StepsItem title=\"Ship\" details=\"Expected tomorrow\"/></Steps>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "StepsItem"
+      ]
+    },
+    "shorthand": {
+      "kind": "items",
+      "prop": "items",
+      "item": "StepsItem",
+      "fields": [
+        "title",
+        "details"
+      ]
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [],
+    "compactProps": [],
+    "displayDescription": "Step-by-step guide",
+    "fields": [],
+    "events": []
+  },
+  {
+    "name": "StepsItem",
+    "description": "title and details text for one step",
+    "category": "Navigation and lists",
+    "example": "<Steps><StepsItem title=\"Confirm order\" details=\"Check your shipping address\"/><StepsItem title=\"Ship\" details=\"Expected tomorrow\"/></Steps>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "title",
+      "details"
+    ],
+    "compactProps": [],
+    "displayDescription": "title and details text for one step",
+    "fields": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "details",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Tabs",
+    "description": "Tabbed container Nested children: items (list)",
+    "category": "Navigation and lists",
+    "example": "<Tabs><TabItem value=\"overview\" trigger=\"Overview\"><TextContent text=\"12 completed\"/></TabItem><TabItem trigger=\"Details\" value=\"details\"><TextContent text=\"3 remaining\"/></TabItem></Tabs>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "TabItem"
+      ]
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [],
+    "compactProps": [],
+    "displayDescription": "Tabbed container",
+    "fields": [],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "TabItem",
+    "description": "value is unique id, trigger is tab label, content is array of components Nested children: content (list)",
+    "category": "Navigation and lists",
+    "example": "<Tabs><TabItem value=\"overview\" trigger=\"Overview\"><TextContent text=\"12 completed\"/></TabItem><TabItem trigger=\"Details\" value=\"details\"><TextContent text=\"3 remaining\"/></TabItem></Tabs>",
+    "children": {
+      "kind": "content"
+    },
+    "hints": [
+      {
+        "text": "Include panel content."
+      }
+    ],
+    "prompt": {
+      "preferred": "composed",
+      "hint": "The tab body holds its visible content."
+    },
+    "display": true,
+    "minimalProps": [
+      "value",
+      "trigger"
+    ],
+    "compactProps": [],
+    "displayDescription": "value is unique id, trigger is tab label, content is array of components",
+    "fields": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "trigger",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Carousel",
+    "description": "Horizontal scrollable carousel Nested children: children (list)",
+    "category": "Navigation and lists",
+    "example": "<Carousel><Card><Heading text=\"Plan A\"/></Card><Card><Heading text=\"Plan B\"/></Card></Carousel>",
+    "children": {
+      "kind": "content"
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [],
+    "compactProps": [],
+    "displayDescription": "Horizontal scrollable carousel",
+    "fields": [
+      {
+        "name": "variant",
+        "type": "card|sunk",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "Slice",
+    "description": "One slice with label and numeric value",
+    "category": "Data visualization",
+    "example": "<Slice category=\"Direct traffic\" value={32}/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "category",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "One slice with label and numeric value",
+    "fields": [
+      {
+        "name": "category",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Label",
+    "description": "Text label",
+    "category": "Layout and basics",
+    "example": "<Label text=\"Delivery method\"/>",
+    "children": {
+      "kind": "text",
+      "prop": "text",
+      "recoveryOnly": true
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "text"
+    ],
+    "compactProps": [],
+    "displayDescription": "Text label",
+    "fields": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "SwitchGroup",
+    "description": "Group of switch toggles Nested children: items (list)",
+    "category": "Forms and options",
+    "example": "<SwitchGroup name=\"preferences\"><SwitchItem label=\"Receive messages\" name=\"messages\" defaultChecked/></SwitchGroup>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "SwitchItem",
+        "Label"
+      ]
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "name",
+      "value"
+    ],
+    "compactProps": [],
+    "displayDescription": "Group of switch toggles",
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "clear|card|sunk",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "Array<unknown>",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "SwitchItem",
+    "description": "Individual switch toggle",
+    "category": "Forms and options",
+    "example": "<SwitchGroup name=\"preferences\"><SwitchItem label=\"Receive messages\" name=\"messages\" defaultChecked/></SwitchGroup>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "label",
+      "description",
+      "name",
+      "defaultChecked"
+    ],
+    "compactProps": [],
+    "displayDescription": "Individual switch toggle",
+    "fields": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Accordion",
+    "description": "Collapsible sections Nested children: items (list)",
+    "category": "Navigation and lists",
+    "example": "<Accordion><AccordionItem value=\"methods\" trigger=\"How does shipping work?\"><TextContent text=\"Orders ship the next day.\"/></AccordionItem></Accordion>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "AccordionItem"
+      ]
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [],
+    "compactProps": [],
+    "displayDescription": "Collapsible sections",
+    "fields": [],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "AccordionItem",
+    "description": "value is unique id, trigger is section title Nested children: content (list)",
+    "category": "Navigation and lists",
+    "example": "<Accordion><AccordionItem value=\"methods\" trigger=\"How does shipping work?\"><TextContent text=\"Orders ship the next day.\"/></AccordionItem></Accordion>",
+    "children": {
+      "kind": "content"
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "value",
+      "trigger"
+    ],
+    "compactProps": [],
+    "displayDescription": "value is unique id, trigger is section title",
+    "fields": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "trigger",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Tag",
+    "description": "Styled tag/badge with optional icon and variant",
+    "category": "Feedback and status",
+    "example": "<Tag text=\"Live\" variant=\"success\"/>",
+    "children": {
+      "kind": "text",
+      "prop": "text",
+      "recoveryOnly": false
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "text",
+      "icon"
+    ],
+    "compactProps": [],
+    "displayDescription": "Styled tag/badge with optional icon and variant",
+    "fields": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "icon",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "sm|md|lg",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "neutral|info|success|warning|danger",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "FollowUpBlock",
+    "description": "List of clickable follow-up suggestions placed at the end of a response Nested children: items (list)",
+    "category": "Navigation and lists",
+    "example": "<FollowUpBlock><FollowUpItem text=\"Analyze by month\"/><FollowUpItem text=\"View details\"/></FollowUpBlock>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "FollowUpItem"
+      ]
+    },
+    "shorthand": {
+      "kind": "items",
+      "prop": "items",
+      "item": "FollowUpItem",
+      "fields": [
+        "text"
+      ],
+      "stringFields": [
+        "text"
+      ]
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [],
+    "compactProps": [],
+    "displayDescription": "List of clickable follow-up suggestions placed at the end of a response",
+    "fields": [],
+    "events": []
+  },
+  {
+    "name": "FollowUpItem",
+    "description": "Clickable follow-up suggestion; when clicked, sends text as user message",
+    "category": "Navigation and lists",
+    "example": "<FollowUpBlock><FollowUpItem text=\"Analyze by month\"/><FollowUpItem text=\"View details\"/></FollowUpBlock>",
+    "children": {
+      "kind": "text",
+      "prop": "text",
+      "recoveryOnly": false
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "text"
+    ],
+    "compactProps": [],
+    "displayDescription": "Clickable follow-up suggestion; when clicked, sends text as user message",
+    "fields": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": [
+      {
+        "name": "onClick",
+        "type": "void"
+      }
+    ]
+  },
+  {
+    "name": "ListBlock",
+    "description": "A list of items with number or image indicators Nested children: items (list)",
+    "category": "Navigation and lists",
+    "example": "<ListBlock variant=\"number\"><ListItem title=\"Check stock\" subtitle=\"32 units left\" actionLabel=\"View\"/><ListItem title=\"Confirm restock\" subtitle=\"Next Monday\"/></ListBlock>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "ListItem",
+        "Badge",
+        "Card"
+      ]
+    },
+    "shorthand": {
+      "kind": "items",
+      "prop": "items",
+      "item": "ListItem",
+      "fields": [
+        "title",
+        "subtitle"
+      ],
+      "stringFields": [
+        "title"
+      ]
+    },
+    "prompt": {
+      "preferred": "shorthand",
+      "example": "<ListBlock items={[\"Tea\",\"Coffee\"]}/>"
+    },
+    "display": true,
+    "minimalProps": [],
+    "compactProps": [],
+    "displayDescription": "A list of items with number or image indicators",
+    "fields": [
+      {
+        "name": "variant",
+        "type": "number|image",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "ListItem",
+    "description": "List row with a title, optional subtitle and image",
+    "category": "Navigation and lists",
+    "example": "<ListBlock variant=\"number\"><ListItem title=\"Check stock\" subtitle=\"32 units left\" actionLabel=\"View\"/><ListItem title=\"Confirm restock\" subtitle=\"Next Monday\"/></ListBlock>",
+    "children": {
+      "kind": "text",
+      "prop": "title",
+      "recoveryOnly": false
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "title",
+      "subtitle",
+      "image",
+      "actionLabel"
+    ],
+    "compactProps": [],
+    "displayDescription": "List row with a title, optional subtitle and image",
+    "fields": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "image",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "actionLabel",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onClick",
+        "type": "void"
+      }
+    ]
+  },
+  {
+    "name": "SectionBlock",
+    "description": "Collapsible accordion sections; use SectionItem for each section Nested children: sections (list)",
+    "category": "Navigation and lists",
+    "example": "<SectionBlock isFoldable><SectionItem value=\"methods\" trigger=\"How does shipping work?\"><TextContent text=\"Orders ship the next day.\"/></SectionItem></SectionBlock>",
+    "children": {
+      "kind": "content"
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "isFoldable"
+    ],
+    "compactProps": [],
+    "displayDescription": "Collapsible accordion sections; use SectionItem for each section",
+    "fields": [
+      {
+        "name": "isFoldable",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "SectionItem",
+    "description": "Section with a label and collapsible content, used inside SectionBlock Nested children: content (list)",
+    "category": "Navigation and lists",
+    "example": "<SectionBlock isFoldable><SectionItem value=\"methods\" trigger=\"How does shipping work?\"><TextContent text=\"Orders ship the next day.\"/></SectionItem></SectionBlock>",
+    "children": {
+      "kind": "content"
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "value",
+      "trigger"
+    ],
+    "compactProps": [],
+    "displayDescription": "Section with a label and collapsible content, used inside SectionBlock",
+    "fields": [
+      {
+        "name": "value",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "trigger",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Alert",
+    "description": "Alert banner with icon, title, and description",
+    "category": "Feedback and status",
+    "example": "<Alert variant=\"warning\" title=\"Check your details\" description=\"Some fields are missing.\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "title",
+      "description"
+    ],
+    "compactProps": [],
+    "displayDescription": "Alert banner with icon, title, and description",
+    "fields": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "default|destructive|info|success|warning",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Avatar",
+    "description": "Avatar image with a text fallback",
+    "category": "Images and avatars",
+    "example": "<Avatar fallback=\"AL\" alt=\"Alex Lee\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "src",
+      "alt",
+      "fallback"
+    ],
+    "compactProps": [],
+    "displayDescription": "Avatar image with a text fallback",
+    "fields": [
+      {
+        "name": "src",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "fallback",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Badge",
+    "description": "Small status or category badge",
+    "category": "Feedback and status",
+    "example": "<Badge text=\"Processing\" variant=\"secondary\"/>",
+    "children": {
+      "kind": "text",
+      "prop": "text",
+      "recoveryOnly": true
+    },
+    "hints": [
+      {
+        "text": "Badges cannot filter."
+      }
+    ],
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "text"
+    ],
+    "compactProps": [],
+    "displayDescription": "Small status or category badge",
+    "fields": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "variant",
+        "type": "default|secondary|destructive|outline|ghost|link",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Progress",
+    "description": "Progress bar with an optional label",
+    "category": "Feedback and status",
+    "example": "<Progress label=\"Progress\" value={72}/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "value",
+      "label"
+    ],
+    "compactProps": [],
+    "displayDescription": "Progress bar with an optional label",
+    "fields": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "PaginationBlock",
+    "description": "Page navigation for long result sets",
+    "category": "Navigation and lists",
+    "example": "<PaginationBlock currentPage={2} totalPages={8}/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "currentPage",
+      "totalPages"
+    ],
+    "compactProps": [],
+    "displayDescription": "Page navigation for long result sets",
+    "fields": [
+      {
+        "name": "currentPage",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "totalPages",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "CalendarBlock",
+    "description": "Inline calendar",
+    "category": "Forms and options",
+    "example": "<CalendarBlock mode=\"single\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "mode",
+      "defaultMonth",
+      "numberOfMonths",
+      "captionLayout"
+    ],
+    "compactProps": [],
+    "displayDescription": "Inline calendar",
+    "fields": [
+      {
+        "name": "mode",
+        "type": "single|multiple|range",
+        "required": false
+      },
+      {
+        "name": "defaultMonth",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "numberOfMonths",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "captionLayout",
+        "type": "label|dropdown",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string|number|boolean|null|Array<unknown>|object"
+      }
+    ]
+  },
+  {
+    "name": "DialogBlock",
+    "description": "Button that opens a modal dialog with content Nested children: content? (list)",
+    "category": "Dialogs and drawers",
+    "example": "<DialogBlock triggerLabel=\"View details\" title=\"Task progress\" description=\"8 tasks completed\"><Progress label=\"Progress\" value={80}/></DialogBlock>",
+    "children": {
+      "kind": "content"
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "triggerLabel",
+      "title",
+      "description"
+    ],
+    "compactProps": [],
+    "displayDescription": "Button that opens a modal dialog with content",
+    "fields": [
+      {
+        "name": "triggerLabel",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "triggerVariant",
+        "type": "default|destructive|outline|secondary|ghost|link",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "DrawerBlock",
+    "description": "Button that opens a slide-out drawer with content Nested children: content? (list)",
+    "category": "Dialogs and drawers",
+    "example": "<DrawerBlock triggerLabel=\"View details\" title=\"Task progress\" description=\"8 tasks completed\"><Progress label=\"Progress\" value={80}/></DrawerBlock>",
+    "children": {
+      "kind": "content"
+    },
+    "prompt": {
+      "preferred": "composed"
+    },
+    "display": true,
+    "minimalProps": [
+      "triggerLabel",
+      "title",
+      "description"
+    ],
+    "compactProps": [],
+    "displayDescription": "Button that opens a slide-out drawer with content",
+    "fields": [
+      {
+        "name": "triggerLabel",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "AlertDialogBlock",
+    "description": "Button that opens a confirm/cancel dialog",
+    "category": "Dialogs and drawers",
+    "example": "<AlertDialogBlock triggerLabel=\"View details\" title=\"Task progress\" description=\"8 tasks completed\"></AlertDialogBlock>",
+    "children": {
+      "kind": "none"
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "triggerLabel",
+      "title",
+      "description",
+      "confirmLabel",
+      "cancelLabel"
+    ],
+    "compactProps": [],
+    "displayDescription": "Button that opens a confirm/cancel dialog",
+    "fields": [
+      {
+        "name": "triggerLabel",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "confirmLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "cancelLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "triggerVariant",
+        "type": "default|destructive|outline|secondary|ghost|link",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onClick",
+        "type": "void"
+      }
+    ]
+  },
+  {
+    "name": "Heading",
+    "description": "Standalone heading",
+    "category": "Layout and basics",
+    "example": "<Heading text=\"Monthly goal\" level=\"h2\"/>",
+    "children": {
+      "kind": "text",
+      "prop": "text",
+      "recoveryOnly": true
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "text",
+      "level"
+    ],
+    "compactProps": [],
+    "displayDescription": "Standalone heading",
+    "fields": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "level",
+        "type": "h1|h2|h3|h4",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "Blockquote",
+    "description": "Quoted text with an optional citation",
+    "category": "Layout and basics",
+    "example": "<Blockquote text=\"Our goal today is to finish the prototype.\" cite=\"Team notes\"/>",
+    "children": {
+      "kind": "text",
+      "prop": "text",
+      "recoveryOnly": false
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "text",
+      "cite"
+    ],
+    "compactProps": [],
+    "displayDescription": "Quoted text with an optional citation",
+    "fields": [
+      {
+        "name": "text",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "cite",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "InlineCode",
+    "description": "Inline code span",
+    "category": "Layout and basics",
+    "example": "<InlineCode code=\"npm run dev\"/>",
+    "children": {
+      "kind": "text",
+      "prop": "code",
+      "recoveryOnly": false
+    },
+    "prompt": {
+      "preferred": "props"
+    },
+    "display": true,
+    "minimalProps": [
+      "code"
+    ],
+    "compactProps": [],
+    "displayDescription": "Inline code span",
+    "fields": [
+      {
+        "name": "code",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "card",
+    "description": "Group one task in a bordered card",
+    "category": "Layout",
+    "example": "<card title=\"Weekly goal\"><text>Complete three workouts</text><progress value={2} max={3}/></card>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [
+      "title"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "pad",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "padding",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "radius",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "clip",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dir",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "type": "integer[1..8]",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "row",
+    "description": "Arrange content horizontally",
+    "category": "Layout",
+    "example": "<row justify=\"between\"><text>Delivery</text><badge color=\"success\">Delivered</badge></row>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "pad",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "padding",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "radius",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "clip",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dir",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "type": "integer[1..8]",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "box",
+    "description": "Nestable flex container",
+    "category": "Layout",
+    "example": "<box border radius=\"lg\" padding={4}><title>Travel plans</title><caption>Hangzhou · Two days and one night</caption></box>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "pad",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "padding",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "radius",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "clip",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dir",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "type": "integer[1..8]",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "stack",
+    "description": "Stack elements vertically",
+    "category": "Layout",
+    "example": "<stack gap={3}><text>First stop · Lake</text><text>Second stop · Tea garden</text></stack>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "pad",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "padding",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "radius",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "clip",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dir",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "type": "integer[1..8]",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "grid",
+    "description": "Divide space into equal columns",
+    "category": "Layout",
+    "example": "<grid columns={2}><stat label=\"This week\" value={12}/><stat label=\"Last week\" value={9}/></grid>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [
+      "columns"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "pad",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "padding",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "radius",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "clip",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dir",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "type": "integer[1..8]",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "grid-item",
+    "description": "Wrap a single grid cell",
+    "category": "Layout",
+    "example": "<grid columns={2}><grid-item><badge>Morning</badge></grid-item><grid-item><badge>Afternoon</badge></grid-item></grid>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "pad",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "padding",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "radius",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "clip",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dir",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "type": "integer[1..8]",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "divider",
+    "description": "Separate adjacent content",
+    "category": "Layout",
+    "example": "<box><text>Subtotal $60</text><divider/><bold>Total $60</bold></box>",
+    "children": {
+      "kind": "none"
+    },
+    "display": true,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "list",
+    "description": "Ordered list",
+    "category": "Layout",
+    "example": "<list><list-item>Check the build</list-item><list-item>Publish a release</list-item></list>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "list-item"
+      ]
+    },
+    "display": true,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "list-item",
+    "description": "Item inside a list",
+    "category": "Layout",
+    "example": "<list><list-item>Check the build</list-item><list-item>Publish a release</list-item></list>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "table",
+    "description": "Horizontally scrollable table",
+    "category": "Layout",
+    "example": "<table>\n  <table-row><table-cell>City</table-cell><table-cell align=\"end\">Temperature</table-cell></table-row>\n  <table-row><table-cell>Shanghai</table-cell><table-cell align=\"end\">22°C</table-cell></table-row>\n</table>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "table-row"
+      ]
+    },
+    "display": true,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "table-row",
+    "description": "Row inside a table",
+    "category": "Layout",
+    "example": "<table>\n  <table-row><table-cell>City</table-cell><table-cell align=\"end\">Temperature</table-cell></table-row>\n  <table-row><table-cell>Shanghai</table-cell><table-cell align=\"end\">22°C</table-cell></table-row>\n</table>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "table-cell"
+      ]
+    },
+    "display": true,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "table-cell",
+    "description": "Cell inside a row",
+    "category": "Layout",
+    "example": "<table>\n  <table-row><table-cell>City</table-cell><table-cell align=\"end\">Temperature</table-cell></table-row>\n  <table-row><table-cell>Shanghai</table-cell><table-cell align=\"end\">22°C</table-cell></table-row>\n</table>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "title",
+    "description": "Card or section title",
+    "category": "Text",
+    "example": "<title size=\"xl\">Itinerary</title>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "heading",
+    "description": "Section heading",
+    "category": "Text",
+    "example": "<heading>Preparation</heading>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "text",
+    "description": "Body text with expressions and inline elements",
+    "category": "Text",
+    "example": "<text>Arriving in <bold>20 minutes</bold>.</text>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "caption",
+    "description": "Secondary text",
+    "category": "Text",
+    "example": "<caption>Data as of last Friday</caption>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "label",
+    "description": "Control label",
+    "category": "Text",
+    "example": "<box><label>Nickname</label><input placeholder=\"Enter your nickname\" bind=\"name\"/></box>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "badge",
+    "description": "Compact status label",
+    "category": "Text",
+    "example": "<row><badge color=\"success\">Done</badge><badge>Pending</badge></row>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "metric",
+    "description": "Emphasize a value and its unit",
+    "category": "Text",
+    "example": "<metric value={42} unit=\" km\"/>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [
+      "value",
+      "unit"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "bold",
+    "description": "Bold inline text",
+    "category": "Text",
+    "example": "<text>Submit by <bold>Friday</bold>.</text>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "del",
+    "description": "Mark deleted text",
+    "category": "Text",
+    "example": "<text>Meeting moved from <del active>Tuesday</del> to <ins active>Thursday</ins>.</text>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [
+      "active"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "ins",
+    "description": "Mark inserted text",
+    "category": "Text",
+    "example": "<text>Meeting moved from <del active>Tuesday</del> to <ins active>Thursday</ins>.</text>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "minimalProps": [
+      "active"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "icon",
+    "description": "Show an icon by name",
+    "category": "Text",
+    "example": "<row><icon name=\"wallet\" size=\"lg\"/><text>Wallet balance</text></row>",
+    "children": {
+      "kind": "none"
+    },
+    "display": true,
+    "minimalProps": [
+      "name"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "notice",
+    "description": "Notice",
+    "category": "Text",
+    "example": "<notice tone=\"success\">Changes saved.</notice>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "tone",
+        "type": "info|success|warning",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "button",
+    "description": "Run a callback on click",
+    "category": "Inputs",
+    "example": "{@body const [n,setN]=DIL.useState(0)}\n<row><button onClick={()=>setN(n+1)}>Add one</button><text>Clicks: {n}</text></row>",
+    "children": {
+      "kind": "content"
+    },
+    "display": true,
+    "displayAction": true,
+    "minimalProps": [
+      "action",
+      "value",
+      "params"
+    ],
+    "displayDescription": "Invoke a registered host action",
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "params",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "action",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onClick",
+        "type": "void"
+      },
+      {
+        "name": "onPress",
+        "type": "void"
+      }
+    ]
+  },
+  {
+    "name": "input",
+    "description": "Single-line text input",
+    "category": "Inputs",
+    "example": "{@body const [name,setName]=DIL.useState(\"\")}\n<input placeholder=\"Enter your name\" value={name} onChange={setName}/>\n<text>Hello, {name||\"friend\"}!</text>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bind",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string"
+      }
+    ],
+    "binding": {
+      "prop": "value",
+      "event": "onChange",
+      "initial": ""
+    }
+  },
+  {
+    "name": "checkbox",
+    "description": "Checkbox with a boolean value",
+    "category": "Inputs",
+    "example": "{@body const [ok,setOK]=DIL.useState(false)}\n<checkbox checked={ok} onChange={setOK}>Finish today's exercise</checkbox>\n<caption>{ok?\"Done\":\"Pending\"}</caption>",
+    "children": {
+      "kind": "content"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bind",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "lineThrough",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "boolean"
+      }
+    ],
+    "binding": {
+      "prop": "checked",
+      "event": "onChange",
+      "initial": false
+    }
+  },
+  {
+    "name": "slider",
+    "description": "Drag to select a value in a range",
+    "category": "Inputs",
+    "example": "{@body const [v,setV]=DIL.useState(40)}\n<card><text>Volume {v}%</text><slider label=\"Volume\" min={0} max={100} step={5} value={v} onChange={setV} ticks={[\"Mute\",\"50%\",\"Max\"]}/></card>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bind",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "ticks",
+        "type": "Array<string|number>",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "number"
+      }
+    ],
+    "binding": {
+      "prop": "value",
+      "event": "onChange",
+      "initial": 0
+    }
+  },
+  {
+    "name": "stepper",
+    "description": "Adjust a quantity with plus and minus buttons",
+    "category": "Inputs",
+    "example": "{@body const [n,setN]=DIL.useState(3)}\n<card title=\"Scale a recipe\">\n  <row justify=\"between\">\n    <text>Servings</text>\n    <stepper label=\"Servings\" min={1} max={12} value={n} onChange={setN}/>\n  </row>\n  <stat label=\"Flour\" value={n*75} unit=\" g\"/>\n</card>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bind",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "ticks",
+        "type": "Array<string|number>",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "number"
+      }
+    ],
+    "binding": {
+      "prop": "value",
+      "event": "onChange",
+      "initial": 0
+    }
+  },
+  {
+    "name": "select",
+    "description": "Dropdown that returns a single string",
+    "category": "Inputs",
+    "example": "{@body const [city,setCity]=DIL.useState(\"Beijing\")}\n<select options={[\"Beijing\",\"Shanghai\",\"Hangzhou\"]} value={city} onChange={setCity}/>\n<text>Destination · {city}</text>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bind",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "options",
+        "type": "Array<string|number|object>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string"
+      }
+    ],
+    "binding": {
+      "prop": "value",
+      "event": "onChange",
+      "initial": ""
+    }
+  },
+  {
+    "name": "segmented-control",
+    "description": "Segmented control that returns a single string",
+    "category": "Inputs",
+    "example": "{@body const [unit,setUnit]=DIL.useState(\"km\")}\n<segmented-control block options={[\"km\",\"mi\"]} value={unit} onChange={setUnit}/>\n<text>{unit===\"km\"?\"5 km\":\"3.11 mi\"}</text>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bind",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "options",
+        "type": "Array<string|number|object>",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string"
+      }
+    ],
+    "binding": {
+      "prop": "value",
+      "event": "onChange",
+      "initial": ""
+    }
+  },
+  {
+    "name": "radio-group",
+    "description": "Radio group with a shared value",
+    "category": "Inputs",
+    "example": "{@body const [plan,setPlan]=DIL.useState(\"Monthly\")}\n<radio-group value={plan} onChange={setPlan}>\n  <radio value=\"Monthly\">Pay monthly</radio>\n  <radio value=\"Annual\">Pay annually</radio>\n</radio-group>\n<caption>Selected plan: {plan}</caption>",
+    "children": {
+      "kind": "collection",
+      "accept": [
+        "radio"
+      ]
+    },
+    "display": false,
+    "minimalProps": [
+      "value"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "bind",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "gap",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "pad",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "padding",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "radius",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "justify",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "clip",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "border",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "wrap",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "dir",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "columns",
+        "type": "integer[1..8]",
+        "required": false
+      },
+      {
+        "name": "direction",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "marker",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string"
+      }
+    ],
+    "binding": {
+      "prop": "value",
+      "event": "onChange",
+      "initial": ""
+    }
+  },
+  {
+    "name": "radio",
+    "description": "Option inside a radio group",
+    "category": "Inputs",
+    "example": "{@body const [plan,setPlan]=DIL.useState(\"Monthly\")}\n<radio-group value={plan} onChange={setPlan}>\n  <radio value=\"Monthly\">Pay monthly</radio>\n  <radio value=\"Annual\">Pay annually</radio>\n</radio-group>\n<caption>Selected plan: {plan}</caption>",
+    "children": {
+      "kind": "content"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "stat",
+    "description": "A metric with a label",
+    "category": "Data",
+    "example": "<stat label=\"Distance this week\" value={18.6} unit=\" km\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "display": true,
+    "minimalProps": [
+      "label",
+      "value",
+      "unit"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "string|number|boolean",
+        "required": false
+      },
+      {
+        "name": "active",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "progress",
+    "description": "Progress toward a goal",
+    "category": "Data",
+    "example": "<box><text>Tasks completed 7 / 10</text><progress value={7} max={10}/></box>",
+    "children": {
+      "kind": "none"
+    },
+    "display": true,
+    "minimalProps": [
+      "max",
+      "value"
+    ],
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "ticks",
+        "type": "Array<string|number>",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "linechart",
+    "description": "Line chart for trends. Clicks return a one-based index as a string",
+    "category": "Data",
+    "example": "{@body const [day,setDay]=DIL.useState(\"1\")}\n<card title=\"Orders this week\">\n  <linechart data={[{label:\"Mon\",value:4},{label:\"Tue\",value:7},{label:\"Wed\",value:5},{label:\"Thu\",value:9}]} selected={day} onChange={setDay}/>\n  <caption>Selected day {day}</caption>\n</card>",
+    "children": {
+      "kind": "none"
+    },
+    "display": true,
+    "minimalProps": [
+      "data"
+    ],
+    "displayDescription": "Line chart for trends",
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "content",
+        "type": "object",
+        "required": false
+      },
+      {
+        "name": "data",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "series",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "xAxis",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "yAxis",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "selected",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "chartType",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "xKey",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "name": "barchart",
+    "description": "Bar chart for comparisons. Clicks return a one-based index as a string",
+    "category": "Data",
+    "example": "{@body const [day,setDay]=DIL.useState(\"1\")}\n<card title=\"Orders this week\">\n  <barchart data={[{label:\"Mon\",value:4},{label:\"Tue\",value:7},{label:\"Wed\",value:5},{label:\"Thu\",value:9}]} selected={day} onChange={setDay}/>\n  <caption>Selected day {day}</caption>\n</card>",
+    "children": {
+      "kind": "none"
+    },
+    "display": true,
+    "minimalProps": [
+      "data"
+    ],
+    "displayDescription": "Bar chart for comparisons",
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "content",
+        "type": "object",
+        "required": false
+      },
+      {
+        "name": "data",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "series",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "xAxis",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "yAxis",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "selected",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "chartType",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "xKey",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "name": "chart",
+    "description": "Chart with configurable data series. Clicks return a one-based index as a string",
+    "category": "Data",
+    "example": "{@body const [day,setDay]=DIL.useState(\"1\")}\n<card title=\"Orders this week\">\n  <chart data={[{label:\"Mon\",value:4},{label:\"Tue\",value:7},{label:\"Wed\",value:5},{label:\"Thu\",value:9}]} selected={day} onChange={setDay}/>\n  <caption>Selected day {day}</caption>\n</card>",
+    "children": {
+      "kind": "none"
+    },
+    "display": true,
+    "minimalProps": [
+      "data"
+    ],
+    "displayDescription": "Chart with configurable data series",
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "content",
+        "type": "object",
+        "required": false
+      },
+      {
+        "name": "data",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "series",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "xAxis",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "yAxis",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "selected",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "chartType",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "xKey",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "name": "Chart",
+    "description": "Legacy chart using a content object. Clicks return a one-based index as a string",
+    "category": "Data",
+    "example": "{@body const [day,setDay]=DIL.useState(\"1\")}\n<card title=\"Orders this week\">\n  <Chart content={{chartType:\"bar\",data:[{label:\"Mon\",value:4},{label:\"Tue\",value:7},{label:\"Wed\",value:5},{label:\"Thu\",value:9}],xKey:\"label\"}} selected={day} onChange={setDay}/>\n  <caption>Selected day {day}</caption>\n</card>",
+    "children": {
+      "kind": "none"
+    },
+    "display": true,
+    "minimalProps": [
+      "content"
+    ],
+    "displayDescription": "Legacy chart using a content object",
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "content",
+        "type": "object",
+        "required": false
+      },
+      {
+        "name": "data",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "series",
+        "type": "Array<unknown>",
+        "required": false
+      },
+      {
+        "name": "xAxis",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "yAxis",
+        "type": "unknown",
+        "required": false
+      },
+      {
+        "name": "selected",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "chartType",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "xKey",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "name": "image",
+    "description": "Look up an image asynchronously by keyword",
+    "category": "Media",
+    "example": "<image query=\"night sky\" alt=\"Night sky above a mountain\"/>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "query",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "html",
+    "description": "Wrap sandboxed HTML in paired tags",
+    "category": "Media",
+    "example": "<html>\n  <button id=\"n\">Clicks: 0</button>\n  <script>\n    let count=0\n    const n=document.getElementById('n')\n    n.addEventListener('click',()=>{ n.textContent=\"Clicks: \"+(++count)+\"\" })\n  </script>\n</html>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "events": []
+  },
+  {
+    "name": "star-trails",
+    "description": "Simulate star trails with an exposure in minutes",
+    "category": "Media",
+    "example": "{@body const [m,setM]=DIL.useState(120)}\n<card><star-trails minutes={m} onChange={setM}/><caption>Exposure of {m} minutes</caption></card>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "key",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "size",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "background",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "weight",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "width",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "height",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "flex",
+        "type": "string|number",
+        "required": false
+      },
+      {
+        "name": "align",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "variant",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "tabularNums",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "block",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "minutes",
+        "type": "number",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "name": "rating",
+    "description": "Five-star rating with an integer value from 0 to 5",
+    "category": "Inputs",
+    "example": "{@body const [score,setScore]=DIL.useState(3)}\n<card title=\"Reading experience\">\n  <rating label=\"Was this article helpful?\"\n    value={score} onChange={setScore}/>\n  <row justify=\"between\">\n    <caption>Current rating</caption>\n    <bold>{score} / 5</bold>\n  </row>\n  {#if score>=4}\n    <notice tone=\"success\">Thank you for your feedback!</notice>\n  {/if}\n</card>",
+    "children": {
+      "kind": "none"
+    },
+    "display": false,
+    "fields": [
+      {
+        "name": "value",
+        "type": "integer[0..5]",
+        "required": true
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "events": [
+      {
+        "name": "onChange",
+        "type": "integer[0..5]"
+      }
+    ],
+    "binding": {
+      "prop": "value",
+      "event": "onChange",
+      "initial": 0
+    }
+  }
+]

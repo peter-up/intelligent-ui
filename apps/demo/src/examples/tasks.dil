@@ -1,0 +1,12 @@
+可以直接勾选已完成的项目，进度会自动更新。
+
+{@body const tasks=["完成回归测试","确认发布说明","通知客户支持团队","检查监控和回滚方案"]}
+{@body const [done,setDone]=DIL.useState([])}
+<card title="发布前检查">
+{#each tasks as t}
+<checkbox checked={done.includes(t)} onChange={v=>setDone(v?[...done,t]:done.filter(k=>k!==t))}>{t}</checkbox>
+{/each}
+<divider/>
+<progress value={done.length} max={tasks.length}/>
+<row justify="between"><caption>已完成 {done.length} / {tasks.length}</caption><button variant="ghost" onClick={()=>setDone([])}>重置</button></row>
+</card>

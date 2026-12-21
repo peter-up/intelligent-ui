@@ -1,0 +1,29 @@
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.npmrc
+
+# Dependencies, builds, recordings and local evaluations
+node_modules/
+dist/
+output/
+coverage/
+.playwright-cli/
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo
+*.tgz
+*.zip
+.DS_Store
+.idea/
+.vscode/
+apps/web/generated/
+packages/react/LICENSE
+packages/react/licenses/
+packages/react/NOTICE.md
+.vite/

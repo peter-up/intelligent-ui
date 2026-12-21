@@ -1,0 +1,27 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color: #171717;
+  background: white;
+  font:
+    16px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  --muted: #686868;
+  --gray: #f3f3f3;
+  --line: #e3e3e3;
+  --blue: #147bf3;
+  --page: 752px;
+}
+header svg,
+.modal p svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+  vertical-align: middle;
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "index": 5,
+    "brief": "b2-stock",
+    "sha": "37e2f9f4cb7f4194052f915c535ca93ee47147708372f1bd855464f4790f8490",
+    "reason": "props:TextContent.text",
+    "expected": [
+      {
+        "line": 18,
+        "code": "child-text"
+      }
+    ]
+  },
+  {
+    "index": 52,
+    "brief": "b2-job",
+    "sha": "c97c6bbbc80556ebb37cfba0d5ec0f3d5534110e771e7d7c1ece2529dd82cb69",
+    "reason": "props:TextContent.text",
+    "expected": [
+      {
+        "line": 4,
+        "code": "child-text"
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "brief": "b3-hr",
+    "sha": "ef1df2506d681d74434c473b2a6b0dd23eb553ca166c8c30a219e94765aa654b",
+    "reason": "props:BarChart.variant",
+    "expected": [
+      {
+        "line": 34,
+        "code": "schema-default"
+      }
+    ]
+  },
+  {
+    "index": 97,
+    "brief": "b5-exec",
+    "sha": "7f596f6b5ea9f47736d4adc9f7c3fe508a8209f87551789f53485aeca8da1c01",
+    "reason": "props:BarChart.variant",
+    "expected": [
+      {
+        "line": 44,
+        "code": "schema-default"
+      },
+      {
+        "line": 50,
+        "code": "schema-default"
+      },
+      {
+        "line": 99,
+        "code": "bare-enum"
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "brief": "b5-streaming",
+    "sha": "636e62261f54258e6de378cca9af8d4a23c8af0d1f01fa7c7c2f08121ebebc40",
+    "reason": "display-syntax/schema",
+    "expected": [
+      {
+        "line": 98,
+        "code": "bare-enum"
+      }
+    ]
+  },
+  {
+    "index": 122,
+    "brief": "b4-airline",
+    "sha": "6c082c1b6e380da563a3b205e59a0b7ff7f3b973612b605fbaecfac1e6003c0f",
+    "reason": "display-syntax/schema",
+    "expected": [
+      {
+        "line": 36,
+        "code": "bare-enum"
+      },
+      {
+        "line": 44,
+        "code": "bare-enum"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "brief": "b4-bank",
+    "sha": "8b58e8e14ca84e87b4b8f3bd07e719f8c2fd370ff536305b33588350f3bbeca8",
+    "reason": "single-slot",
+    "expected": [
+      {
+        "line": 92,
+        "code": "lift-nested"
+      }
+    ]
+  }
+]

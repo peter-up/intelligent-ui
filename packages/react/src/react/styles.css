@@ -1,0 +1,68 @@
+@import "../styles/controls.css";
+@import "../styles/components.css";
+@import "../styles/sky.css";
+@import "../styles/extensions.css";
+@import "../adapters/shadcn/styles.css";
+
+.iui-document {
+  --gray: var(--iui-surface, #f3f3f3);
+  --muted: var(--iui-muted, #686868);
+  --line: var(--iui-border, #e3e3e3);
+  --blue: var(--iui-accent, #147bf3);
+  box-sizing: border-box;
+}
+:where(.iui-document) {
+  * {
+    box-sizing: border-box;
+  }
+  .action:not(.outline, .ghost) {
+    background: #121212;
+    color: white;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  small {
+    color: var(--muted);
+  }
+}
+.iui-document {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+:where(.iui-document) {
+  .prose > :first-child,
+  .prose li p {
+    margin-top: 0;
+  }
+  .prose > :last-child,
+  .prose li p {
+    margin-bottom: 0;
+  }
+  .prose pre,
+  .prose {
+    overflow: auto;
+  }
+  .prose pre {
+    background: var(--gray);
+    padding: 16px;
+    border-radius: 14px;
+  }
+  strong {
+    font-weight: 650;
+  }
+}
+
+.iui-document .prose math[display="block"] {
+  margin-block: 0.8em;
+  overflow-x: auto;
+}
+.iui-document .prose .katex annotation {
+  display: none;
+}

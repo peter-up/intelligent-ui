@@ -1,0 +1,13 @@
+每个贝果需要 75 克面粉、45 克水和 2 克盐。用下面的加减按钮调整数量，材料会同步换算。
+
+%%js
+const [count,setCount]=useState("count",7)
+%%
+<card>
+ <row justify="between"><title size="lg">🥯 原味贝果</title><stepper label="贝果数量" value={count} onChange={setCount} min={1} max={100}/></row>
+ <divider/>
+ {#each [["高筋面粉",75],["水",45],["盐",2]] as item}
+ <row justify="between"><text>{item[0]}</text><metric value={item[1]*count} unit=" 克"/></row>
+ {/each}
+ <divider/><caption>按原配方的 {(count/3).toFixed(2)} 倍计算，含水量为 60%。</caption>
+</card>

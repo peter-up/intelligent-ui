@@ -1,0 +1,33 @@
+<Card direction="column" gap="m">
+  <CardHeader title="Senior Product Designer" subtitle="Design · Product Experience Team · Remote (US)"/>
+  <TagBlock tags={["Full-time", "Remote", "Senior level"]}/>
+  <TextContent size="large">Help shape intuitive, accessible experiences for the tools people use every day. You’ll partner with product managers and engineers to take ideas from early research through polished launch.</TextContent>
+  <Separator/>
+  <Heading text="What you’ll bring" level="h2"/>
+  <ListBlock variant="number">
+    <ListItem title="5+ years in product or UX design" subtitle="A portfolio showing thoughtful end-to-end product work."/>
+    <ListItem title="Strong interaction and visual design skills" subtitle="You can turn complex workflows into clear, usable experiences."/>
+    <ListItem title="Collaborative, research-informed approach" subtitle="Comfort working closely with users and cross-functional partners."/>
+    <ListItem title="Proficiency with Figma and prototyping" subtitle="Experience communicating ideas through flows, prototypes, and specifications."/>
+  </ListBlock>
+  <Callout variant="info" title="Compensation" description="$145,000–$180,000 USD annually, depending on experience and location. Includes equity and benefits."/>
+  <Heading text="Apply for this role" level="h2"/>
+  <Form name="design-role-application">
+    <Buttons>
+      <Button label="Submit application" variant="primary" size="large"/>
+    </Buttons>
+    <FormControl label="Full name">
+      <Input name="name" placeholder="Jordan Lee" type="text"/>
+    </FormControl>
+    <FormControl label="Email address">
+      <Input name="email" placeholder="jordan@example.com" type="email"/>
+    </FormControl>
+    <FormControl label="Resume link" hint="Share a link to your resume or portfolio.">
+      <Input name="resume_link" placeholder="https://example.com/resume" type="url"/>
+    </FormControl>
+  </Form>
+  <Separator/>
+  <Buttons>
+    <Button label="Share posting" variant="secondary"/>
+  </Buttons>
+</Card>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UI renderer check</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #f6f7f9;
+        color: #15202b;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      #view {
+        margin: auto;
+        max-width: 1060px;
+        min-width: 0;
+      }
+      #view [data-mdocui] {
+        max-width: 100%;
+      }
+      *,
+      *:before,
+      *:after {
+        transition: none !important;
+        animation: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <script type="module" src="./browser.tsx"></script>
+  </body>
+</html>

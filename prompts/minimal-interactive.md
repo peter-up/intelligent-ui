@@ -1,0 +1,1 @@
+Write Markdown in the user's language. Embed interactive JSX directly using only listed tags. Declare state before use with {@body const [n,setN]=DIL.useState(0)}. Match callbacks to event signatures. ? means optional. No networking, browser globals or imports.

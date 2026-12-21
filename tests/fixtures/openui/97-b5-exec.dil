@@ -1,0 +1,106 @@
+<Card direction="column" gap="m">
+  <CardHeader title="Executive Command View" subtitle="Q3 FY2026 · Quarter-to-date performance and board priorities"/>
+  <Card direction="row" gap="s" align="center" wrap={true}>
+    <Tag text="Quarter: Q3 FY2026" variant="info"/>
+    <Select name="quarter" value="q3-fy2026" size="small">
+      <SelectItem value="q2-fy2026" label="Q2 FY2026"/>
+      <SelectItem value="q3-fy2026" label="Q3 FY2026"/>
+      <SelectItem value="q4-fy2026" label="Q4 FY2026"/>
+    </Select>
+    <Select name="region" value="global" size="small">
+      <SelectItem value="global" label="Global"/>
+      <SelectItem value="americas" label="Americas"/>
+      <SelectItem value="emea" label="EMEA"/>
+      <SelectItem value="apac" label="APAC"/>
+    </Select>
+    <Button label="Export board pack" variant="primary" size="medium"/>
+  </Card>
+  <Callout variant="success" title="Quarter on plan" description="Revenue is 4% above plan; operating costs remain within budget."/>
+  <Card direction="row" gap="s" wrap={true}>
+    <Card variant="sunk" gap="xs">
+      <TextContent text="Revenue" size="small-heavy"/>
+      <TextContent text="$48.2M" size="large-heavy"/>
+      <TextContent text="+4.0% vs plan · +12% YoY" size="small"/>
+    </Card>
+    <Card variant="sunk" gap="xs">
+      <TextContent text="Costs" size="small-heavy"/>
+      <TextContent text="$35.6M" size="large-heavy"/>
+      <TextContent text="74% of revenue · 98% of budget" size="small"/>
+    </Card>
+    <Card variant="sunk" gap="xs">
+      <TextContent text="Operating profit" size="small-heavy"/>
+      <TextContent text="$12.6M" size="large-heavy"/>
+      <TextContent text="26.1% margin · +$1.8M vs plan" size="small"/>
+    </Card>
+    <Card variant="sunk" gap="xs">
+      <TextContent text="Runway" size="small-heavy"/>
+      <TextContent text="22 months" size="large-heavy"/>
+      <TextContent text="At current net burn" size="small"/>
+    </Card>
+  </Card>
+  <Card direction="row" gap="m" wrap={true}>
+    <Card gap="s">
+      <CardHeader title="Revenue by quarter" subtitle="USD millions"/>
+      <BarChart labels={["Q4 FY25","Q1 FY26","Q2 FY26","Q3 FY26"]} variant="linear" xLabel="Quarter" yLabel="USD millions">
+        <Series category="Revenue" values={[39.4,42.1,45.0,48.2]}/>
+      </BarChart>
+    </Card>
+    <Card gap="s">
+      <CardHeader title="Costs by quarter" subtitle="USD millions"/>
+      <BarChart labels={["Q4 FY25","Q1 FY26","Q2 FY26","Q3 FY26"]} variant="linear" xLabel="Quarter" yLabel="USD millions">
+        <Series category="Costs" values={[31.2,32.8,34.1,35.6]}/>
+      </BarChart>
+    </Card>
+  </Card>
+  <Card gap="s">
+    <CardHeader title="Department budget vs plan" subtitle="Quarter-to-date spend in USD millions"/>
+    <BarChart labels={["Engineering","Sales","Marketing","Operations","G&A"]} variant="grouped" xLabel="Department" yLabel="USD millions">
+      <Series category="Budget" values={[12.0,8.0,5.0,6.0,5.2]}/>
+      <Series category="Actual" values={[11.7,8.3,4.6,5.8,5.2]}/>
+    </BarChart>
+  </Card>
+  <Card direction="row" gap="m" wrap={true}>
+    <Card gap="s">
+      <CardHeader title="Headcount by department" subtitle="1,248 employees · quarter-end"/>
+      <Table>
+        <Col label="Department" data={["Engineering","Sales","Marketing","Operations","G&A"]}/>
+        <Col label="Headcount" data={[462,286,124,218,158]} type="number"/>
+      </Table>
+    </Card>
+    <Card gap="s">
+      <CardHeader title="Commercial & customer health" subtitle="Quarter-to-date"/>
+      <Table>
+        <Col label="Metric" data={["Sales pipeline","Win rate","Customers","Quarterly churn","NPS"]}/>
+        <Col label="Current" data={["$126M","31%","4,820","1.8%","58"]}/>
+        <Col label="Context" data={["3.2× next-quarter target"," +3 pts vs prior quarter"," +214 net new this quarter","Within <2.0% target"," +6 pts vs prior quarter"]}/>
+      </Table>
+    </Card>
+  </Card>
+  <Card gap="s">
+    <CardHeader title="Top risks" subtitle="Executive owners and mitigation focus"/>
+    <Table>
+      <Col label="Risk" data={["Enterprise deal slippage","Cloud infrastructure cost growth","EU regulatory approval delay"]}/>
+      <Col label="Severity" data={["High","Medium","Medium"]}/>
+      <Col label="Owner" data={["Maya Chen · CRO","Daniel Ortiz · CTO","Priya Shah · General Counsel"]}/>
+      <Col label="Mitigation" data={["Weekly close plans on top 10 opportunities","Reserved-capacity renegotiation by Oct 15","Local counsel review and regulator workshop"]}/>
+    </Table>
+  </Card>
+  <Card gap="s">
+    <CardHeader title="Strategic initiatives" subtitle="Delivery status and accountable executive"/>
+    <Table>
+      <Col label="Initiative" data={["AI-assisted customer support","Enterprise expansion","Platform reliability program"]}/>
+      <Col label="Status" data={["On track · 72% complete","At risk · 48% complete","On track · 81% complete"]}/>
+      <Col label="Executive owner" data={["Lena Brooks · COO","Maya Chen · CRO","Daniel Ortiz · CTO"]}/>
+      <Col label="Next milestone" data={["Pilot launch · Oct 10","EMEA sales pod staffed · Oct 18","99.95% SLO sustained · Oct 31"]}/>
+    </Table>
+  </Card>
+  <Card gap="s">
+    <CardHeader title="Next board meeting" subtitle="October 22 · materials due October 15"/>
+    <ListBlock variant={number}>
+      <ListItem title="Q3 financial performance and FY2026 outlook" subtitle="Owner: CFO · Include revenue, cost, margin, and cash forecast"/>
+      <ListItem title="Enterprise pipeline, win rate, and customer retention" subtitle="Owner: CRO · Highlight top deals, churn drivers, and expansion plan"/>
+      <ListItem title="Strategic initiative review and AI support pilot" subtitle="Owner: COO · Decisions requested: pilot scale and success criteria"/>
+      <ListItem title="Risk register and regulatory readiness" subtitle="Owner: General Counsel · Provide EU approval timeline and mitigations"/>
+    </ListBlock>
+  </Card>
+</Card>

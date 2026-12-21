@@ -1,0 +1,62 @@
+<Card direction="column" gap="m">
+  <CardHeader title="Hiring overview" subtitle="People operations · Updated December 20, 2026"/>
+  <Card direction="row" gap="m" wrap={true} align="center">
+    <Card variant="sunk" gap="xs">
+      <TextContent text="Current headcount" size="small"/>
+      <TextContent text="248" size="large-heavy"/>
+      <TextContent text="+6 this month" size="small"/>
+    </Card>
+    <Card variant="sunk" gap="xs">
+      <TextContent text="Average time to hire" size="small"/>
+      <TextContent text="32 days" size="large-heavy"/>
+      <TextContent text="Target: 30 days" size="small"/>
+    </Card>
+    <Card variant="sunk" gap="xs">
+      <TextContent text="Open roles" size="small"/>
+      <TextContent text="12" size="large-heavy"/>
+      <TextContent text="Across 5 departments" size="small"/>
+    </Card>
+    <Button label="Open a new role" variant="primary"/>
+  </Card>
+  <Separator/>
+  <Card direction="row" gap="m" wrap={true} align="start">
+    <Card variant="clear" direction="column" gap="s">
+      <Heading text="Open roles" level="h2"/>
+      <Table>
+        <Col label="Role" data={["Senior Product Designer","Backend Engineer","Account Executive","People Operations Partner","Data Analyst","Customer Success Manager"]}/>
+        <Col label="Department" data={["Product","Engineering","Sales","People","Data","Customer Success"]}/>
+        <Col label="Location" data={["New York","Remote","Chicago","Remote","New York","Austin"]}/>
+        <Col label="Stage" data={["Interviewing","Sourcing","Final round","Screening","Interviewing","Sourcing"]}/>
+      </Table>
+    </Card>
+    <Card variant="clear" direction="column" gap="s">
+      <Heading text="Candidates by pipeline stage" level="h2"/>
+      <BarChart labels={["Applied","Recruiter screen","Hiring manager","Interview","Offer","Hired"]} variant="linear" xLabel="Stage" yLabel="Candidates">
+        <Series category="Candidates" values={[86,34,21,16,7,5]}/>
+      </BarChart>
+    </Card>
+  </Card>
+  <Card direction="row" gap="m" wrap={true} align="start">
+    <Card variant="clear" direction="column" gap="s">
+      <Heading text="Headcount by department" level="h2"/>
+      <PieChart labels={["Engineering","Sales","Product","Customer Success","People","Operations"]} values={[82,54,38,32,18,24]} variant="donut"/>
+    </Card>
+    <Card variant="clear" direction="column" gap="s">
+      <Heading text="Interviews scheduled this week" level="h2"/>
+      <TextContent text="18 interviews · December 21–25" size="small"/>
+      <Table>
+        <Col label="Candidate" data={["Maya Chen","Jordan Lee","Sam Rivera","Priya Patel","Alex Morgan"]}/>
+        <Col label="Role" data={["Senior Product Designer","Backend Engineer","Account Executive","Data Analyst","People Operations Partner"]}/>
+        <Col label="When" data={["Mon · 10:00 AM","Tue · 1:30 PM","Wed · 11:00 AM","Thu · 2:00 PM","Fri · 9:30 AM"]}/>
+        <Col label="Stage" data={["Portfolio review","Technical panel","Final interview","Hiring manager","Recruiter screen"]}/>
+      </Table>
+    </Card>
+  </Card>
+  <Card variant="clear" direction="column" gap="s">
+    <Heading text="Attrition over the past six months" level="h2"/>
+    <LineChart labels={["Jul","Aug","Sep","Oct","Nov","Dec"]} variant="natural" xLabel="Month" yLabel="Departures">
+      <Series category="Departures" values={[4,6,3,5,7,4]}/>
+    </LineChart>
+    <TextContent text="29 departures over six months · Monthly average: 4.8" size="small"/>
+  </Card>
+</Card>

@@ -1,0 +1,12 @@
+星轨之所以是弧形的，是因为 **地球在自转**。当相机长时间曝光时，星星看起来会围绕天极转动，留下圆弧状的轨迹。
+
+{@body const [minutes,setMinutes]=DIL.useState(120)}
+<box border radius="2xl" gap={0}>
+ <star-trails minutes={minutes} onChange={setMinutes}/>
+ <box padding={4} gap={3}>
+  <row justify="between"><text weight="medium">曝光时间</text><text weight="medium" tabularNums>{Math.floor(minutes/60)?Math.floor(minutes/60)+" 小时"+(minutes%60?" "+minutes%60+" 分钟":""):minutes+" 分钟"}</text></row>
+  <slider label="曝光时间" min={0} max={360} step={5} value={minutes} onChange={setMinutes} ticks={["0 分钟","1 小时","2 小时","3 小时","4 小时","5 小时","6 小时"]}/>
+ </box>
+</box>
+
+<text>地球每小时大约自转 <bold>15°</bold>。在当前曝光时间下，星星绕天极转过了约 <bold>{+(minutes/4).toFixed(2)}°</bold>。越靠近北极星，画出的圆弧就越短。</text>

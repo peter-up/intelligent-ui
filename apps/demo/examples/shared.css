@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  color: #152a30;
+  background: #f5f8f7;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+main {
+  margin: 8vh auto;
+  width: min(600px, 90%);
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+header a {
+  margin-left: auto;
+  color: #276850;
+  text-decoration: none;
+}
+section {
+  background: white;
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid #e1e8e5;
+  border-radius: 24px;
+  margin: 24px 0;
+  --iui-accent: #147966;
+}
+h1 {
+  font-size: clamp(24px, 5vw, 34px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: 0 0 24px;
+}
+output {
+  font-size: 14px;
+  color: #46605b;
+}

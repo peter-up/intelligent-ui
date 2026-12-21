@@ -1,0 +1,267 @@
+.shell,
+.body,
+aside {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+}
+.body,
+aside {
+  flex-direction: column;
+  min-width: 0;
+}
+.body {
+  flex: 1;
+  position: relative;
+}
+aside {
+  width: 260px;
+  background: #f9f9f9;
+  border-right: 1px solid #eee;
+  padding: 0 10px;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.sideHead,
+header,
+header > div,
+.bar,
+.actions,
+.profile,
+form,
+.suggestions {
+  display: flex;
+  align-items: center;
+}
+.sideHead,
+header,
+.bar {
+  justify-content: space-between;
+  min-height: 60px;
+}
+.sideHead button:last-child {
+  color: var(--muted);
+}
+aside nav {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+nav:not(.segments) button {
+  display: flex;
+  width: 100%;
+  padding: 9px 10px;
+  gap: 12px;
+  justify-content: flex-start;
+  text-align: left;
+  line-height: 21px;
+}
+nav button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+nav h4 {
+  color: #797979;
+  margin: 28px 10px 6px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.selected,
+.selected:hover {
+  background: #ebebeb;
+}
+.profile {
+  text-align: left;
+  gap: 11px;
+  padding: 10px;
+  margin: 6px 0;
+  border-top: 1px solid #eee;
+  justify-content: flex-start;
+}
+.profile small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #147966;
+  color: white;
+  font-weight: 500;
+  border-radius: 50%;
+}
+.profile > svg {
+  margin-left: auto;
+}
+header {
+  padding: 0 18px 0 15px;
+}
+header > div {
+  gap: 5px;
+}
+.brand {
+  font-size: 18px;
+  font-weight: 560;
+  gap: 6px;
+  letter-spacing: -0.45px;
+}
+.brand svg {
+  width: 16px;
+  color: #818181;
+}
+.share {
+  font-size: 14px;
+  font-weight: 500;
+}
+.share svg {
+  width: 17px;
+}
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.conversation,
+footer {
+  width: min(var(--page), 100% - 48px);
+  margin-inline: auto;
+}
+article {
+  padding: 22px 0 30px;
+}
+.question {
+  width: fit-content;
+  max-width: 85%;
+  background: var(--gray);
+  padding: 10px 18px;
+  margin: 0 0 30px auto;
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.actions {
+  margin: 12px 0 0 -7px;
+  color: var(--muted);
+  gap: 1px;
+}
+.actions button {
+  padding: 7px;
+}
+.actions svg {
+  width: 17px;
+  height: 17px;
+}
+.actions button[aria-pressed="true"] svg {
+  fill: #333;
+  color: #333;
+}
+.mode {
+  font-size: 13px;
+}
+footer {
+  padding: 8px 0 10px;
+  background: white;
+}
+footer.empty {
+  position: absolute;
+  top: 39%;
+  inset-inline: 0;
+}
+h1 {
+  font-size: 27px;
+  text-align: center;
+  font-weight: 550;
+  margin: 0 0 25px;
+}
+form {
+  padding: 9px 10px 9px 12px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  box-shadow:
+    0 3px 12px #0000000e,
+    0 1px 4px #00000006;
+  gap: 9px;
+}
+form textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  field-sizing: content;
+  border: 0;
+  outline: 0;
+  padding: 5px 0;
+  max-height: 165px;
+}
+form button {
+  border-radius: 50%;
+  padding: 7px;
+}
+form button svg {
+  width: 22px;
+  height: 22px;
+}
+.send,
+.send:hover:not(:disabled),
+.action:not(.outline, .ghost),
+.action:not(.outline, .ghost):hover:not(:disabled) {
+  background: #121212;
+  color: white;
+}
+.send:disabled {
+  opacity: 1;
+  background: #d5d5d5;
+}
+footer small {
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 9px;
+}
+.suggestions {
+  margin: 16px auto;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.suggestions button {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.render-mode {
+  background: var(--gray);
+  border: 0;
+  font-size: 13px;
+  color: #46525b;
+  padding: 6px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.studio .render-mode {
+  margin-left: auto;
+  margin-right: 10px;
+}
+@media (max-width: 480px) {
+  .studio .bar {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .studio .render-mode {
+    margin: 0;
+  }
+  .studio .action {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  form .render-mode {
+    padding: 6px 4px;
+  }
+}

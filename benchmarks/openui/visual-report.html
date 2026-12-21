@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file:;style-src 'unsafe-inline';script-src 'unsafe-inline'"
+    />
+    <title>Intelligent UI · Rendered responses</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f7f9;
+        color: #192934;
+        font:
+          15px/1.65 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1230px;
+        margin: auto;
+        padding: 34px 4% 80px;
+      }
+      header,
+      .row,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        font-weight: 600;
+        font-size: 13px;
+        color: #556878;
+      }
+      header b {
+        padding: 4px 9px;
+        background: #174e49;
+        color: white;
+        border-radius: 7px;
+        margin-right: 8px;
+      }
+      h1 {
+        font-size: clamp(25px, 4vw, 43px);
+        letter-spacing: -0.045em;
+        margin: 26px 0 3px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        margin: 30px 0 11px;
+      }
+      p,
+      small,
+      footer {
+        color: #5f6f7e;
+        margin: 6px 0 15px;
+      }
+      .panel,
+      .tile {
+        background: white;
+        border: 1px solid #dce3e9;
+        border-radius: 16px;
+        overflow: auto;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 24px 0;
+      }
+      .tile {
+        padding: 16px 20px;
+        border-top: 4px solid var(--col);
+      }
+      .tile strong {
+        display: block;
+        font-size: 16px;
+      }
+      .rate {
+        font-size: 40px;
+        letter-spacing: -0.045em;
+        font-weight: 650;
+        line-height: 1.5;
+      }
+      .track {
+        height: 7px;
+        background: #e9eef2;
+        border-radius: 5px;
+        margin: 4px 0 10px;
+        position: relative;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        border-radius: 6px;
+        background: var(--col);
+      }
+      .track b {
+        position: absolute;
+        top: -3px;
+        height: 13px;
+        width: 2px;
+        background: #16232b;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        white-space: nowrap;
+        text-align: right;
+      }
+      th,
+      td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #eff1f4;
+      }
+      th {
+        font-size: 13px;
+        font-weight: 600;
+        color: #607386;
+        background: #fafbfc;
+      }
+      tr:last-child td {
+        border: 0;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      button,
+      select {
+        border: 1px solid #cfdbe0;
+        border-radius: 8px;
+        font: inherit;
+        background: white;
+        color: inherit;
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+      button:hover {
+        box-shadow: 0 0 0 2px #abcfc5;
+      }
+      .tools {
+        margin-bottom: 12px;
+      }
+      .pass {
+        color: #176a54;
+        background: #e4f6ef;
+        border-color: #bfe3d5;
+      }
+      .gain {
+        background: #eaf2ff;
+        color: #285ca6;
+        border-color: #b5cef6;
+      }
+      .fail {
+        color: #aa3826;
+        background: #fff1ea;
+        border-color: #f1d7c8;
+      }
+      .lost {
+        color: #921b39;
+        background: #ffd6e2;
+        border-color: #eea1b4;
+      }
+      #grid {
+        max-height: 512px;
+      }
+      #grid th {
+        position: sticky;
+        top: 0;
+      }
+      td button {
+        width: 33px;
+        height: 31px;
+        padding: 0;
+        margin-left: 5px;
+      }
+      #count {
+        margin-left: auto;
+      }
+      #legend span {
+        border-radius: 6px;
+        padding: 4px 8px;
+        margin-right: 6px;
+      }
+      #legend {
+        font-size: 13px;
+        line-height: 2.7;
+      }
+      dialog {
+        width: min(1180px, 96vw);
+        max-height: 94dvh;
+        padding: 0;
+        border: 0;
+        border-radius: 18px;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #0d1e2cbf;
+      }
+      dialog header {
+        background: white;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: 14px 22px;
+        border-bottom: 1px solid #e1e7ea;
+      }
+      #dialogBody {
+        padding: 0 22px 20px;
+      }
+      #dialogBody h2 {
+        margin-top: 16px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 12px;
+        border-radius: 8px;
+        background: #f4f6f8;
+        font:
+          14px/1.55 ui-monospace,
+          monospace;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+        border-radius: 10px;
+      }
+      img.phone {
+        max-width: 390px;
+      }
+      #detail .row {
+        margin-bottom: 14px;
+      }
+      #detail .row small {
+        margin: 0;
+      }
+      details {
+        margin-top: 14px;
+      }
+      footer {
+        font-size: 13px;
+        margin-top: 28px;
+      }
+      @media (max-width: 740px) {
+        main {
+          padding: 20px 14px;
+        }
+        .tiles {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .tile {
+          padding: 12px 14px;
+        }
+        .rate {
+          font-size: 30px;
+        }
+        th,
+        td {
+          padding: 9px;
+        }
+        dialog header {
+          padding: 10px;
+        }
+        #dialogBody {
+          padding: 0 10px 10px;
+        }
+        td button {
+          width: 29px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span><b>iU</b>Intelligent UI / Browser replay</span
+        ><span>GPT-6 Luna · 46 tasks · 552 responses · 1,104 screenshots</span>
+      </header>
+      <h1>Did the rendered answer meet the brief?</h1>
+      <p>
+        Three React renderers share the same shadcn/ui views. A pass requires a
+        usable desktop and mobile result that meets the brief. The marker shows
+        the earlier score.
+      </p>
+      <div id="tiles" class="tiles"></div>
+      <h2>From structure to user experience</h2>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Framework</th>
+              <th>Original strict</th>
+              <th>Original pass</th>
+              <th>Browser</th>
+              <th>Task pass</th>
+              <th>Gained</th>
+              <th>Lost</th>
+              <th>All 4</th>
+              <th>At least 1 of 4</th>
+            </tr>
+          </thead>
+          <tbody id="stages"></tbody>
+        </table>
+      </div>
+      <h2>Task success by complexity</h2>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Framework</th>
+              <th>B1 · 2–3 requirements</th>
+              <th>B2 · 4–6 requirements</th>
+              <th>B3 · 7–10 requirements</th>
+              <th>B4 · 11–15 requirements</th>
+              <th>B5 · 16–18 requirements</th>
+            </tr>
+          </thead>
+          <tbody id="levels"></tbody>
+        </table>
+      </div>
+      <h2>Generation tokens and latency</h2>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Framework</th>
+              <th>System / call</th>
+              <th>Mean input</th>
+              <th>Mean output</th>
+              <th>API input</th>
+              <th>Cached input</th>
+              <th>Output</th>
+              <th>Total</th>
+              <th>Mean first text</th>
+              <th>Mean duration</th>
+              <th>P95 duration</th>
+            </tr>
+          </thead>
+          <tbody id="usage"></tbody>
+        </table>
+      </div>
+      <small
+        >Each group contains 184 requests. Generation time is in milliseconds.
+        Offline replay uses no model tokens.</small
+      >
+      <h2>Inspect the rendered answers</h2>
+      <div class="tools">
+        <select aria-label="Filter results" id="filter">
+          <option value="all">All results</option>
+          <option value="gain">Gained</option>
+          <option value="lost">Lost</option>
+          <option value="failed">With failures</option>
+          <option value="mixed">Mixed results</option>
+        </select>
+        <select aria-label="Difficulty" id="band">
+          <option value="">All levels</option>
+          <option>B1</option>
+          <option>B2</option>
+          <option>B3</option>
+          <option>B4</option>
+          <option>B5</option></select
+        ><small id="count"></small>
+      </div>
+      <p id="legend">
+        <span class="pass">Still passing</span><span class="gain">Gained</span
+        ><span class="fail">Still failing</span
+        ><span class="lost">Lost</span> Select attempts 1–4 to inspect them.
+      </p>
+      <div id="grid" class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Requirements</th>
+              <th>Display</th>
+              <th>mdocui</th>
+              <th>json-render</th>
+            </tr>
+          </thead>
+          <tbody id="cases"></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Scoring and limitations</summary>
+        <p>
+          Browser checks cover visible errors, placeholders, unparsed tags,
+          orphaned data, empty charts, overflow, missing inputs and sampled
+          actions. Prior reviews are combined with DOM evidence. This is an
+          assisted review of the same responses, with no backend verification or
+          exhaustive pixel inspection.
+        </p>
+      </details>
+      <footer>
+        Tasks © Thesys Inc. ·
+        <a href="https://github.com/thesysdev/generative-ui-bench"
+          >Generative UI Bench</a
+        >
+        · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+        Independent adaptation, replay and scoring by this project.
+      </footer>
+    </main>
+    <dialog id="detail">
+      <header>
+        <span id="caption"></span>
+        <div>
+          <button id="desktop">Desktop</button>
+          <button id="mobile">Mobile</button>
+          <button id="close">Close</button>
+        </div>
+      </header>
+      <section id="dialogBody"></section>
+    </dialog>
+    <script id="data" type="application/json">
+      <!-- RESULTS -->
+    </script>
+    <script>
+      const $ = (s) => document.getElementById(s),
+        {
+          id,
+          single,
+          five,
+          promptStudy,
+          summary,
+          bands,
+          rows,
+          questions,
+          outputs,
+          systems,
+          repairs,
+        } = JSON.parse($("data").textContent);
+      if (single) {
+        document.title = "GPT-6 Luna · Single generation";
+        document.querySelector("main > header span:last-child").textContent =
+          "GPT-6 Luna · 46 tasks · 138 responses · 276 screenshots";
+        document.querySelector("main > h1").textContent =
+          "How often does a single answer work?";
+        document.querySelector("main > h1 + p").textContent =
+          "Each of three frameworks uses its own React renderer and shared views. The marker shows the strict pass rate.";
+        document.querySelector("main > small").textContent =
+          "46 requests per group. Input includes cache hits. Timings are in milliseconds.";
+        const labels = [
+          "Framework",
+          "Strict checks",
+          "Browser",
+          "Task pass",
+          "Recovered",
+          "Missed task",
+          "Buttons tested",
+          "Both responded",
+        ];
+        document
+          .querySelector("#stages")
+          .previousElementSibling.querySelector("tr")
+          .replaceChildren(
+            ...labels.map((l) => {
+              const th = document.createElement("th");
+              th.textContent = l;
+              return th;
+            }),
+          );
+        $("filter").querySelector("[value=mixed]").remove();
+        $("filter").querySelector("[value=gain]").textContent = "Task only";
+        $("filter").querySelector("[value=lost]").textContent = "Strict only";
+        $("legend").innerHTML =
+          '<span class="pass">Both passed</span><span class="gain">Task only</span><span class="fail">Both failed</span><span class="lost">Strict only</span> Select a result for screenshots and original text.';
+        document.querySelector("main > details > p").textContent =
+          "Both widths are checked for visual errors, broken controls, layout and visible requirements. Clicks test only local responses. This run has one generation per task and cannot measure repeatability. Run " +
+          id;
+      }
+      if (five || promptStudy) {
+        document.title = "GPT-6 Luna · Five frameworks";
+        document.querySelector("main > header span:last-child").textContent =
+          "GPT-6 Luna · 46 tasks · " +
+          rows.length +
+          " responses · " +
+          rows.length * 2 +
+          " screenshots";
+        document.querySelector("main > h1").textContent =
+          "How do the five renderers compare?";
+        document.querySelector("main > h1 + p").textContent =
+          "The same tasks and 70 components are used throughout. A pass requires both browser checks and task coverage. The marker shows the strict pass rate.";
+        const head = document.querySelector("#grid thead tr");
+        for (const f of ["OpenUI Lang", "A2UI"]) add(head, "th", f);
+        const headers = document
+          .querySelector("#stages")
+          .previousElementSibling.querySelector("tr");
+        if (!single) {
+          headers.children[2].remove();
+          headers.children[1].textContent = "Strict checks";
+          headers.children[4].textContent = "Recovered";
+          headers.children[5].textContent = "Missed task";
+        }
+        $("filter").querySelector("[value=gain]").textContent = "Task only";
+        $("filter").querySelector("[value=lost]").textContent = "Strict only";
+        $("legend").innerHTML =
+          '<span class="pass">Both passed</span> <span class="gain">Task only</span> <span class="fail">Both failed</span> <span class="lost">Strict only</span> Select an attempt to see its screenshots.';
+        document.querySelector("main > details > p").textContent =
+          "Each framework renders its own output. The review uses browser evidence at both widths, including controls and opened panels. It excludes backend verification and exhaustive pixel inspection. Prompt lengths differ. Run " +
+          id;
+      }
+      document.querySelector("main > small").textContent =
+        "Each group has " +
+        summary[0].n +
+        " requests. System counts the message body with o200k_base and is included in API input. Cached tokens are a subset of input. Times are generation only, in milliseconds.";
+      const title = (f) =>
+        ({
+          full: "Full",
+          compact: "Compact",
+          minimal: "Minimal",
+          mixed: "Markdown + UI",
+          a: "A · Original",
+          b: "B · Mixed syntax",
+          c: "C · One example",
+          "sdk-minimal": "SDK Minimal",
+          "sdk-compact": "SDK Compact",
+          "names-only": "Names Only",
+          display: "Intelligent UI Display",
+          openui: "OpenUI Lang",
+          a2ui: "A2UI",
+        })[f] ?? f;
+      if (promptStudy) {
+        document.title = "GPT-6 Luna · Intelligent UI prompt comparison";
+        document.querySelector("main > h1").textContent =
+          "What changes when the prompt gets shorter?";
+        document.querySelector("main > h1 + p").textContent =
+          "One Intelligent UI Display renderer, 70 components and 46 tasks. Four generations per prompt and task. Both viewport checks and all task requirements must pass. The marker shows the strict pass rate.";
+        document.querySelector("main > details > p").textContent =
+          "Full uses the original cross-framework instructions. Compact removes component descriptions. Minimal also removes the two examples. The two SDK columns use the minimal and compact settings from the recorded run. Names Only denotes the original compact template. All prompts are in English. The project assistant reviewed extracted content, controls, charts, panels and selected screenshots. Only local interactions were sampled. Run " +
+          id;
+        document.querySelectorAll("main thead tr").forEach((tr) => {
+          if (tr.cells[0].textContent === "Framework")
+            tr.cells[0].textContent = "Prompt";
+        });
+        const grid = document.querySelector("#grid thead tr");
+        if (summary.length === 3) {
+          while (grid.cells.length > 5) grid.deleteCell(-1);
+          document.title = "GPT-6 Luna · A/B/C prompt study";
+          document.querySelector("main > h1").textContent =
+            "One recommended spelling per component";
+          document.querySelector("main > details > p").textContent =
+            "A and B are archived SDK Minimal answers. C contains 184 new generations. The same renderer checked both widths for all three groups. Model usage and latency reflect the respective original requests. Review uses extracted browser evidence, panels, controls and sampled screenshots. Run " +
+            id;
+        }
+        if (summary.length === 2) {
+          $("tiles").style.gridTemplateColumns =
+            "repeat(auto-fit,minmax(min(100%,290px),1fr))";
+          while (grid.cells.length > 4) grid.deleteCell(-1);
+          document.title = "GPT-6 Luna · SDK Minimal vs SDK Compact";
+          document.querySelector("main > h1").textContent =
+            "SDK Minimal vs SDK Compact";
+          document.querySelector("main > details > p").textContent =
+            "SDK Minimal supplies typed signatures. SDK Compact lists required prop names. Both use the same English instructions, task set, Display renderer and validation-first repairs. The runner alternates which prompt goes first. The assistant reviewed task coverage with browser evidence and selected screenshots. Local actions do not test backend results. Run " +
+            id;
+        }
+        if (systems.mixed) {
+          document.title = "GPT-6 Luna · Original A vs Markdown + UI";
+          document.querySelector("main > h1 + p").textContent =
+            "Four attempts per task with 70 components. Task pass allows Markdown and requires both screen sizes to meet the brief. The marker shows a separate UI-only check that flags surrounding prose in 173 new answers.";
+          document.querySelector("main > h1").textContent =
+            "Original A vs Markdown + UI";
+          document.querySelector("main > details > p").textContent =
+            "A replays 184 prior SDK Minimal answers. The new default adds Markdown guidance and uses 184 new generations. All responses are rendered at both widths. Timings and usage reflect the original requests. Task review uses extracted text, panels, controls, charts and selected screenshots. Run " +
+            id;
+        }
+        summary.forEach(
+          (s, i) => (grid.cells[i + 2].textContent = title(s.format)),
+        );
+      }
+      const style = (r) =>
+        r.passed ? (r.before ? "pass" : "gain") : r.before ? "lost" : "fail";
+      const why = {
+        "orphan-data": "Orphaned data",
+        "empty-field": "Missing input",
+        "raw-tag": "Unparsed source",
+        placeholder: "Unresolved placeholder",
+        "no-options": "Empty selector",
+        "empty/error": "Empty page or visible error",
+        "page-overflow": "Page overflow",
+        dispatch: "No button response",
+        chart: "No chart markers",
+        table: "Empty table",
+        image: "Image did not load",
+        "unnamed-action": "Unnamed action",
+        "empty-panel": "Empty panel",
+      };
+      function add(parent, tag, text, cls) {
+        const el = document.createElement(tag);
+        if (text != null) el.textContent = text;
+        if (cls) el.className = cls;
+        parent.appendChild(el);
+        return el;
+      }
+      function cells(id, ...values) {
+        const tr = add($(id), "tr");
+        for (const v of values)
+          add(
+            tr,
+            "td",
+            typeof v === "number" ? v.toLocaleString("en-US") : (v ?? "—"),
+          );
+        return tr;
+      }
+      summary.forEach((s, i) => {
+        const t = add($("tiles"), "div", null, "tile");
+        t.style.setProperty(
+          "--col",
+          ["#137860", "#4469bf", "#ae6e21", "#8250b6", "#107b8a"][i],
+        );
+        add(t, "strong", title(s.format));
+        add(t, "div", s.pct.toFixed(1) + "%", "rate");
+        const bar = add(t, "div", null, "track");
+        add(bar, "i").style.width = s.pct + "%";
+        add(bar, "b").style.left = (s.prior / s.n) * 100 + "%";
+        add(
+          t,
+          "small",
+          single
+            ? s.pass +
+                " / " +
+                s.n +
+                " passed · mean " +
+                (s.meanOutput ?? "—") +
+                " output tokens"
+            : s.pass +
+                " / " +
+                s.n +
+                " passed · " +
+                s.all4 +
+                " / " +
+                s.briefs +
+                " tasks passed all four times",
+        );
+        cells(
+          "stages",
+          title(s.format),
+          s.structural,
+          ...(single || five || promptStudy ? [] : [s.prior]),
+          s.clean,
+          s.pass,
+          s.gained,
+          s.lost,
+          ...(single ? [s.tested, s.clicked] : [s.all4, s.any4]),
+        );
+        cells(
+          "levels",
+          title(s.format),
+          ...bands
+            .filter((b) => b.format === s.format)
+            .map((b) => b.pct.toFixed(1) + "%"),
+        );
+        cells(
+          "usage",
+          title(s.format),
+          s.systemTokens,
+          s.input == null ? null : Math.round(s.input / s.n),
+          s.output == null ? null : Math.round(s.output / s.n),
+          s.input,
+          s.cached,
+          s.output,
+          s.input == null || s.output == null ? null : s.input + s.output,
+          s.meanFirstMs,
+          s.meanTotalMs,
+          s.p95ms,
+        );
+      });
+      function show(r, q) {
+        const body = $("dialogBody");
+        body.replaceChildren();
+        $("caption").textContent =
+          q.name + " · " + title(r.format) + " · attempt " + r.repeat;
+        const reason = r.issues
+          ? r.issues
+              .split(",")
+              .map((k) => why[k] || k)
+              .join(" / ")
+          : r.reason;
+        add(body, "h2", (r.passed ? "Passed" : "Failed") + " · " + reason);
+        const row = add(body, "div", null, "row");
+        add(
+          row,
+          "small",
+          (single || five || promptStudy ? "Strict checks " : "Original ") +
+            (r.before ? "Passed" : "Failed") +
+            " · Desktop " +
+            (r.desktop || "No visible errors") +
+            " · Mobile " +
+            (r.mobile || "No visible errors"),
+        );
+        add(
+          row,
+          "small",
+          r.tested
+            ? r.clicked
+              ? "Button responded at both widths"
+              : "Button check failed"
+            : "Button not sampled",
+        );
+        for (const [t, s] of [
+          [
+            "Task and requirements",
+            r.format === "json-render" ? q.jsonUser : q.prompt,
+          ],
+          [
+            "Usage and latency",
+            "System " +
+              r.systemTokens +
+              " · input " +
+              r.input +
+              " (cached " +
+              r.cached +
+              ") · output " +
+              r.output +
+              " · first text " +
+              r.firstMs +
+              " ms · total " +
+              r.totalMs +
+              " ms",
+          ],
+          ["Model output", outputs[r.index]],
+          ...(r.repairs
+            ? [
+                [
+                  "Repairs · " + r.repairs,
+                  JSON.stringify(repairs[r.index], null, 2),
+                ],
+              ]
+            : []),
+          ["System prompt · " + r.systemTokens + " Tokens", systems[r.format]],
+        ]) {
+          const part = add(body, "details");
+          add(part, "summary", t);
+          add(part, "pre", s);
+        }
+        const pic = add(body, "img");
+        pic.alt = "Extract the full folder to view this screenshot.";
+        function switchTo(width) {
+          pic.src = "images/" + r.index + "-" + width + ".jpg";
+          pic.className = width === 390 ? "phone" : "";
+        }
+        $("desktop").onclick = () => switchTo(1100);
+        $("mobile").onclick = () => switchTo(390);
+        switchTo(innerWidth < 680 ? 390 : 1100);
+        $("detail").showModal();
+        $("detail").scrollTop = 0;
+      }
+      function render() {
+        $("cases").replaceChildren();
+        const filter = $("filter").value,
+          band = $("band").value.toLowerCase();
+        for (const q of questions) {
+          if (band && band !== q.band) continue;
+          const g = rows.filter((r) => r.brief === q.name);
+          if (
+            (filter === "gain" || filter === "lost") &&
+            !g.some((r) => style(r) === filter)
+          )
+            continue;
+          if (filter === "failed" && !g.some((r) => !r.passed)) continue;
+          if (
+            filter === "mixed" &&
+            !summary.some(
+              (s) =>
+                new Set(
+                  g.filter((r) => r.format === s.format).map((r) => r.passed),
+                ).size > 1,
+            )
+          )
+            continue;
+          const tr = cells("cases", q.name, q.reqs);
+          for (const s of summary) {
+            const td = add(tr, "td");
+            for (const r of g
+              .filter((r) => r.format === s.format)
+              .sort((a, b) => a.repeat - b.repeat)) {
+              const btn = add(
+                td,
+                "button",
+                single ? (r.passed ? "✓" : "×") : r.repeat,
+                style(r),
+              );
+              btn.title =
+                q.name +
+                " · " +
+                title(r.format) +
+                " · " +
+                (r.passed ? "Passed" : "Failed");
+              btn.setAttribute("aria-label", btn.title);
+              btn.onclick = () => show(r, q);
+            }
+          }
+        }
+        $("count").textContent = $("cases").childElementCount + " / 46 tasks";
+      }
+      $("filter").onchange = render;
+      $("band").onchange = render;
+      $("close").onclick = () => $("detail").close();
+      render();
+    </script>
+  </body>
+</html>

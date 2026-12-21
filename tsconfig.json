@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "vite/client"],
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@intelligent-ui/react/display": [
+        "./packages/react/src/display/index.ts"
+      ],
+      "@intelligent-ui/react": ["./packages/react/src/react/index.ts"],
+      "@intelligent-ui/react/styles.css": [
+        "./packages/react/src/react/styles.css"
+      ],
+      "@intelligent-ui/react/compiler": [
+        "./packages/react/src/compiler/index.ts"
+      ],
+      "@intelligent-ui/react/components": [
+        "./packages/react/src/components/index.ts"
+      ],
+      "@intelligent-ui/react/server": ["./packages/react/src/server/index.ts"],
+      "@intelligent-ui/react/protocol": [
+        "./packages/react/src/protocol/index.ts"
+      ],
+      "@intelligent-ui/react/normalizer": [
+        "./packages/react/src/normalizer/index.ts"
+      ],
+      "@intelligent-ui/react/runtime": [
+        "./packages/react/src/runtime/index.ts"
+      ],
+      "@intelligent-ui/react/shadcn": [
+        "./packages/react/src/adapters/shadcn/index.ts"
+      ],
+      "@intelligent-ui/react/headless-react": [
+        "./packages/react/src/react/headless.ts"
+      ],
+      "@intelligent-ui/react/shadcn/styles.css": [
+        "./packages/react/src/react/styles.css"
+      ]
+    }
+  },
+  "include": [
+    "packages/react/src",
+    "apps/demo",
+    "benchmarks",
+    "tests",
+    "scripts",
+    "vite.config.ts"
+  ]
+}

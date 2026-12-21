@@ -1,0 +1,6 @@
+@import "../../../../packages/react/src/react/styles.css";
+@import "./base.css";
+@import "./chat.css";
+@import "./dialogs.css";
+@import "./responsive.css";
+@import "./playground.css";

@@ -1,0 +1,421 @@
+{
+  "id": "2026-12-20T14-59-20-728Z",
+  "reviews": [
+    {
+      "index": 13,
+      "key": "75a8406c68",
+      "brief": "b2-sales",
+      "pass": true,
+      "note": "The conversion callout renders alongside revenue, the six-month trend, product sales and the download action."
+    },
+    {
+      "index": 14,
+      "key": "d83750849c",
+      "brief": "b3-freight",
+      "pass": false,
+      "note": "The refresh timestamp is restored. Flag shipment remains plain table text."
+    },
+    {
+      "index": 18,
+      "key": "f3c4e86862",
+      "brief": "b2-budget",
+      "pass": true,
+      "note": "Largest expense is highlighted, with budget, category breakdown, month selection and expense entry visible."
+    },
+    {
+      "index": 22,
+      "key": "8485bbeda4",
+      "brief": "b1-newsletter",
+      "pass": true,
+      "note": "The header now shows the newsletter benefit above the email field and signup action."
+    },
+    {
+      "index": 31,
+      "key": "508fe4f838",
+      "brief": "b3-clinic",
+      "pass": true,
+      "note": "The five existing appointment options are selectable inside the check-in form. Reception metrics and day selection remain visible."
+    },
+    {
+      "index": 34,
+      "key": "684cd71927",
+      "brief": "b2-job",
+      "pass": true,
+      "note": "The restored heading and subtitle identify the position and team. Application fields and sharing controls are visible."
+    },
+    {
+      "index": 37,
+      "key": "1eceb59eb0",
+      "brief": "b4-saas",
+      "pass": false,
+      "note": "The header restores metric labels. Failed payment rows still lack retry actions."
+    },
+    {
+      "index": 38,
+      "key": "ed5fba4190",
+      "brief": "b1-profile",
+      "pass": true,
+      "note": "The nested profile heading and subtitle identify the employee and role above the bio and contact action."
+    },
+    {
+      "index": 41,
+      "key": "ce24033c2f",
+      "brief": "b2-standup",
+      "pass": true,
+      "note": "The restored date is visible above the team updates, blockers, missing count and post form."
+    },
+    {
+      "index": 54,
+      "key": "f6d7a03fbe",
+      "brief": "b5-disaster",
+      "pass": true,
+      "note": "The severity notice, operational metrics, zone selector, resource, broadcast and situation-report actions are present."
+    },
+    {
+      "index": 57,
+      "key": "156e5538a4",
+      "brief": "b2-course",
+      "pass": true,
+      "note": "The nested header shows the course title and instructor above module progress, rating and continuation."
+    },
+    {
+      "index": 71,
+      "key": "2d11db6445",
+      "brief": "b5-plant",
+      "pass": true,
+      "note": "The shift and defect charts use the original adjacent series. Production, safety, inventory, scheduling and export are visible."
+    },
+    {
+      "index": 73,
+      "key": "28b60bd2e6",
+      "brief": "b2-cafe",
+      "pass": true,
+      "note": "The daily special now appears with the priced menu, vegetarian filter and hours."
+    },
+    {
+      "index": 74,
+      "key": "f49545ce71",
+      "brief": "b4-hospital",
+      "pass": true,
+      "note": "Critical patients are called out. Hospital indicators, incident, transfer and date actions are available."
+    },
+    {
+      "index": 78,
+      "key": "0d515afcf2",
+      "brief": "b2-event",
+      "pass": true,
+      "note": "The conference name, venue, event date and countdown are visible alongside the agenda, ticket tiers, speakers and registration."
+    },
+    {
+      "index": 82,
+      "key": "aa3d57c5d9",
+      "brief": "b1-weather",
+      "pass": true,
+      "note": "The restored heading identifies Bengaluru for the current weather, outlook and solar times."
+    },
+    {
+      "index": 85,
+      "key": "decd4b3d39",
+      "brief": "b3-crm",
+      "pass": true,
+      "note": "The account and owner now appear above deal details, activity, contacts, follow-ups, renewal and logging controls."
+    },
+    {
+      "index": 98,
+      "key": "ee206aeff9",
+      "brief": "b2-course",
+      "pass": true,
+      "note": "The nested header shows the course title and instructor above module progress, rating and continuation."
+    },
+    {
+      "index": 113,
+      "key": "7b6d532422",
+      "brief": "b5-plant",
+      "pass": true,
+      "note": "The produced and remaining segments use the two original values. Plant operations, line focus, maintenance and export are available."
+    },
+    {
+      "index": 114,
+      "key": "abc052dfe5",
+      "brief": "b2-cafe",
+      "pass": true,
+      "note": "The daily special now appears with the priced menu, vegetarian filter and hours."
+    },
+    {
+      "index": 121,
+      "key": "9ae710845f",
+      "brief": "b2-event",
+      "pass": true,
+      "note": "The conference name, venue, event date and countdown are visible alongside the agenda, ticket tiers, speakers and registration."
+    },
+    {
+      "index": 122,
+      "key": "0a7983dc63",
+      "brief": "b4-airline",
+      "pass": true,
+      "note": "Cancellation and delay notices are visible. The screen supports hub selection and rebooking."
+    },
+    {
+      "index": 126,
+      "key": "8d09a0abac",
+      "brief": "b3-crm",
+      "pass": true,
+      "note": "The account and owner now appear above deal details, activity, contacts, follow-ups, renewal and logging controls."
+    },
+    {
+      "index": 131,
+      "key": "a85878ba89",
+      "brief": "b2-fitness",
+      "pass": true,
+      "note": "The workout chart shows seven days using the original values. Steps, calories and workout entry are present."
+    },
+    {
+      "index": 150,
+      "key": "878509d7e1",
+      "brief": "b5-streaming",
+      "pass": true,
+      "note": "The restored headings identify revenue by plan and viewing by device. Regional controls and the promotion form are visible."
+    },
+    {
+      "index": 153,
+      "key": "f557514f9a",
+      "brief": "b2-budget",
+      "pass": true,
+      "note": "Largest expense is highlighted, with budget, category breakdown, month selection and expense entry visible."
+    },
+    {
+      "index": 157,
+      "key": "4675e70259",
+      "brief": "b1-newsletter",
+      "pass": true,
+      "note": "The header now shows the newsletter benefit above the email field and signup action."
+    },
+    {
+      "index": 169,
+      "key": "99ea5c4b15",
+      "brief": "b2-job",
+      "pass": true,
+      "note": "The salary notice appears with the role details, application fields and copy-link action."
+    },
+    {
+      "index": 173,
+      "key": "c8c765189f",
+      "brief": "b1-profile",
+      "pass": true,
+      "note": "The nested profile heading and subtitle identify the employee and role above the bio and contact action."
+    },
+    {
+      "index": 174,
+      "key": "50097fbbb8",
+      "brief": "b2-standup",
+      "pass": true,
+      "note": "The restored date is visible above the team updates, blockers, missing count and post form."
+    },
+    {
+      "index": 176,
+      "previousPass": true,
+      "key": "b7159ce7a6",
+      "brief": "b4-power",
+      "pass": true,
+      "note": "The numeric column now shows all five plant outputs, including 1820 MW. The original review overlooked this missing column and already counted this response as passing."
+    },
+    {
+      "index": 193,
+      "key": "8f3d9f577e",
+      "brief": "b5-streaming",
+      "pass": false,
+      "note": "The revenue heading is visible. The 8.7% click-through figure is still paired with an inconsistent 87% indicator."
+    },
+    {
+      "index": 194,
+      "key": "e96e692995",
+      "brief": "b2-budget",
+      "pass": true,
+      "note": "Largest expense is highlighted, with budget, category breakdown, month selection and expense entry visible."
+    },
+    {
+      "index": 198,
+      "key": "9b22fc4220",
+      "brief": "b1-newsletter",
+      "pass": true,
+      "note": "The header now shows the newsletter benefit above the email field and signup action."
+    },
+    {
+      "index": 210,
+      "key": "02038806ee",
+      "brief": "b2-job",
+      "pass": true,
+      "note": "The restored heading and subtitle identify the position and team. Application fields and sharing controls are visible."
+    },
+    {
+      "index": 214,
+      "key": "e96b55e7bd",
+      "brief": "b1-profile",
+      "pass": true,
+      "note": "The nested profile heading and subtitle identify the employee and role above the bio and contact action."
+    },
+    {
+      "index": 217,
+      "key": "1cecfe1f76",
+      "brief": "b2-standup",
+      "pass": true,
+      "note": "The restored date is visible above the team updates, blockers, missing count and post form."
+    },
+    {
+      "index": 218,
+      "key": "7c315f4f9a",
+      "brief": "b4-power",
+      "previousPass": true,
+      "note": "The forecast has 14 values for 7 labels. Commas inside the apparent thousands were parsed as array separators. The old view silently dropped half the values.",
+      "pass": false,
+      "browserPass": false
+    },
+    {
+      "index": 230,
+      "key": "6ac2ca8a39",
+      "brief": "b5-disaster",
+      "pass": true,
+      "note": "The severity notice, operational metrics, zone selector, resource, broadcast and situation-report actions are present."
+    },
+    {
+      "index": 233,
+      "key": "4a4e5ee69b",
+      "brief": "b2-course",
+      "pass": true,
+      "note": "The nested header shows the course title and instructor above module progress, rating and continuation."
+    },
+    {
+      "index": 237,
+      "key": "d9a2338014",
+      "brief": "b1-meeting",
+      "pass": true,
+      "note": "The restored header supplies the meeting name and time. Attendees and the join action are visible."
+    },
+    {
+      "index": 249,
+      "key": "12dc164c1a",
+      "brief": "b2-cafe",
+      "pass": true,
+      "note": "The daily special now appears with the priced menu, vegetarian filter and hours."
+    },
+    {
+      "index": 254,
+      "key": "a14d73c58b",
+      "brief": "b2-event",
+      "pass": true,
+      "note": "The conference name, venue, event date and countdown are visible alongside the agenda, ticket tiers, speakers and registration."
+    },
+    {
+      "index": 261,
+      "key": "3f7894caed",
+      "brief": "b3-crm",
+      "pass": true,
+      "note": "The account and owner now appear above deal details, activity, contacts, follow-ups, renewal and logging controls."
+    },
+    {
+      "index": 262,
+      "key": "16addbfd9c",
+      "brief": "b5-fund",
+      "pass": true,
+      "note": "The rebalance slider renders with the recorded range. Orders, positions, risk data, time selection and trading controls are present."
+    },
+    {
+      "index": 264,
+      "key": "2f7b3b3680",
+      "brief": "b2-fitness",
+      "pass": true,
+      "note": "The workout chart shows seven days using the original values. Steps, calories and workout entry are present."
+    },
+    {
+      "index": 290,
+      "key": "142d169802",
+      "brief": "b2-cafe",
+      "pass": true,
+      "note": "The daily special now appears with the priced menu, vegetarian filter and hours."
+    },
+    {
+      "index": 297,
+      "key": "079a9bda46",
+      "brief": "b2-event",
+      "pass": true,
+      "note": "The conference name, venue, event date and countdown are visible alongside the agenda, ticket tiers, speakers and registration."
+    },
+    {
+      "index": 302,
+      "key": "3ea62eec1d",
+      "brief": "b3-crm",
+      "pass": true,
+      "note": "The account and owner now appear above deal details, activity, contacts, follow-ups, renewal and logging controls."
+    },
+    {
+      "index": 329,
+      "key": "9d93d5ede7",
+      "brief": "b2-budget",
+      "pass": true,
+      "note": "Largest expense is highlighted, with budget, category breakdown, month selection and expense entry visible."
+    },
+    {
+      "index": 333,
+      "key": "84ba8e7907",
+      "brief": "b1-newsletter",
+      "pass": true,
+      "note": "The header now shows the newsletter benefit above the email field and signup action."
+    },
+    {
+      "index": 345,
+      "key": "02eb2e2c5c",
+      "brief": "b2-job",
+      "pass": true,
+      "note": "The restored heading and subtitle identify the position and team. Application fields and sharing controls are visible."
+    },
+    {
+      "index": 349,
+      "key": "6c71f26ea6",
+      "brief": "b1-profile",
+      "pass": true,
+      "note": "The nested profile heading and subtitle identify the employee and role above the bio and contact action."
+    },
+    {
+      "index": 350,
+      "key": "fe63df2c53",
+      "brief": "b2-standup",
+      "pass": true,
+      "note": "The restored date is visible above the team updates, blockers, missing count and post form."
+    },
+    {
+      "index": 353,
+      "key": "2f4f7db679",
+      "brief": "b4-power",
+      "previousPass": true,
+      "note": "The forecast has 18 values for 9 labels. Commas inside the apparent thousands were parsed as array separators. The old view silently dropped half the values.",
+      "pass": false,
+      "browserPass": false
+    },
+    {
+      "index": 357,
+      "key": "0308840632",
+      "brief": "b3-server",
+      "pass": true,
+      "note": "The error threshold slider is available with incident acknowledgement, service metrics, incident details and region selection."
+    },
+    {
+      "index": 365,
+      "key": "afdddc38ff",
+      "brief": "b5-disaster",
+      "pass": true,
+      "note": "The severity notice, operational metrics, zone selector, resource, broadcast and situation-report actions are present."
+    },
+    {
+      "index": 366,
+      "key": "317242f8ce",
+      "brief": "b2-course",
+      "pass": true,
+      "note": "The nested header shows the course title and instructor above module progress, rating and continuation."
+    }
+  ],
+  "sha256": {
+    "summary.csv": "5a24adffeb4efb4f9873e6bcf385997595f5eccab7c7bd5f8c4989e4f9271c25",
+    "bands.csv": "d912c300275ad6afbaa32b99fca57607e0a5e59f0cba4ecb4f5e33b812729f7b",
+    "results.csv": "d064d27549b21e2da1ca14d789e9f3b6902444ffe825f572894d43a5bb879adf"
+  }
+}

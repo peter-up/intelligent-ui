@@ -1,0 +1,14 @@
+{@body const [cups,setCups]=DIL.useState(80)}
+{@body const revenue=cups*5}
+{@body const cost=120+cups*2}
+<box gap={4}>
+  <row justify="between"><label>Cups sold</label><bold>{cups}</bold></row>
+  <slider label="Cups sold" min={0} max={200} step={10} value={cups} onChange={setCups} ticks={["0","50","100","150","200"]}/>
+  <grid columns={3}>
+    <stat label="Sales" value={"$"+revenue}/>
+    <stat label="Costs" value={"$"+cost}/>
+    <stat label="Profit" value={"$"+(revenue-cost)}/>
+  </grid>
+  <barchart data={[{label:"Sales",value:revenue},{label:"Costs",value:cost}]}/>
+  <notice>Each cup sells for $5 and costs $2 to make. The stall costs $120. Break-even is 40 cups.</notice>
+</box>

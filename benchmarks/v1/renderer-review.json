@@ -1,0 +1,243 @@
+{
+  "id": "2026-12-21T01-37-23-517Z",
+  "edits": [
+    {
+      "index": 31,
+      "key": "1440c93d0248",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 119,
+      "key": "d42d2adb9088",
+      "kind": "poll",
+      "passed": true,
+      "note": "The original three options render as an exclusive radio group. A vote emits the selected value."
+    },
+    {
+      "index": 169,
+      "key": "645d6ded5d4c",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 246,
+      "key": "457b415b0358",
+      "kind": "header",
+      "passed": false,
+      "note": "The order button has no usable fields for ticker, side and quantity."
+    },
+    {
+      "index": 265,
+      "key": "dc9bf0799347",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 269,
+      "key": "a9e2aaa3e226",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 323,
+      "key": "62784533cc4c",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 399,
+      "key": "b9ee174264c1",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 466,
+      "key": "75c36cc38087",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 479,
+      "key": "b19a7913cc83",
+      "kind": "header",
+      "passed": false,
+      "note": "The only course action reviews a course and offers no way to approve it."
+    },
+    {
+      "index": 497,
+      "key": "260a41ec3126",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 553,
+      "key": "ac89f6de33a2",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 609,
+      "key": "1243d5a179a0",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 720,
+      "key": "f07ba1be0886",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 721,
+      "key": "8acab98d6398",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 722,
+      "key": "44a8ca7da3a4",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 740,
+      "key": "cd3a717c7630",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 837,
+      "key": "6f39b84bfff0",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 881,
+      "key": "69fff0630faa",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 896,
+      "key": "81b7d700f6d7",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 937,
+      "key": "783214185103",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 955,
+      "key": "603e644fb4c1",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 978,
+      "key": "c45661c1a827",
+      "kind": "header",
+      "passed": false,
+      "note": "Caption and time inputs render but there is no action to schedule the post."
+    },
+    {
+      "index": 991,
+      "key": "ee7335d85c33",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 994,
+      "key": "a8580d2d57ee",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 1014,
+      "key": "2a9a8e2ccef6",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 1086,
+      "key": "3cdaf6bc01e1",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 1088,
+      "key": "b9b560bbc366",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 1091,
+      "key": "f39083f723bc",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 1114,
+      "key": "b978479ebd30",
+      "kind": "header",
+      "passed": false,
+      "note": "The shelter occupancy indicators use absolute headcounts as percentages, including 420 percent."
+    },
+    {
+      "index": 1129,
+      "key": "a3e548895ff5",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 1168,
+      "key": "cf86bdfc1323",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 1229,
+      "key": "cd60924214b1",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    },
+    {
+      "index": 1242,
+      "key": "c822d9a3cbcc",
+      "kind": "header",
+      "passed": true,
+      "note": "The heading is readable at both widths. The original review found no other missing requirements."
+    }
+  ]
+}

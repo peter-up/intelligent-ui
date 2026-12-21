@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Benchmark v1.0 · Intelligent UI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #182332;
+      background: #f7f8fa;
+      font: 15px/1.55 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 1370px;
+      margin: 0 auto;
+      padding: 32px 4vw;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #dfe3ea;
+      padding-bottom: 18px;
+    }
+    nav {
+      justify-content: start;
+    }
+    header span,
+    small {
+      font-size: 12px;
+      font-weight: 680;
+      letter-spacing: 0.08em;
+      color: #46516a;
+    }
+    a {
+      color: #3750bd;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+      font-size: clamp(34px, 5vw, 60px);
+      margin: 32px 0 14px;
+    }
+    h2 {
+      font-size: 23px;
+      letter-spacing: -0.027em;
+      margin: 32px 0 10px;
+    }
+    p {
+      max-width: 86ch;
+      color: #4a5770;
+      overflow-wrap: anywhere;
+    }
+    button,
+    select {
+      background: #fff;
+      border: 1px solid #ced5e2;
+      color: inherit;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font: inherit;
+    }
+    button:hover {
+      border-color: #4458c1;
+    }
+    button[aria-pressed="true"] {
+      color: white;
+      border-color: #1e3166;
+      background: #1e3166;
+    }
+    .scroll {
+      overflow: auto;
+      border: 1px solid #dde2eb;
+      border-radius: 12px;
+      background: white;
+      margin: 10px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 14px;
+    }
+    td,
+    th {
+      padding: 12px 13px;
+      border-bottom: 1px solid #e7eaf0;
+      white-space: nowrap;
+    }
+    thead th {
+      font-size: 12px;
+      color: #606780;
+      background: #fafbfc;
+    }
+    tr > *:first-child {
+      position: sticky;
+      left: 0;
+      background: white;
+      text-align: left;
+      font-weight: 600;
+    }
+    tbody tr:last-child > * {
+      border: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      padding: 17px 20px;
+      border-radius: 12px;
+      border: 1px solid #dde2eb;
+      min-width: 0;
+    }
+    h3 {
+      margin: 0 0 15px;
+      font-size: 16px;
+    }
+    .meter {
+      display: grid;
+      grid-template-columns: 114px 1fr 62px;
+      gap: 6px;
+      font-size: 13px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .meter i {
+      background: #ebeff5;
+      height: 9px;
+      border-radius: 8px;
+    }
+    .meter b {
+      display: block;
+      height: 100%;
+      background: #4562ce;
+      border-radius: 8px;
+    }
+    .meter span:last-child {
+      text-align: right;
+    }
+    .pass,
+    .fail {
+      display: inline-block;
+      font-size: 13px;
+      padding: 5px 9px;
+      margin-left: 4px;
+      border-color: transparent;
+    }
+    .pass {
+      color: #12654b;
+      background: #e4f4ef;
+    }
+    .fail {
+      color: #a32738;
+      background: #ffebee;
+    }
+    .pass:hover,
+    .fail:hover {
+      outline: 1px solid currentColor;
+    }
+    details {
+      padding: 13px 16px;
+      margin: 10px 0;
+      background: white;
+      border: 1px solid #dfe3ea;
+      border-radius: 9px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    pre {
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      background: #f3f5fa;
+      padding: 16px;
+      border-radius: 9px;
+    }
+    dialog {
+      width: min(1150px, 96vw);
+      max-height: 94dvh;
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid #dfe3ea;
+    }
+    dialog::backdrop {
+      background: #12192db3;
+    }
+    dialog h2 {
+      margin: 0;
+    }
+    .images {
+      display: grid;
+      grid-template-columns: 1100fr 390fr;
+      gap: 14px;
+    }
+    .images img {
+      max-width: 100%;
+      border: 1px solid #dfe3ea;
+    }
+    .images a {
+      min-width: 0;
+    }
+    .tag {
+      font-size: 13px;
+      color: #506080;
+    }
+    #close {
+      position: sticky;
+      top: 0;
+      float: right;
+    }
+    select {
+      max-width: 100%;
+    }
+    @media (max-width: 700px) {
+      .images {
+        grid-template-columns: 1fr;
+      }
+      td,
+      th {
+        padding: 9px 8px;
+      }
+      main {
+        padding: 18px 12px;
+      }
+      dialog {
+        padding: 12px;
+      }
+      .meter {
+        grid-template-columns: 105px 1fr 50px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong>Intelligent UI / Benchmark v1.0</strong
+      ><span>GPT-6 LUNA · ENGLISH · 70 COMPONENTS</span>
+    </header>
+    <h1>What actually renders?</h1>
+    <div class="row">
+      <nav id="tracks"></nav>
+      <nav>
+        <a href="#inspect">Inspect answers</a><a href="#method">Method</a
+        ><a href="#prompts">System prompts</a>
+      </nav>
+    </div>
+    <p id="intro"></p>
+    <div id="editions"></div>
+    <div class="grid" id="charts"></div>
+    <h2>Success, consistency and token usage</h2>
+    <div id="metrics" class="scroll"></div>
+    <p class="tag">
+      Means include failed attempts. Input includes system and cached tokens.
+      Tokens per pass divides all input and output tokens by final passes. Lower
+      latency and token counts are better.
+    </p>
+    <div id="downloads"></div>
+    <section id="comparison" hidden>
+      <h2>Fresh generations and renderer replay</h2>
+      <p>
+        Each cell shows successful attempts and tasks that passed all four
+        times. The middle column reuses the first run’s replies. The last column
+        uses new replies with the updated renderer. Differences between runs
+        also include sampling variation.
+      </p>
+      <div id="prior" class="scroll"></div>
+    </section>
+    <h2>Where answers failed</h2>
+    <div id="stages" class="scroll"></div>
+    <p class="tag">
+      Protocol checks are diagnostics. Browser passes require both viewports.
+      The task review examines the rendered content. Reported repairs include
+      explicit parser and adapter fixes. Native fallback behavior without a
+      repair event is not counted.
+    </p>
+    <h2>Task groups</h2>
+    <div id="groups" class="scroll"></div>
+    <h2 id="inspect">Inspect the evidence</h2>
+    <p>
+      Choose an attempt to view its task, response, screenshots, grade, API
+      usage and system message.
+    </p>
+    <nav>
+      <select id="band" aria-label="Task group"></select
+      ><select id="status" aria-label="Outcome">
+        <option value="all">All tasks</option>
+        <option value="fail">Any failure</option>
+        <option value="unstable">Mixed outcomes within a framework</option>
+        <option value="fix">Any reported repair</option></select
+      ><span class="pass">Pass</span><span class="fail">Fail</span>
+    </nav>
+    <div class="scroll" id="matrix"></div>
+    <h2 id="method">How we scored the output</h2>
+    <p>
+      Four fresh attempts per task and framework. The same English question goes
+      to every format. Each uses its own prompt, parser and React renderer with
+      common component views. The renderer sees only the output. It receives no
+      original question or answer key. No model retries. Desktop and phone
+      widths are 1100 and 390 px.
+    </p>
+    <p>
+      Task pass requires a working view at both sizes and the requested content
+      and controls. Checks include visible errors, layout, tables, charts,
+      panels and local action probes. The project assistant reviewed visible
+      evidence against the rubric, with framework names hidden. These tasks have
+      informed development. This is an internal assessment. It does not verify
+      backend actions or every possible interaction.
+    </p>
+    <p>
+      Intelligent UI uses Markdown First with local repairs. mdocui uses native
+      prose and the shared Markdown view. json-render uses the stream compiler
+      and autoFixSpec. OpenUI Lang uses the library and its tolerant renderer.
+      A2UI uses the v1.0 processor with a static catalog and a reversible
+      mapping for invalid component identifiers.
+    </p>
+    <p id="run"></p>
+    <details>
+      <summary>Model settings, dependencies and input hashes</summary>
+      <pre id="frozen"></pre>
+    </details>
+    <h2 id="prompts">System prompts</h2>
+    <div id="systems"></div>
+  </main>
+  <dialog id="detail">
+    <button id="close">Close</button>
+    <div id="body"></div>
+  </dialog>
+  <script>
+    const data = __BENCH_DATA__;
+    const { manifest: m, rows, summary, bands, answers } = data;
+    const $ = (id) => document.getElementById(id),
+      names = {
+        display: "Intelligent UI",
+        openui: "OpenUI Lang",
+        "json-render": "json-render",
+        mdocui: "mdocui",
+        a2ui: "A2UI",
+      };
+    if (data.edition)
+      document.querySelector("h1").textContent =
+        data.edition === "release"
+          ? "Release candidate results"
+          : "Original v1.0 results";
+    if (data.comparison) {
+      const link = document.createElement("a");
+      link.href = data.edition === "original" ? "../renderer/" : "./renderer/";
+      link.textContent = "Compare renderer fixes";
+      document.querySelector("nav:not(#tracks)").prepend(link);
+    }
+    const keys = Object.keys(names);
+    const esc = (x) =>
+      String(x ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const num = (x) =>
+        x == null
+          ? "—"
+          : x.toLocaleString("en-US", { maximumFractionDigits: 1 }),
+      sec = (x) => (x == null ? "—" : (x / 1000).toFixed(2) + "s");
+    const table = (head, values) =>
+      `<table><thead><tr>${head.map((x) => "<th>" + x + "</th>").join("")}</tr></thead><tbody>${values.map((r) => "<tr>" + r.map((x) => "<td>" + x + "</td>").join("") + "</tr>").join("")}</tbody></table>`;
+    const tracks = [...new Set(summary.map((r) => r.track))];
+    let active = tracks.includes(location.hash.slice(1))
+      ? location.hash.slice(1)
+      : tracks[0];
+    const findQ = (b) => m.questions.find((q) => q.name === b);
+    function show() {
+      const list = keys.map((k) =>
+        summary.find((r) => r.track === active && r.format === k),
+      );
+      $("intro").textContent =
+        list[0].briefs +
+        " tasks · " +
+        list.reduce((n, r) => n + r.n, 0) +
+        " answers · four tries per task. The two tracks are scored separately.";
+      if (data.linked) {
+        const other = data.edition === "release";
+        $("editions").innerHTML =
+          '<p><a id="edition-link" href="' +
+          (other ? "./original/" : "../") +
+          "#" +
+          active +
+          '">' +
+          (other
+            ? "Inspect the original run"
+            : "View fresh release candidate results") +
+          " →</a></p>";
+      }
+      if (data.prior) {
+        $("comparison").hidden = false;
+        const pair = (p, s) =>
+          p + "/" + list[0].n + " · " + s + "/" + list[0].briefs;
+        $("prior").innerHTML = table(
+          [
+            "Framework",
+            "Original",
+            "Same replies, updated renderer",
+            "Fresh replies",
+          ],
+          list.map((r) => {
+            const a = data.prior.find(
+              (v) => v.track === active && v.format === r.format,
+            );
+            return [
+              names[r.format],
+              pair(a.original, a.originalStable),
+              pair(a.fixed, a.fixedStable),
+              pair(r.pass, r.stable),
+            ];
+          }),
+        );
+      }
+      $("tracks").innerHTML = tracks
+        .map(
+          (t) =>
+            `<button data-track="${t}" aria-pressed="${t === active}">${t === "ui" ? "Screen tasks" : "Everyday display"}</button>`,
+        )
+        .join("");
+      $("charts").innerHTML = [
+        ["Task pass", "percent", (x) => x.toFixed(1) + "%", 100],
+        [
+          "Tokens per successful answer",
+          "tokensPerPass",
+          (x) => num(Math.round(x)),
+        ],
+        ["Mean completion time", "meanMs", sec],
+      ]
+        .map(
+          ([title, k, fmt, scale]) =>
+            `<div class="card"><h3>${title}</h3>${list.map((r) => `<div class="meter"><span>${names[r.format]}</span><i><b style="width:${(100 * r[k]) / (scale || Math.max(...list.map((v) => v[k])))}%"></b></i><span>${r[k] === null ? "—" : fmt(r[k])}</span></div>`).join("")}</div>`,
+        )
+        .join("");
+      $("metrics").innerHTML = table(
+        [
+          "Framework",
+          "Pass",
+          "All 4",
+          "System",
+          "Avg input",
+          "Avg output",
+          "Avg total",
+          "Tokens / pass",
+          "First text",
+          "Mean",
+          "P50",
+          "P95",
+          "Avg cached",
+          "Usage rows",
+        ],
+        list.map((r) => [
+          names[r.format],
+          r.pass + "/" + r.n,
+          r.stable + "/" + r.briefs,
+          ...[
+            r.system,
+            r.meanInput,
+            r.meanOutput,
+            r.meanTotal,
+            r.tokensPerPass,
+          ].map(num),
+          ...[r.meanFirstMs, r.meanMs, r.p50ms, r.p95ms].map(sec),
+          num(r.cached == null ? null : r.cached / r.usageCount),
+          r.usageCount,
+        ]),
+      );
+      $("stages").innerHTML = table(
+        [
+          "Framework",
+          "Raw protocol",
+          "Browser",
+          "Final",
+          "Incomplete calls",
+          "Review misses",
+          "Repairs reported",
+          "Pass with repair",
+          "Button response",
+          "0/1/2/3/4 wins",
+        ],
+        list.map((r) => [
+          names[r.format],
+          r.protocol,
+          r.browser,
+          r.pass,
+          r.problems,
+          r.reviewFailures,
+          r.repairReports,
+          r.passWithRepair,
+          r.clicked + "/" + r.tested,
+          r.distribution,
+        ]),
+      );
+      const groups = [
+        ...new Set(bands.filter((r) => r.track === active).map((r) => r.band)),
+      ];
+      $("groups").innerHTML = table(
+        ["Group", ...keys.map((k) => names[k])],
+        groups.map((b) => [
+          b,
+          ...keys.map((k) => {
+            const r = bands.find(
+              (x) => x.band === b && x.format === k && x.track === active,
+            );
+            return r.pass + "/" + r.n + " · " + num(r.meanOutput) + " out";
+          }),
+        ]),
+      );
+      $("band").innerHTML =
+        '<option value="all">All groups</option>' +
+        groups.map((b) => `<option>${b}</option>`).join("");
+      $("downloads").innerHTML =
+        `<nav>${["summary", "results", "bands"].map((x) => `<a download href="${active}-${x}.csv">${x} CSV</a>`).join("")}<a download href="archive.json.gz">Frozen dataset</a></nav>`;
+      matrix();
+    }
+    function matrix() {
+      const subset = rows.filter(
+        (r) =>
+          r.track === active &&
+          ($("band").value === "all" ||
+            r.band === $("band").value ||
+            ($("band").value === "static" && r.band !== "widgets")),
+      );
+      const list = m.questions
+        .filter((q) => subset.some((r) => r.brief === q.name))
+        .flatMap((q) => {
+          const group = subset.filter((r) => r.brief === q.name),
+            mode = $("status").value;
+          const cells = keys.map((f) =>
+            group
+              .filter((r) => r.format === f)
+              .sort((a, b) => a.repeat - b.repeat),
+          );
+          if (
+            (mode === "fail" && group.every((r) => r.pass)) ||
+            (mode === "fix" && !group.some((r) => r.repairs)) ||
+            (mode === "unstable" &&
+              !cells.some((c) => new Set(c.map((r) => r.pass)).size > 1))
+          )
+            return [];
+          return [
+            [
+              esc(q.name),
+              ...cells.map((c) =>
+                c
+                  .map(
+                    (r) =>
+                      `<button data-index="${r.index}" class="${r.pass ? "pass" : "fail"}" aria-label="${esc(q.name)} ${names[r.format]} run ${r.repeat} ${r.pass ? "pass" : "fail"}">${r.repeat}</button>`,
+                  )
+                  .join(""),
+              ),
+            ],
+          ];
+        });
+      $("matrix").innerHTML = table(
+        ["Task", ...keys.map((k) => names[k])],
+        list,
+      );
+    }
+    $("matrix").onclick = (e) => {
+      if (e.target.dataset.index == null) return;
+      const r = rows.find((x) => x.index === +e.target.dataset.index),
+        q = findQ(r.brief);
+      $("body").innerHTML =
+        `<small>${esc(q.name)} · RUN ${r.repeat} · #${r.index}</small><h2>${names[r.format]} · ${r.pass ? "Pass" : "Fail"}</h2><p style="white-space:pre-line">${esc(q.prompt)}</p><p>${esc(q.rubric)}</p><p>${esc(r.note)}</p>
+ <p>${r.system} system · ${r.input} input · ${r.cached ?? "—"} cached · ${r.output} output · ${r.firstMs} ms first text · ${r.totalMs} ms total</p>
+ <details><summary>Protocol, browser and repairs</summary><pre>${esc(JSON.stringify({ raw: r.protocol || "pass", browser: r.issues || "pass", diagnostics: r.diagnostics, repairs: r.repairs }, null, 2))}</pre></details>
+ <details><summary>Raw response</summary><pre>${esc(answers[r.index])}</pre></details>
+ <details><summary>System prompt</summary><pre>${esc(m.systems[r.format])}</pre></details>
+ ${data.images ? `<div class="images">${[1100, 390].map((w) => `<a href="./images/${r.index}-${w}.jpg" target="_blank" rel="noreferrer"><img alt="${w} px" src="./images/${r.index}-${w}.jpg"></a>`).join("")}</div>` : "<p>Run npm run benchmark to regenerate local screenshots.</p>"}`;
+      $("detail").showModal();
+      $("detail").scrollTop = 0;
+    };
+    $("tracks").onclick = (e) => {
+      if (e.target.dataset.track) {
+        active = e.target.dataset.track;
+        history.replaceState(null, "", "#" + active);
+        show();
+      }
+    };
+    $("close").onclick = () => $("detail").close();
+    $("band").onchange = $("status").onchange = matrix;
+    $("run").textContent =
+      "Run " +
+      data.id +
+      ". Timing and usage come from the generation batch. Replays reuse saved review decisions.";
+    $("systems").innerHTML = keys
+      .map(
+        (k) =>
+          `<details><summary>${names[k]} · ${m.systemTokens[k]} system tokens</summary><pre>${esc(m.systems[k])}</pre></details>`,
+      )
+      .join("");
+    const { questions, plan, systems, ...fixed } = m;
+    $("frozen").textContent = JSON.stringify(fixed, null, 2);
+    show();
+  </script>
+</html>

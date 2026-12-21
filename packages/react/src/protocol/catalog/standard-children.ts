@@ -1,0 +1,203 @@
+import {
+  content,
+  leaf,
+  type ChildContract,
+  type PromptHint,
+  type Shorthand,
+} from "./children";
+import type { StandardName } from "./standard";
+
+export const inputs = [
+  "Input",
+  "TextArea",
+  "Select",
+  "DatePicker",
+  "Slider",
+  "CheckBoxGroup",
+  "RadioGroup",
+  "SwitchGroup",
+  "CalendarBlock",
+] as const;
+const data = (slot: string, ...accept: StandardName[]): ChildContract => ({
+  kind: "collection",
+  slot,
+  accept,
+  data: true,
+});
+const items = (...accept: StandardName[]): ChildContract => ({
+  kind: "collection",
+  accept,
+});
+const text = (prop: string, recoveryOnly = false): ChildContract => ({
+  kind: "text",
+  prop,
+  recoveryOnly,
+});
+const series = data("series", "Series");
+
+// A missing entry is a type error. Adding a standard tag requires deciding
+// whether children are content, data, or an explicit structural relationship.
+export const childContracts: Record<StandardName, ChildContract> = {
+  Card: content,
+  CardHeader: {
+    kind: "content",
+    deduplicate: { Heading: "title", TextContent: "subtitle" },
+  },
+  TextContent: text("text", true),
+  Label: text("text", true),
+  Heading: text("text", true),
+  Badge: text("text", true),
+  MarkDownRenderer: text("textMarkdown"),
+  Blockquote: text("text"),
+  Tag: text("text"),
+  InlineCode: text("code"),
+  Callout: leaf,
+  TextCallout: leaf,
+  CodeBlock: leaf,
+  Image: leaf,
+  ImageBlock: leaf,
+  ImageGallery: leaf,
+  Separator: leaf,
+  HorizontalBarChart: series,
+  BarChart: series,
+  LineChart: series,
+  AreaChart: series,
+  RadarChart: series,
+  Series: leaf,
+  ScatterChart: data("datasets", "ScatterSeries"),
+  ScatterSeries: data("points", "Point"),
+  Point: leaf,
+  PieChart: data("slices", "Slice"),
+  RadialChart: leaf,
+  SingleStackedBarChart: leaf,
+  Slice: leaf,
+  Table: data("columns", "Col"),
+  Col: leaf,
+  TagBlock: leaf,
+  Form: {
+    kind: "slots",
+    slots: {
+      fields: { accept: ["FormControl", ...inputs] },
+      buttons: { accept: ["Buttons", "Button"] },
+      content: {
+        accept: [
+          "Card",
+          "Heading",
+          "CardHeader",
+          "TextContent",
+          "Label",
+          "Separator",
+          "Alert",
+          "Callout",
+        ],
+      },
+    },
+  },
+  Buttons: items("Button", "DialogBlock", "AlertDialogBlock", "DrawerBlock"),
+  Button: text("label"),
+  FormControl: { kind: "single", accept: inputs },
+  Input: leaf,
+  TextArea: leaf,
+  Select: data("items", "SelectItem"),
+  SelectItem: leaf,
+  DatePicker: leaf,
+  Slider: leaf,
+  CheckBoxGroup: items("CheckBoxItem"),
+  CheckBoxItem: leaf,
+  RadioGroup: items("RadioItem"),
+  RadioItem: leaf,
+  SwitchGroup: items("SwitchItem", "Label"),
+  SwitchItem: leaf,
+  Steps: items("StepsItem"),
+  StepsItem: leaf,
+  Tabs: items("TabItem"),
+  TabItem: content,
+  Carousel: content,
+  Accordion: items("AccordionItem"),
+  AccordionItem: content,
+  FollowUpBlock: items("FollowUpItem"),
+  FollowUpItem: text("text"),
+  ListBlock: items("ListItem", "Badge", "Card"),
+  ListItem: text("title"),
+  SectionBlock: content,
+  SectionItem: content,
+  DialogBlock: content,
+  DrawerBlock: content,
+  AlertDialogBlock: leaf,
+  Alert: leaf,
+  Avatar: leaf,
+  Progress: leaf,
+  PaginationBlock: leaf,
+  CalendarBlock: leaf,
+};
+
+const plot: Shorthand = { kind: "chart", series: "Series" };
+export const shorthand: Partial<Record<StandardName, Shorthand>> = {
+  Table: { kind: "table", column: "Col" },
+  Form: {
+    kind: "form",
+    field: "FormControl",
+    group: "Buttons",
+    button: "Button",
+    inputs,
+  },
+  Select: {
+    kind: "items",
+    prop: "options",
+    item: "SelectItem",
+    fields: ["label", "value"],
+    stringFields: ["label", "value"],
+    uniqueBy: "value",
+  },
+  ListBlock: {
+    kind: "items",
+    prop: "items",
+    item: "ListItem",
+    fields: ["title", "subtitle"],
+    stringFields: ["title"],
+  },
+  Steps: {
+    kind: "items",
+    prop: "items",
+    item: "StepsItem",
+    fields: ["title", "details"],
+  },
+  FollowUpBlock: {
+    kind: "items",
+    prop: "items",
+    item: "FollowUpItem",
+    fields: ["text"],
+    stringFields: ["text"],
+  },
+  Buttons: {
+    kind: "items",
+    prop: "items",
+    item: "Button",
+    fields: ["label", "variant"],
+    stringFields: ["label"],
+  },
+  HorizontalBarChart: plot,
+  BarChart: plot,
+  LineChart: plot,
+  AreaChart: plot,
+  RadarChart: plot,
+};
+export const hints: Partial<Record<StandardName, PromptHint[]>> = {
+  CardHeader: [
+    {
+      text: 'Use CardHeader title="..." subtitle="...".',
+    },
+  ],
+  Col: [{ text: 'Use type="action" for clickable columns.' }],
+  Form: [
+    { text: "Give every Form a unique name." },
+    {
+      text: "End nested fields with Buttons.",
+      requires: ["Buttons", "FormControl"],
+    },
+  ],
+  FormControl: [{ text: "Use one input per FormControl." }],
+  Series: [{ text: "Nest Series inside its chart. Match values to labels." }],
+  TabItem: [{ text: "Include panel content." }],
+  Badge: [{ text: "Badges cannot filter." }],
+};

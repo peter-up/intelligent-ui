@@ -1,0 +1,5 @@
+发布日期从周二推迟到周四，审批环节增加了客服团队。
+
+{@body const [mode,setMode]=DIL.useState("对比")}
+<card><segmented-control block value={mode} onChange={setMode} options={["对比","原稿","修订稿"]}/>
+<text>测试版将于{#if mode!=="修订稿"}<del active={mode==="对比"}>周二</del>{/if}{#if mode!=="原稿"}<ins active={mode==="对比"}>周四</ins>{/if}上线。请先获得设计团队{#if mode!=="原稿"}<ins active={mode==="对比"}>和客服团队</ins>{/if}的批准，再邀请 50 个团队参与测试。</text></card>

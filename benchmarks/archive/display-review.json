@@ -1,0 +1,227 @@
+{
+  "id": "2026-12-20T14-25-30-923Z",
+  "reviews": [
+    {
+      "index": 24,
+      "key": "87d14fad95",
+      "brief": "b3-hr",
+      "note": "Metric labels render, including hiring time and scheduled interviews. Roles, staffing, pipeline, attrition and the action to open a role are present.",
+      "pass": true
+    },
+    {
+      "index": 61,
+      "key": "96207e2481",
+      "brief": "b3-marketing",
+      "note": "Visitor, conversion and subscriber labels render. Traffic sources, campaign spend, best campaign, date and export actions are visible.",
+      "pass": true
+    },
+    {
+      "index": 94,
+      "key": "2188eb18a5",
+      "brief": "b4-saas",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 122,
+      "key": "66dcb11138",
+      "brief": "b5-game",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 132,
+      "key": "aa2978ae62",
+      "brief": "b3-finance",
+      "note": "Cash, burn and runway labels render with values, expense categories, large transactions, month selection and download.",
+      "pass": true
+    },
+    {
+      "index": 167,
+      "key": "ab4ae94109",
+      "brief": "b1-poll",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 181,
+      "key": "1075f8250e",
+      "brief": "b2-cafe",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 184,
+      "key": "854d2716cf",
+      "brief": "b2-cafe",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 273,
+      "key": "1ad7e9f79f",
+      "brief": "b1-poll",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 285,
+      "key": "54fe6d4d94",
+      "brief": "b2-cafe",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 289,
+      "key": "99d2b9eb34",
+      "brief": "b2-cafe",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 321,
+      "key": "220e4c6d28",
+      "brief": "b5-fund",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 357,
+      "key": "ba58422f66",
+      "brief": "b3-hr",
+      "note": "Metric labels render, including hiring time and scheduled interviews. Roles, staffing, pipeline, attrition and the action to open a role are present.",
+      "pass": true
+    },
+    {
+      "index": 365,
+      "key": "afa4ff8c54",
+      "brief": "b2-sales",
+      "note": "Revenue and conversion labels render. The six-month trend, three products with units and the download control are visible.",
+      "pass": true
+    },
+    {
+      "index": 407,
+      "key": "09908fa957",
+      "brief": "b1-order",
+      "note": "Location, arrival estimate and problem reporting are visible after restoring the labels.",
+      "pass": true
+    },
+    {
+      "index": 417,
+      "key": "0c43e18af6",
+      "brief": "b5-university",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 515,
+      "key": "62da3219fb",
+      "brief": "b3-clinic",
+      "note": "Rooms and the next patient are labeled. Metrics, appointments, date controls and check-in are visible.",
+      "pass": true
+    },
+    {
+      "index": 601,
+      "key": "e1de7f4dfa",
+      "brief": "b5-exec",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 609,
+      "key": "990a7e7cc3",
+      "brief": "b1-poll",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 622,
+      "key": "6fb665b053",
+      "brief": "b2-cafe",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 623,
+      "key": "fd5f6767be",
+      "brief": "b2-cafe",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 653,
+      "key": "8afc594307",
+      "brief": "b3-crm",
+      "note": "Deal and renewal labels render alongside activity, contacts, dated follow-ups and note and call forms.",
+      "pass": true
+    },
+    {
+      "index": 725,
+      "key": "ee440a9a53",
+      "brief": "b2-cafe",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 726,
+      "key": "ea50e7fe70",
+      "brief": "b2-cafe",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 727,
+      "key": "51727758a5",
+      "brief": "b2-cafe",
+      "note": "The cafe name is corrected. The vegetarian label still has no filtering action.",
+      "pass": false
+    },
+    {
+      "index": 764,
+      "key": "168577e3c7",
+      "brief": "b5-fund",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 799,
+      "key": "eba6ee249d",
+      "brief": "b3-hr",
+      "note": "Metric labels render, including hiring time and scheduled interviews. Roles, staffing, pipeline, attrition and the action to open a role are present.",
+      "pass": true
+    },
+    {
+      "index": 817,
+      "key": "b7e12a5109",
+      "brief": "b5-streaming",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 835,
+      "key": "e2f243aa2a",
+      "brief": "b3-marketing",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 855,
+      "key": "5389c01a78",
+      "brief": "b5-university",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    },
+    {
+      "index": 859,
+      "key": "d7574bb726",
+      "brief": "b5-university",
+      "note": "The escaped ampersand now displays correctly at both widths. Task requirements are met.",
+      "pass": true
+    }
+  ],
+  "sha256": {
+    "summary.csv": "2268133d9cc71ed15b620eb882eb8ec6af6ecc87b4cd4aadb164f4995226bd2d",
+    "bands.csv": "ad9ecfaefd1d417628ccb975658117ea2a8426e56311987e9520fefb292ce9f3",
+    "results.csv": "85892e5051c89ce999f392f8d09962cf5062e556bcb9b33a753d9d35a7b8c876"
+  }
+}

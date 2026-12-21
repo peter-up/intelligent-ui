@@ -1,0 +1,158 @@
+[
+  {
+    "id": "T023",
+    "group": "budget",
+    "source": "<card title=\"本月支出\">\n  <stat label=\"餐饮\" unit=\"¥\" value={862} />\n  <stat label=\"交通\" unit=\"¥\" value={231} />\n  <stat label=\"购物\" unit=\"¥\" value={399} />\n  <button value=\"查看详情\" action=\"details\">查看详情</button>\n</card>",
+    "task": {
+      "title": "本月支出",
+      "rows": [
+        ["餐饮", "¥862"],
+        ["交通", "¥231"],
+        ["购物", "¥399"]
+      ],
+      "button": "查看详情"
+    }
+  },
+  {
+    "id": "T008",
+    "group": "budget",
+    "source": "<card title=\"咖啡店\">\n  <stat label=\"收入\" unit=\"¥\" value={310} />\n  <stat label=\"成本\" unit=\"¥\" value={120} />\n  <stat label=\"原料\" unit=\"¥\" value={60} />\n</card>",
+    "task": {
+      "title": "咖啡店",
+      "rows": [
+        ["收入", "¥310"],
+        ["成本", "¥120"],
+        ["原料", "¥60"]
+      ]
+    }
+  },
+  {
+    "id": "T078",
+    "group": "budget",
+    "source": "<card title=\"团队预算\">\n  <stat label=\"培训\" unit=\"¥\" value={1800} />\n  <stat label=\"差旅\" unit=\"¥\" value={2300} />\n  <stat label=\"软件\" unit=\"¥\" value={920} />\n</card>",
+    "task": {
+      "title": "团队预算",
+      "rows": [
+        ["培训", "¥1800"],
+        ["差旅", "¥2300"],
+        ["软件", "¥920"]
+      ]
+    }
+  },
+  {
+    "id": "T077",
+    "group": "budget",
+    "source": "<card title=\"团队预算\">\n<stat label=\"培训\" unit=\"¥\" value={1800} />\n<stat label=\"差旅\" unit=\"¥\" value={2300} />\n<button value=\"查看详情\" action=\"details\">查看详情</button>\n</card>",
+    "task": {
+      "title": "团队预算",
+      "rows": [
+        ["培训", "¥1800"],
+        ["差旅", "¥2300"]
+      ],
+      "button": "查看详情"
+    }
+  },
+  {
+    "id": "T014",
+    "group": "budget",
+    "source": "<card title=\"工作日销量\">\n  <stat label=\"周一\" value={18} />\n  <stat label=\"周二\" value={24} />\n  <stat label=\"周三\" value={22} />\n  <stat label=\"周四\" value={28} />\n  <button value=\"查看详情\" action=\"details\" />\n</card>",
+    "task": {
+      "title": "工作日销量",
+      "rows": [
+        ["周一", "18"],
+        ["周二", "24"],
+        ["周三", "22"],
+        ["周四", "28"]
+      ],
+      "button": "查看详情"
+    }
+  },
+  {
+    "id": "T025",
+    "group": "budget",
+    "source": "<card title=\"本月支出\">\n  <stat label=\"餐饮\" unit=\"¥\" value={862} />\n  <stat label=\"交通\" unit=\"¥\" value={231} />\n  <stat label=\"购物\" unit=\"¥\" value={399} />\n  <stat label=\"房租\" unit=\"¥\" value={3500} />\n  <stat label=\"其他\" unit=\"¥\" value={95} />\n</card>",
+    "task": {
+      "title": "本月支出",
+      "rows": [
+        ["餐饮", "¥862"],
+        ["交通", "¥231"],
+        ["购物", "¥399"],
+        ["房租", "¥3500"],
+        ["其他", "¥95"]
+      ]
+    }
+  },
+  {
+    "id": "T036",
+    "group": "budget",
+    "source": "<card title=\"广告渠道\">\n<stat label=\"搜索\" value=\"12.5%\" />\n<button value=\"查看详情\" action=\"details\" />\n</card>",
+    "task": {
+      "title": "广告渠道",
+      "rows": [["搜索", "12.5%"]],
+      "button": "查看详情"
+    }
+  },
+  {
+    "id": "T010",
+    "group": "budget",
+    "source": "<card title=\"咖啡店\">\n  <stat label=\"收入\" unit=\"¥\" value={310}/>\n  <stat label=\"成本\" unit=\"¥\" value={120}/>\n  <stat label=\"原料\" unit=\"¥\" value={60}/>\n  <stat label=\"包装\" unit=\"¥\" value={23}/>\n  <stat label=\"配送\" unit=\"¥\" value={15}/>\n  <button action=\"details\">查看详情</button>\n</card>",
+    "task": {
+      "title": "咖啡店",
+      "rows": [
+        ["收入", "¥310"],
+        ["成本", "¥120"],
+        ["原料", "¥60"],
+        ["包装", "¥23"],
+        ["配送", "¥15"]
+      ],
+      "button": "查看详情"
+    }
+  },
+  {
+    "id": "T047",
+    "group": "budget",
+    "source": "<card title=\"门店客流\">\n  <stat label=\"东区\" value={1034} />\n  <stat label=\"南区\" value={582} />\n  <button value=\"查看详情\" action=\"details\" />\n</card>",
+    "task": {
+      "title": "门店客流",
+      "rows": [
+        ["东区", "1034"],
+        ["南区", "582"]
+      ],
+      "button": "查看详情"
+    }
+  },
+  {
+    "id": "T021",
+    "group": "budget",
+    "source": "<card title=\"本月支出\">\n  <stat label=\"餐饮\" unit=\"¥\" value={862} />\n</card>",
+    "task": {
+      "title": "本月支出",
+      "rows": [["餐饮", "¥862"]]
+    }
+  },
+  {
+    "id": "T076",
+    "group": "budget",
+    "source": "<card title=\"团队预算\">\n  <stat label=\"培训\" unit=\"¥\" value={1800} />\n  <button value=\"团队预算\" action=\"details\">查看详情</button>\n</card>",
+    "task": {
+      "title": "团队预算",
+      "rows": [["培训", "¥1800"]],
+      "button": "查看详情"
+    }
+  },
+  {
+    "id": "T024",
+    "group": "budget",
+    "source": "<card title=\"本月支出\">\n  <stat label=\"餐饮\" unit=\"¥\" value={862} />\n  <stat label=\"交通\" unit=\"¥\" value={231} />\n  <stat label=\"购物\" unit=\"¥\" value={399} />\n  <stat label=\"房租\" unit=\"¥\" value={3500} />\n  <button value=\"查看详情\" action=\"details\">查看详情</button>\n</card>",
+    "task": {
+      "title": "本月支出",
+      "rows": [
+        ["餐饮", "¥862"],
+        ["交通", "¥231"],
+        ["购物", "¥399"],
+        ["房租", "¥3500"]
+      ],
+      "button": "查看详情"
+    }
+  }
+]

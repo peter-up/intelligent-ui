@@ -1,0 +1,369 @@
+{
+  "Card": {
+    "bareEnums": {
+      "variant": ["card", "sunk", "clear"],
+      "direction": ["row", "column"],
+      "gap": ["none", "xs", "s", "m", "l", "xl", "2xl"],
+      "align": ["start", "center", "end", "stretch", "baseline"],
+      "justify": ["start", "center", "end", "between", "around", "evenly"]
+    },
+    "group": {
+      "tag": "div",
+      "props": {
+        "variant": "clear"
+      }
+    },
+    "enumAliases": {
+      "variant": {
+        "row": {
+          "value": "clear",
+          "copyTo": "direction"
+        },
+        "column": {
+          "value": "clear",
+          "copyTo": "direction"
+        }
+      }
+    }
+  },
+  "TextContent": {
+    "bareEnums": {
+      "size": ["small", "default", "large", "small-heavy", "large-heavy"]
+    },
+    "textFromChildren": "text"
+  },
+  "MarkDownRenderer": {
+    "bareEnums": {
+      "variant": ["clear", "card", "sunk"]
+    }
+  },
+  "CardHeader": {
+    "bareEnums": {}
+  },
+  "Callout": {
+    "bareEnums": {
+      "variant": ["info", "warning", "error", "success", "neutral"]
+    }
+  },
+  "TextCallout": {
+    "bareEnums": {
+      "variant": ["neutral", "info", "warning", "success", "danger"]
+    }
+  },
+  "CodeBlock": {
+    "bareEnums": {}
+  },
+  "Image": {
+    "bareEnums": {}
+  },
+  "ImageBlock": {
+    "bareEnums": {}
+  },
+  "ImageGallery": {
+    "bareEnums": {}
+  },
+  "Separator": {
+    "bareEnums": {
+      "orientation": ["horizontal", "vertical"]
+    }
+  },
+  "HorizontalBarChart": {
+    "bareEnums": {
+      "variant": ["grouped", "stacked"]
+    },
+    "singleChildDefault": {
+      "field": "variant",
+      "child": "Series",
+      "value": "grouped"
+    }
+  },
+  "Series": {
+    "bareEnums": {}
+  },
+  "RadarChart": {
+    "bareEnums": {}
+  },
+  "PieChart": {
+    "bareEnums": {
+      "variant": ["pie", "donut"],
+      "appearance": ["circular", "semiCircular"]
+    }
+  },
+  "RadialChart": {
+    "bareEnums": {}
+  },
+  "SingleStackedBarChart": {
+    "bareEnums": {}
+  },
+  "ScatterChart": {
+    "bareEnums": {}
+  },
+  "ScatterSeries": {
+    "bareEnums": {}
+  },
+  "Point": {
+    "bareEnums": {}
+  },
+  "AreaChart": {
+    "bareEnums": {
+      "variant": ["linear", "natural", "step"]
+    }
+  },
+  "BarChart": {
+    "bareEnums": {
+      "variant": ["grouped", "stacked"]
+    },
+    "singleChildDefault": {
+      "field": "variant",
+      "child": "Series",
+      "value": "grouped"
+    }
+  },
+  "LineChart": {
+    "bareEnums": {
+      "variant": ["linear", "natural", "step"]
+    }
+  },
+  "Table": {
+    "bareEnums": {}
+  },
+  "Col": {
+    "bareEnums": {
+      "type": ["string", "number", "action"]
+    }
+  },
+  "TagBlock": {
+    "bareEnums": {}
+  },
+  "Form": {
+    "bareEnums": {}
+  },
+  "Buttons": {
+    "bareEnums": {
+      "direction": ["row", "column"]
+    }
+  },
+  "Button": {
+    "bareEnums": {
+      "variant": ["primary", "secondary", "tertiary"],
+      "type": ["normal", "destructive"],
+      "size": ["extra-small", "small", "medium", "large"]
+    }
+  },
+  "FormControl": {
+    "bareEnums": {},
+    "liftNested": {
+      "parents": ["Form", "FormControl"],
+      "inputs": [
+        "Input",
+        "TextArea",
+        "Select",
+        "DatePicker",
+        "Slider",
+        "CheckBoxGroup",
+        "RadioGroup",
+        "SwitchGroup",
+        "CalendarBlock"
+      ]
+    }
+  },
+  "Input": {
+    "bareEnums": {
+      "type": ["text", "email", "password", "number", "url"]
+    }
+  },
+  "TextArea": {
+    "bareEnums": {}
+  },
+  "Select": {
+    "bareEnums": {
+      "size": ["small", "medium", "large"]
+    }
+  },
+  "SelectItem": {
+    "bareEnums": {}
+  },
+  "DatePicker": {
+    "bareEnums": {
+      "mode": ["single", "range"]
+    }
+  },
+  "Slider": {
+    "bareEnums": {
+      "variant": ["continuous", "discrete"]
+    }
+  },
+  "CheckBoxGroup": {
+    "bareEnums": {}
+  },
+  "CheckBoxItem": {
+    "bareEnums": {}
+  },
+  "RadioGroup": {
+    "bareEnums": {}
+  },
+  "RadioItem": {
+    "bareEnums": {}
+  },
+  "Steps": {
+    "bareEnums": {}
+  },
+  "StepsItem": {
+    "bareEnums": {}
+  },
+  "Tabs": {
+    "bareEnums": {}
+  },
+  "TabItem": {
+    "bareEnums": {}
+  },
+  "Carousel": {
+    "bareEnums": {
+      "variant": ["card", "sunk"]
+    }
+  },
+  "Slice": {
+    "bareEnums": {}
+  },
+  "Label": {
+    "bareEnums": {}
+  },
+  "SwitchGroup": {
+    "bareEnums": {
+      "variant": ["clear", "card", "sunk"]
+    }
+  },
+  "SwitchItem": {
+    "bareEnums": {}
+  },
+  "Accordion": {
+    "bareEnums": {}
+  },
+  "AccordionItem": {
+    "bareEnums": {}
+  },
+  "Tag": {
+    "bareEnums": {
+      "size": ["sm", "md", "lg"],
+      "variant": ["neutral", "info", "success", "warning", "danger"]
+    }
+  },
+  "FollowUpBlock": {
+    "bareEnums": {}
+  },
+  "FollowUpItem": {
+    "bareEnums": {}
+  },
+  "ListBlock": {
+    "bareEnums": {
+      "variant": ["number", "image"]
+    }
+  },
+  "ListItem": {
+    "bareEnums": {}
+  },
+  "SectionBlock": {
+    "bareEnums": {}
+  },
+  "SectionItem": {
+    "bareEnums": {}
+  },
+  "Alert": {
+    "bareEnums": {
+      "variant": ["default", "destructive", "info", "success", "warning"]
+    }
+  },
+  "Avatar": {
+    "bareEnums": {}
+  },
+  "Badge": {
+    "bareEnums": {
+      "variant": [
+        "default",
+        "secondary",
+        "destructive",
+        "outline",
+        "ghost",
+        "link"
+      ]
+    },
+    "enumAliases": {
+      "variant": {
+        "success": {
+          "copyTo": "tone",
+          "value": "secondary"
+        },
+        "warning": {
+          "copyTo": "tone",
+          "value": "secondary"
+        },
+        "info": {
+          "copyTo": "tone",
+          "value": "secondary"
+        },
+        "danger": {
+          "copyTo": "tone",
+          "value": "destructive"
+        },
+        "error": {
+          "copyTo": "tone",
+          "value": "destructive"
+        },
+        "neutral": {
+          "copyTo": "tone",
+          "value": "secondary"
+        }
+      }
+    }
+  },
+  "Progress": {
+    "bareEnums": {}
+  },
+  "PaginationBlock": {
+    "bareEnums": {}
+  },
+  "CalendarBlock": {
+    "bareEnums": {
+      "mode": ["single", "multiple", "range"],
+      "captionLayout": ["label", "dropdown"]
+    }
+  },
+  "DialogBlock": {
+    "bareEnums": {
+      "triggerVariant": [
+        "default",
+        "destructive",
+        "outline",
+        "secondary",
+        "ghost",
+        "link"
+      ]
+    }
+  },
+  "DrawerBlock": {
+    "bareEnums": {}
+  },
+  "AlertDialogBlock": {
+    "bareEnums": {
+      "triggerVariant": [
+        "default",
+        "destructive",
+        "outline",
+        "secondary",
+        "ghost",
+        "link"
+      ]
+    }
+  },
+  "Heading": {
+    "bareEnums": {
+      "level": ["h1", "h2", "h3", "h4"]
+    }
+  },
+  "Blockquote": {
+    "bareEnums": {}
+  },
+  "InlineCode": {
+    "bareEnums": {}
+  }
+}

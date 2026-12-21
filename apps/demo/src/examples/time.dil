@@ -1,0 +1,13 @@
+假设两人每天都在当地时间 7 点到 23 点活动，按夏令时计算，每天有 **8 小时** 的重叠时间。
+
+{@body const [hour,setHour]=DIL.useState(10)}
+{@body const awake=h=>h>=7&&h<23}
+<card title="两地时间">
+<grid columns={2}>
+{#each [["旧金山 · PDT",hour],["伦敦 · BST",(hour+8)%24]] as city}
+ <box><caption>{city[0]}</caption><title size="xl">{String(city[1]).padStart(2,"0")}:00</title><badge color={awake(city[1])?"success":"secondary"}>{awake(city[1])?"清醒":"休息"}</badge></box>
+{/each}
+</grid>
+<slider label="旧金山时间" value={hour} min={0} max={23} onChange={setHour} ticks={["00:00","06:00","12:00","18:00","23:00"]}/>
+<text>{awake(hour)&&awake((hour+8)%24)?"现在适合通话。":"可以约在旧金山时间 07:00 至 15:00。"}</text>
+</card>

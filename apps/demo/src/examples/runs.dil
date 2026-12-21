@@ -1,0 +1,10 @@
+从 28 分 10 秒到 25 分 40 秒，你一共快了 **2 分 30 秒**。选择不同场次查看进步幅度。
+
+{@body const times=[1690,1662,1670,1635,1599,1604,1560,1540]}
+{@body const [run,setRun]=DIL.useState("8")}
+{@body const fmt=v=>Math.floor(v/60)+":"+String(v%60).padStart(2,"0")}
+<card title="5 公里用时">
+ <grid columns={2}><stat label={"第 "+run+" 次"} value={fmt(times[+run-1])}/><stat label="比首次快" value={fmt(times[0]-times[+run-1])}/></grid>
+ <linechart data={times.map((t,i)=>({label:i+1,value:+(t/60).toFixed(2)}))} unit=" 分钟" selected={run} onChange={setRun}/>
+ <segmented-control value={run} block onChange={setRun} options={times.map((_,i)=>String(i+1))}/>
+</card>

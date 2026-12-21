@@ -1,0 +1,101 @@
+{
+  "name": "@intelligent-ui/react",
+  "version": "0.1.0",
+  "description": "Headless generative UI for React with streaming display, sandboxed interaction and typed component contracts.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE.md",
+    "licenses"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "imports": {
+    "#guest": {
+      "node": "./src/runtime/bootstrap.node.ts",
+      "default": "./src/runtime/bootstrap.browser.ts"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.0.0"
+  },
+  "dependencies": {
+    "acorn": "^8.19.0",
+    "acorn-jsx": "^5.3.2",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "date-fns": "4.4.0",
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.28.2",
+    "json5": "^2.2.3",
+    "lucide-react": "^1.94.0",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm-task-list-item": "^2.0.1",
+    "micromark-extension-gfm-task-list-item": "^2.1.0",
+    "radix-ui": "1.9.1",
+    "react-day-picker": "10.0.3",
+    "react-markdown": "^10.1.0",
+    "recharts": "3.11.3",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "tailwind-merge": "3.7.3"
+  },
+  "scripts": {
+    "build": "cd ../.. && npm run build:sdk",
+    "prepack": "npm run build"
+  },
+  "exports": {
+    "./display": {
+      "types": "./dist/types/display/index.d.ts",
+      "import": "./dist/display.js"
+    },
+    ".": {
+      "types": "./dist/types/react/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./compiler": {
+      "types": "./dist/types/compiler/index.d.ts",
+      "import": "./dist/compiler.js"
+    },
+    "./components": {
+      "types": "./dist/types/components/index.d.ts",
+      "import": "./dist/components.js"
+    },
+    "./server": {
+      "types": "./dist/types/server/index.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./protocol": {
+      "types": "./dist/types/protocol/index.d.ts",
+      "import": "./dist/protocol.js"
+    },
+    "./normalizer": {
+      "types": "./dist/types/normalizer/index.d.ts",
+      "import": "./dist/normalizer.js"
+    },
+    "./runtime": {
+      "types": "./dist/types/runtime/index.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./shadcn": {
+      "types": "./dist/types/adapters/shadcn/index.d.ts",
+      "import": "./dist/shadcn.js"
+    },
+    "./headless-react": {
+      "types": "./dist/types/react/headless.d.ts",
+      "import": "./dist/headless-react.js"
+    },
+    "./shadcn/styles.css": "./dist/styles.css"
+  },
+  "types": "./dist/types/react/index.d.ts"
+}

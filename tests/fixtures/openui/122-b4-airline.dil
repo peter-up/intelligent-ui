@@ -1,0 +1,105 @@
+<Card direction="column" gap="m">
+  <CardHeader title="Hub Operations Desk" subtitle="Chicago O’Hare (ORD) · Today, 20 December · Live operations overview"/>
+  <Card direction="row" gap="m" wrap={true} align="center">
+    <Card variant="sunk" direction="column" gap="xs">
+      <TextContent text="**On-time performance today**" size="small-heavy"/>
+      <TextContent text="84%" size="large-heavy"/>
+      <TextContent text="168 of 200 departures on time" size="small"/>
+    </Card>
+    <Card variant="sunk" direction="column" gap="xs">
+      <TextContent text="**Average passenger load**" size="small-heavy"/>
+      <TextContent text="82%" size="large-heavy"/>
+      <TextContent text="Across today’s scheduled flights" size="small"/>
+    </Card>
+    <Card variant="sunk" direction="column" gap="xs">
+      <TextContent text="**Cancellations today**" size="small-heavy"/>
+      <TextContent text="3" size="large-heavy"/>
+      <TextContent text="2 weather-related · 1 maintenance" size="small"/>
+    </Card>
+    <Card variant="sunk" direction="column" gap="xs">
+      <TextContent text="**Average turnaround time**" size="small-heavy"/>
+      <TextContent text="47 min" size="large-heavy"/>
+      <TextContent text="Target: 45 minutes" size="small"/>
+    </Card>
+  </Card>
+  <CardHeader title="Flight board" subtitle="Departures and arrivals requiring active hub coordination"/>
+  <Alert title="Delayed flights" description="UA 218 to San Francisco is 38 minutes behind schedule; AA 1462 to Miami is 24 minutes late. Teams are coordinating revised departure estimates." variant="warning"/>
+  <Table>
+    <Col label="Flight" data={["UA 218","AA 1462","DL 391","UA 604","AA 908","WN 2271"]}/>
+    <Col label="Route" data={["ORD → SFO","ORD → MIA","ORD → ATL","LAX → ORD","ORD → BOS","ORD → DEN"]}/>
+    <Col label="Gate" data={["C12","B7","E4","C18","B12","F6"]}/>
+    <Col label="Status" data={["Delayed · 38 min","Delayed · 24 min","On time","Arrived · 10:42","Boarding","On time"]}/>
+  </Table>
+  <Card direction="row" gap="m" wrap={true}>
+    <Card variant="sunk" direction="column" gap="s">
+      <CardHeader title="Recent gate changes" subtitle="Updated by airport operations"/>
+      <ListBlock variant={number}>
+        <ListItem title="UA 218 · C10 → C12" subtitle="10:18 · Equipment repositioning"/>
+        <ListItem title="AA 908 · B9 → B12" subtitle="09:54 · Gate conflict resolved"/>
+        <ListItem title="DL 391 · E2 → E4" subtitle="09:31 · Adjacent gate assignment"/>
+      </ListBlock>
+    </Card>
+    <Card variant="sunk" direction="column" gap="s">
+      <CardHeader title="Crews available for reassignment" subtitle="Qualified crews on standby at ORD"/>
+      <ListBlock variant={number}>
+        <ListItem title="Crew 42 · 6 members" subtitle="Captain, first officer, 4 cabin crew · Available now"/>
+        <ListItem title="Crew 17 · 5 members" subtitle="Captain, first officer, 3 cabin crew · Available 11:20"/>
+        <ListItem title="Crew 08 · 6 members" subtitle="Captain, first officer, 4 cabin crew · Available 11:45"/>
+      </ListBlock>
+    </Card>
+  </Card>
+  <Alert title="Hub weather advisory" description="Lake-effect snow and gusting crosswinds are forecast from 12:00–16:00. Expect possible arrival spacing and ground delays; monitor de-icing capacity." variant="warning"/>
+  <Card direction="row" gap="m" wrap={true}>
+    <Card variant="sunk" direction="column" gap="s">
+      <CardHeader title="Connections at risk" subtitle="Passengers may miss their onward flights"/>
+      <Table>
+        <Col label="Passenger group" data={["UA 604 → UA 218","AA 1462 → AA 908","DL 391 → DL 1220"]}/>
+        <Col label="At risk" data={["18 passengers","11 passengers","7 passengers"]}/>
+        <Col label="Connection departs" data={["11:35 · SFO","12:05 · BOS","11:50 · LHR"]}/>
+        <Col label="Recommended action" data={["Hold departure / rebook","Rebook via PHL","Rebook via JFK"]}/>
+      </Table>
+    </Card>
+    <Card variant="sunk" direction="column" gap="s">
+      <CardHeader title="Rebook affected passengers" subtitle="Start a recovery request for disrupted connections"/>
+      <Form name="passenger-rebooking">
+        <Buttons>
+          <Button label="Find rebooking options" variant="primary"/>
+          <Button label="Clear" variant="tertiary"/>
+        </Buttons>
+        <FormControl label="Passenger or booking reference" hint="Enter a record locator or passenger name">
+          <Input name="booking_reference" placeholder="e.g. H7K2QX or Taylor, Morgan"/>
+        </FormControl>
+        <FormControl label="Affected flight">
+          <Select name="affected_flight" placeholder="Select a disrupted flight">
+            <SelectItem value="UA218" label="UA 218 · ORD to SFO · delayed"/>
+            <SelectItem value="AA1462" label="AA 1462 · ORD to MIA · delayed"/>
+            <SelectItem value="DL391" label="DL 391 · ORD to ATL"/>
+          </Select>
+        </FormControl>
+        <FormControl label="Preferred recovery">
+          <RadioGroup name="recovery_option" defaultValue="earliest">
+            <RadioItem label="Earliest available" description="Prioritize the soonest arrival" value="earliest"/>
+            <RadioItem label="Keep itinerary" description="Preserve existing connections where possible" value="keep"/>
+          </RadioGroup>
+        </FormControl>
+      </Form>
+    </Card>
+  </Card>
+  <Card direction="row" gap="m" align="center" wrap={true}>
+    <CardHeader title="Switch hub" subtitle="View another airport’s live operations"/>
+    <Form name="hub-selector">
+      <Buttons>
+        <Button label="Load hub" variant="secondary"/>
+      </Buttons>
+      <FormControl label="Hub airport">
+        <Select name="hub" placeholder="Choose an airport">
+          <SelectItem value="ORD" label="Chicago O’Hare (ORD)"/>
+          <SelectItem value="DFW" label="Dallas/Fort Worth (DFW)"/>
+          <SelectItem value="ATL" label="Atlanta (ATL)"/>
+          <SelectItem value="DEN" label="Denver (DEN)"/>
+          <SelectItem value="LAX" label="Los Angeles (LAX)"/>
+        </Select>
+      </FormControl>
+    </Form>
+  </Card>
+</Card>

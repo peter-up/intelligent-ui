@@ -1,0 +1,17 @@
+选择场景切换图片，再运行下方的独立计数器。
+
+{@body const [scene,setScene]=DIL.useState("夜空")}
+<card title="图片搜索">
+ <segmented-control block value={scene} options={["夜空","山峰","月球"]} onChange={setScene}/>
+ <image query={scene} alt={scene}/>
+ <notice>本地图库优先，联网搜索前会显示要发送的关键词。</notice>
+</card>
+
+### 独立计数器
+
+<html><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b id="result">已点击 0 次</b><button id="add">点击加一</button></div><script>
+let count=0;
+document.getElementById("add").addEventListener("click",()=>{
+ document.getElementById("result").textContent="已点击 "+(++count)+" 次"
+})
+</script></html>

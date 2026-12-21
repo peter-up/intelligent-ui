@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>经营简报 · Intelligent UI</title>
+    <link rel="icon" href="/intelligent-ui.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f6f8;
+        color: #172232;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1020px;
+        margin: auto;
+        padding: 30px 4vw 48px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 640;
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      header a {
+        color: #525e71;
+        margin-left: auto;
+        text-decoration: none;
+      }
+      main {
+        --iui-chart-1: #0d8871;
+        --iui-chart-2: #6a7bda;
+        --iui-primary: #115648;
+      }
+      #action {
+        position: sticky;
+        bottom: 12px;
+        display: block;
+        margin: 16px auto 0;
+        color: white;
+        background: #103f37;
+        padding: 10px 14px;
+        border-radius: 12px;
+        width: fit-content;
+        font-size: 14px;
+      }
+      #action:empty {
+        display: none;
+      }
+      footer {
+        font-size: 13px;
+        color: #657588;
+        margin-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img width="28" alt="" src="/intelligent-ui.svg" />Intelligent UI
+        <a href="/#playground/Card">组件 Playground →</a>
+      </header>
+      <div id="standard"></div>
+      <footer>本地演示数据 · 业务操作仅在本页模拟</footer>
+    </main>
+    <script type="module" src="./standard.tsx"></script>
+  </body>
+</html>

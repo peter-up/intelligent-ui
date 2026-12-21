@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"
+    />
+    <title>Intelligent UI · 生成可靠性对比</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f7f8;
+        color: #142a34;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        max-width: 1240px;
+        margin: auto;
+        padding: 32px 4% 70px;
+      }
+      header,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        color: #47616d;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      header b {
+        background: #142a34;
+        color: white;
+        display: inline-block;
+        border-radius: 8px;
+        padding: 3px 10px;
+        margin-right: 10px;
+        font: 700 16px system-ui;
+      }
+      h1 {
+        font-size: clamp(26px, 4vw, 44px);
+        letter-spacing: -0.04em;
+        margin: 30px 0 0;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      .row {
+        margin: 30px 0 12px;
+      }
+      p,
+      small,
+      footer {
+        color: #566d77;
+        margin: 6px 0 14px;
+      }
+      .panel,
+      .tile {
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #dfe5e9;
+        overflow: auto;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .tile {
+        padding: 19px 21px;
+        border-top: 4px solid var(--accent);
+      }
+      .tile strong {
+        display: block;
+        font-size: 17px;
+      }
+      .rate {
+        font-size: 40px;
+        letter-spacing: -0.04em;
+        font-weight: 680;
+        line-height: 1.45;
+      }
+      .track {
+        background: #edf1f4;
+        border-radius: 6px;
+        height: 7px;
+        margin: 5px 0 12px;
+      }
+      .track i {
+        display: block;
+        background: var(--accent);
+        border-radius: 6px;
+        height: 100%;
+      }
+      table {
+        border-collapse: collapse;
+        text-align: right;
+        width: 100%;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 10px 15px;
+        border-bottom: 1px solid #edf1f3;
+      }
+      th {
+        font-weight: 550;
+        background: #fcfdfd;
+        color: #516770;
+        font-size: 13px;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      tbody tr:hover {
+        background: #f6f9fa;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        padding: 6px 11px;
+        background: #fff;
+        border: 1px solid #ced8df;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #185557;
+        background: #edf6f7;
+      }
+      .tile button {
+        font-size: 12px;
+      }
+      #grid {
+        max-height: 505px;
+      }
+      #grid th {
+        position: sticky;
+        top: 0;
+      }
+      #grid button {
+        width: 31px;
+        height: 30px;
+        margin-left: 5px;
+        line-height: 1;
+        padding: 0;
+        font-weight: 600;
+        border-radius: 6px;
+      }
+      .pass {
+        color: #126a58;
+        background: #e0f4eb;
+        border-color: #bee1d3;
+      }
+      .fail {
+        color: #a23d2a;
+        background: #fff0eb;
+        border-color: #f2d7cb;
+      }
+      .review {
+        color: #916114;
+        background: #fff4cd;
+        border-color: #f0dfa6;
+      }
+      dialog {
+        width: min(860px, 94vw);
+        max-height: 86vh;
+        border: none;
+        border-radius: 18px;
+        color: inherit;
+        padding: 24px;
+      }
+      dialog::backdrop {
+        background: #0a2031a0;
+      }
+      dialog button {
+        float: right;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #f3f6f8;
+        padding: 15px;
+        border-radius: 10px;
+        font:
+          14px/1.62 ui-monospace,
+          monospace;
+      }
+      details,
+      footer {
+        margin-top: 20px;
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      @media (max-width: 760px) {
+        .tiles {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .tile {
+          padding: 13px 16px;
+        }
+        .rate {
+          font-size: 30px;
+        }
+        td,
+        th {
+          padding: 8px;
+        }
+        main {
+          padding: 20px 14px;
+        }
+        h2 {
+          font-size: 19px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span><b>iU</b>Intelligent UI / 可靠性评测</span
+        ><span>GPT-6 Luna · 70 个组件 · 552 次生成</span>
+      </header>
+      <h1>同一道题，连续四次都能做对吗？</h1>
+      <p>
+        OpenUI 题库适配实验 · 46 道题，每个框架每题独立生成 4
+        次。按结构、确定性断言和语义覆盖逐层筛选。
+      </p>
+      <div class="tiles" id="tiles"></div>
+      <div class="row">
+        <h2>三阶段通过情况</h2>
+        <small>单次通过率按全部 184 次计算，稳定性按 46 道题计算</small>
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>框架</th>
+              <th>结构通过</th>
+              <th>断言通过</th>
+              <th>语义通过</th>
+              <th>首轮通过</th>
+              <th>至少一次通过</th>
+              <th>四次全通过</th>
+            </tr>
+          </thead>
+          <tbody id="stages"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <h2>任务难度与成功率</h2>
+        <small>每格为四次生成的合计通过率</small>
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>框架</th>
+              <th>B1 · 2–3 项</th>
+              <th>B2 · 4–6 项</th>
+              <th>B3 · 7–10 项</th>
+              <th>B4 · 11–15 项</th>
+              <th>B5 · 16–18 项</th>
+            </tr>
+          </thead>
+          <tbody id="levels"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <h2>用量与延迟</h2>
+        <small>API 累计 Token · 延迟单位为毫秒</small>
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>框架</th>
+              <th>系统估算</th>
+              <th>输入</th>
+              <th>其中缓存</th>
+              <th>输出</th>
+              <th>合计</th>
+              <th>平均首段</th>
+              <th>平均完成</th>
+              <th>完成 P95</th>
+            </tr>
+          </thead>
+          <tbody id="timing"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <h2>逐题复核</h2>
+        <select id="filter" aria-label="筛选题目">
+          <option value="all">全部 46 题</option>
+          <option value="unstable">存在不稳定结果</option>
+          <option value="semantic">有语义遗漏</option>
+          <option value="b1">B1</option>
+          <option value="b2">B2</option>
+          <option value="b3">B3</option>
+          <option value="b4">B4</option>
+          <option value="b5">B5</option>
+        </select>
+      </div>
+      <p>
+        点击第 1–4
+        次生成查看题目、原文和审阅记录。绿为通过，红为结构或断言失败，黄为语义遗漏。
+      </p>
+      <div id="grid" class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>任务</th>
+              <th>要求数</th>
+              <th>Display</th>
+              <th>mdocui</th>
+              <th>json-render</th>
+            </tr>
+          </thead>
+          <tbody id="cases"></tbody>
+        </table>
+      </div>
+      <details open>
+        <summary>评测边界</summary>
+        <p>
+          这是对照实验，使用上游题目和参考目录以及本项目的协议适配器。Display 和
+          mdocui 用嵌套标签表达子组件，json-render 用 JSONL
+          引用。三套提示词长度不同。语义审阅者为本次助手，按隐藏来源后的组件证据核对需求，没有另调裁判
+          API。仅验证示例数据和界面操作入口，不评估真实业务执行、像素级还原或事实准确性。缓存计入输入，Token
+          合计不能直接换算成费用。
+        </p>
+      </details>
+      <footer>
+        题库与参考目录 © Thesys Inc. ·
+        <a href="https://github.com/thesysdev/generative-ui-bench"
+          >Generative UI Bench</a
+        >
+        · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+        原题未改，评测适配与审阅为本项目新增。
+      </footer>
+    </main>
+    <dialog id="detail">
+      <button id="close">关闭</button>
+      <section id="body"></section>
+    </dialog>
+    <script id="data" type="application/json">
+      <!-- BENCH -->
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const { summary, bands, rows, tasks, questions, systems, outputs } =
+        JSON.parse($("data").textContent);
+      const nameOf = (f) => (f === "display" ? "Intelligent UI Display" : f);
+      function add(parent, tag, s, cls) {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (s != null) el.textContent = s;
+        parent.appendChild(el);
+        return el;
+      }
+      function cells(id, ...values) {
+        const tr = add($(id), "tr");
+        for (const v of values)
+          add(
+            tr,
+            "td",
+            typeof v === "number" ? v.toLocaleString("en-US") : (v ?? "—"),
+          );
+        return tr;
+      }
+      function show(title, pieces) {
+        const b = $("body");
+        b.replaceChildren();
+        add(b, "h2", title);
+        for (const [l, s] of pieces) {
+          add(b, "strong", l);
+          add(b, "pre", s);
+        }
+        $("detail").showModal();
+        $("detail").scrollTop = 0;
+      }
+      $("close").onclick = () => $("detail").close();
+      summary.forEach((s, i) => {
+        const name = nameOf(s.format);
+        const box = add($("tiles"), "div", null, "tile");
+        box.style.setProperty("--accent", ["#137860", "#4469bf", "#b46a21"][i]);
+        const top = add(box, "header");
+        add(top, "strong", name);
+        add(top, "button", "Prompt").onclick = () =>
+          show(name, [["System Prompt", systems[s.format]]]);
+        add(box, "div", s.successPct.toFixed(1) + "%", "rate");
+        add(add(box, "div", null, "track"), "i").style.width =
+          s.successPct + "%";
+        add(
+          box,
+          "small",
+          s.passed + " / 184 次通过 · " + s.all4 + " / 46 题四次全通过",
+        );
+        cells(
+          "stages",
+          name,
+          s.schema,
+          s.checks,
+          s.passed,
+          s.firstPass,
+          s.any4,
+          s.all4,
+        );
+        cells(
+          "timing",
+          name,
+          s.system,
+          s.input,
+          s.cached,
+          s.output,
+          s.total,
+          s.meanFirstMs,
+          s.meanTotalMs,
+          s.p95ms,
+        );
+        cells(
+          "levels",
+          name,
+          ...bands
+            .filter((b) => b.format === s.format)
+            .map((b) => b.successPct.toFixed(1) + "%"),
+        );
+      });
+      function render() {
+        const filter = $("filter").value;
+        $("cases").replaceChildren();
+        tasks.forEach((task, i) => {
+          const batch = rows.filter((r) => r.brief === task.brief);
+          if (
+            filter === "unstable" &&
+            !summary.some((s) => task[s.format] > 0 && task[s.format] < 4)
+          )
+            return;
+          if (
+            filter === "semantic" &&
+            !batch.some((r) => r.assertions && !r.pass)
+          )
+            return;
+          if (filter.startsWith("b") && filter !== task.band) return;
+          const tr = cells("cases", task.brief, task.requirements);
+          for (const { format } of summary) {
+            const td = add(tr, "td");
+            for (const r of batch
+              .filter((x) => x.format === format)
+              .sort((a, b) => a.repeat - b.repeat)) {
+              const label = r.pass
+                ? "通过"
+                : r.assertions
+                  ? "语义遗漏"
+                  : "结构或断言失败";
+              const btn = add(
+                td,
+                "button",
+                r.repeat,
+                r.pass ? "pass" : r.assertions ? "review" : "fail",
+              );
+              btn.title =
+                task.brief +
+                " · " +
+                nameOf(format) +
+                " · 第 " +
+                r.repeat +
+                " 次 · " +
+                label;
+              btn.onclick = () =>
+                show(btn.title, [
+                  ["原题", questions[i].prompt],
+                  [
+                    "判定",
+                    r.note + (r.missed ? " 未满足的编号 " + r.missed : "") ||
+                      r.issues,
+                  ],
+                  [
+                    "API 统计",
+                    "输入 " +
+                      r.prompt_tokens +
+                      "，输出 " +
+                      r.completion_tokens +
+                      "，首段 " +
+                      r.firstMs +
+                      " ms，完成 " +
+                      r.totalMs +
+                      " ms",
+                  ],
+                  ["模型原文", outputs[r.index]],
+                  [
+                    "实际用户输入",
+                    format === "json-render"
+                      ? questions[i].jsonUser
+                      : questions[i].prompt,
+                  ],
+                ]);
+            }
+          }
+        });
+        $("grid").scrollTop = 0;
+      }
+      $("filter").onchange = render;
+      render();
+    </script>
+  </body>
+</html>
