@@ -15,17 +15,25 @@ import { check } from "./check";
 
 const args = process.argv.slice(2);
 const live = args.includes("--live");
-assert.ok(args.every((a) => a === "--live" || /^--resume=[0-9TZ-]+$/.test(a)));
+const typed = args.includes("--display-types");
+assert.ok(
+  args.every(
+    (a) =>
+      a === "--live" ||
+      a === "--display-types" ||
+      /^--resume=[0-9TZ-]+$/.test(a),
+  ),
+);
 const resume = args.find((x) => x.startsWith("--resume="))?.slice(9);
 assert.ok(!resume || live);
-const m = manifest();
-const root = "output/bench-v1";
+const m = manifest(typed);
+const root = typed ? "output/type-study" : "output/bench-v1";
 const id = live
   ? (resume ?? new Date().toISOString().replace(/[:.]/g, "-"))
   : "plan";
 const dir = join(root, id);
 const encoded = JSON.stringify(m, null, 2) + "\n";
-console.log("Benchmark v1.0", dir, hash(encoded), m.systemTokens);
+console.log(m.experiment, dir, hash(encoded), m.systemTokens);
 if (live) {
   loadEnv();
   const c = readConfig();
@@ -50,7 +58,11 @@ if (!resume) {
     writeFileSync(join(dir, name + ".txt"), text);
 }
 if (!live) {
-  console.log("Verified the 1,320-call plan without submitting any requests.");
+  console.log(
+    "Verified",
+    m.plan.length,
+    "tasks without submitting any requests.",
+  );
   process.exit(0);
 }
 const config = readConfig();
@@ -146,7 +158,7 @@ async function worker(probe = false) {
       console.log(
         new Date().toISOString(),
         finished.size,
-        "/1320",
+        "/" + m.plan.length,
         index,
         t.format,
         problem || "ok",

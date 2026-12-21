@@ -1,3 +1,5 @@
+import { seriesGroup } from "../protocol/catalog/standard";
+import { nestData, seriesLiteral } from "../normalizer/data";
 import { recoverRequest } from "./request";
 import { catalog, publicComponents, validateNode } from "../protocol/catalog";
 import { MAX_SOURCE_LENGTH, type Child, type VNode } from "../protocol";
@@ -103,6 +105,12 @@ export class DisplayParser {
   }
   get finished() {
     return this.done;
+  }
+  private get rootSeries() {
+    return (
+      !this.options.strict &&
+      catalog.get(seriesGroup.child)?.normalize?.seriesData
+    );
   }
   private get current() {
     return this.stack.at(-1)!;
@@ -219,7 +227,10 @@ export class DisplayParser {
       const defer =
         check?.issue === "missing-series" &&
         !unclosed &&
-        ((this.stack.length === 1 && this.options.request) ||
+        ((this.stack.length === 1 &&
+          (this.options.request ||
+            (this.rootSeries &&
+              seriesGroup.owners.some((name) => name === first.type)))) ||
           (parentRule?.kind === "series" &&
             parentRule.owners.includes(first.type)));
       const parsed = validateNode(
@@ -396,6 +407,19 @@ export class DisplayParser {
                   context.separatedData = raw;
                 }
               : undefined,
+            !this.options.strict &&
+              contract.normalize?.seriesData &&
+              catalog.get(parent.node.type)?.chartData === "series" &&
+              raw.endsWith("/>")
+              ? (value) => {
+                  const numbers = seriesLiteral(
+                    value,
+                    parent.node.props.labels,
+                  );
+                  if (numbers) context.seriesLiteral = value;
+                  return numbers;
+                }
+              : undefined,
           );
         if (bare.length) context.bare = bare;
         if (group) context.group = tag;
@@ -474,14 +498,27 @@ export class DisplayParser {
           children.push(node("#loading"));
       }
       // A pending series is not a rendering error until the stream finishes.
-      if (!i)
-        return children.map((c) =>
-          typeof c !== "string" &&
-          !c.children.length &&
-          catalog.get(c.type)?.chartData === "series"
-            ? node("#loading")
-            : c,
-        );
+      if (!i) {
+        const visible: Child[] = [];
+        let pendingSeries = false;
+        for (const child of children) {
+          // Keep provisional data rows inside the chart placeholder. A fork
+          // may still append a conflicting series before the stream ends.
+          if (
+            pendingSeries &&
+            typeof child !== "string" &&
+            child.type === seriesGroup.child
+          )
+            continue;
+          const pending =
+            typeof child !== "string" &&
+            !child.children.length &&
+            catalog.get(child.type)?.chartData === "series";
+          pendingSeries = pending && !!this.rootSeries;
+          visible.push(pending ? node("#loading") : child);
+        }
+        return visible;
+      }
       if (this.stack[i].wrapper || this.stack[i].spaced) {
         inner = [node("#loading")];
         continue;
@@ -571,8 +608,26 @@ export class DisplayParser {
       this.flushText();
       while (this.stack.length > 1) this.close(true);
       const request = this.options.request;
+      const root = this.current.node;
+      // At the document boundary there is no Card to own adjacent data.
+      // Use exactly the same rule and wait for the complete sibling group.
+      if (this.rootSeries && !this.diagnostics.length) {
+        root.children = nestData(
+          root.children,
+          seriesGroup,
+          (owner, index, count) => {
+            this.repairs.push({
+              code: "nest-data",
+              component: owner,
+              field: "children",
+              path: [index],
+              before: count + " " + seriesGroup.child + " sibling(s)",
+              after: owner + ".children",
+            });
+          },
+        );
+      }
       if (!this.options.strict && request) {
-        const root = this.current.node;
         const recovered =
           !this.diagnostics.length &&
           recoverRequest(root.children, request, this.allowed);
@@ -580,8 +635,9 @@ export class DisplayParser {
           root.children = recovered.tree;
           this.repairs.push(recovered.repair);
         }
-        root.children = this.checkPending(root.children);
       }
+      if (!this.options.strict && (request || this.rootSeries))
+        root.children = this.checkPending(root.children);
       this.done = true;
     }
     return this.current.node.children.slice();

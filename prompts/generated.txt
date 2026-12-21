@@ -32,36 +32,36 @@ TextCallout — Text callout with variant, title, and description variant?:neutr
 CodeBlock — Syntax-highlighted code block language:string codeString:string
 Image — Image with alt text and optional URL alt:string src?:string
 ImageBlock — Image block with loading state src:string alt?:string
-ImageGallery — Gallery grid of images with modal preview images:Array<unknown>
+ImageGallery — Gallery grid of images with modal preview images:{src:string,alt:string}[]
 Separator — Visual divider between content sections orientation?:horizontal|vertical decorative?:boolean
-HorizontalBarChart — Horizontal bars; prefer when category labels are long or for ranked lists Nested children: series (list) labels:Array<unknown> variant?:grouped|stacked xLabel?:string yLabel?:string
-Series — One data series category:string values:Array<unknown>
-RadarChart — Spider/web chart; use for comparing multiple variables across one or more entities Nested children: series (list) labels:Array<unknown>
-PieChart — Circular slices; use plucked arrays: PieChart(data.categories, data.values) labels:Array<unknown> values:Array<unknown> variant?:pie|donut appearance?:circular|semiCircular
-RadialChart — Radial bars; use plucked arrays: RadialChart(data.categories, data.values) labels:Array<unknown> values:Array<unknown>
-SingleStackedBarChart — Single horizontal stacked bar; use plucked arrays: SingleStackedBarChart(data.categories, data.values) labels:Array<unknown> values:Array<unknown>
+HorizontalBarChart — Horizontal bars; prefer when category labels are long or for ranked lists Nested children: series (list) labels:string[] variant?:grouped|stacked xLabel?:string yLabel?:string
+Series — One data series category:string values:number[]
+RadarChart — Spider/web chart; use for comparing multiple variables across one or more entities Nested children: series (list) labels:string[]
+PieChart — Circular slices; use plucked arrays: PieChart(data.categories, data.values) labels:string[] values:number[] variant?:pie|donut appearance?:circular|semiCircular
+RadialChart — Radial bars; use plucked arrays: RadialChart(data.categories, data.values) labels:string[] values:number[]
+SingleStackedBarChart — Single horizontal stacked bar; use plucked arrays: SingleStackedBarChart(data.categories, data.values) labels:string[] values:number[]
 ScatterChart — X/Y scatter plot; use for correlations, distributions, and clustering Nested children: datasets (list) xLabel?:string yLabel?:string
 ScatterSeries — Named dataset Nested children: points (list) name:string
 Point — Data point with numeric coordinates x:number y:number z?:number
-AreaChart — Filled area under lines; use for cumulative totals or volume trends over time Nested children: series (list) labels:Array<unknown> variant?:linear|natural|step xLabel?:string yLabel?:string
-BarChart — Vertical bars; use for comparing values across categories with one or more series Nested children: series (list) labels:Array<unknown> variant?:grouped|stacked xLabel?:string yLabel?:string
-LineChart — Lines over categories; use for trends and continuous data over time Nested children: series (list) labels:Array<unknown> variant?:linear|natural|step xLabel?:string yLabel?:string
+AreaChart — Filled area under lines; use for cumulative totals or volume trends over time Nested children: series (list) labels:string[] variant?:linear|natural|step xLabel?:string yLabel?:string
+BarChart — Vertical bars; use for comparing values across categories with one or more series Nested children: series (list) labels:string[] variant?:grouped|stacked xLabel?:string yLabel?:string
+LineChart — Lines over categories; use for trends and continuous data over time Nested children: series (list) labels:string[] variant?:linear|natural|step xLabel?:string yLabel?:string
 Table — Data table — column-oriented. Each Col holds its own data array. Nested children: columns (list)
-Col — Column definition — holds label + data array label:string data:Array<unknown> type?:string|number|action onClick:void
-TagBlock — tags is an array of strings tags:Array<unknown>
+Col — Column definition — holds label + data array label:string data:(string|number)[] type?:string|number|action onClick:void
+TagBlock — tags is an array of strings tags:string[]
 Form — Form container with fields and explicit action buttons Nested children: buttons (one), fields (list) name:string onSubmit:object
 Buttons — Group of Button components. direction: "row" (default) | "column". Nested children: buttons (list) direction?:row|column
-Button — Clickable button label:string action?:Array<unknown> variant?:primary|secondary|tertiary type?:normal|destructive size?:extra-small|small|medium|large onClick:void
+Button — Clickable button label:string action?:string[] variant?:primary|secondary|tertiary type?:normal|destructive size?:extra-small|small|medium|large onClick:void
 FormControl — Field with label, input component, and optional hint text Nested children: input (one) label:string hint?:string
-Input — Input name:string placeholder?:string type?:text|email|password|number|url rules?:Array<unknown> value?:string onChange:string|number|boolean|null|Array<unknown>|object
-TextArea — TextArea name:string placeholder?:string rows?:number rules?:Array<unknown> value?:string onChange:string|number|boolean|null|Array<unknown>|object
-Select — Select Nested children: items (list) name:string placeholder?:string rules?:Array<unknown> value?:string size?:small|medium|large onChange:string|number|boolean|null|Array<unknown>|object
+Input — Input name:string placeholder?:string type?:text|email|password|number|url rules?:"required"[] value?:string onChange:string|number|boolean|null|Array<unknown>|object
+TextArea — TextArea name:string placeholder?:string rows?:integer[1..25] rules?:"required"[] value?:string onChange:string|number|boolean|null|Array<unknown>|object
+Select — Select Nested children: items (list) name:string placeholder?:string rules?:"required"[] value?:string size?:small|medium|large onChange:string|number|boolean|null|Array<unknown>|object
 SelectItem — Option for Select value:string label:string
-DatePicker — DatePicker name:string mode?:single|range rules?:Array<unknown> value?:Array<unknown> onChange:string|number|boolean|null|Array<unknown>|object
-Slider — Numeric slider input; supports continuous and discrete (stepped) variants name:string variant:continuous|discrete min:number max:number step?:number defaultValue?:Array<unknown> label?:string rules?:Array<unknown> value?:Array<unknown> onChange:string|number|boolean|null|Array<unknown>|object
-CheckBoxGroup — CheckBoxGroup Nested children: items (list) name:string rules?:Array<unknown> value?:Array<unknown> onChange:string|number|boolean|null|Array<unknown>|object
+DatePicker — DatePicker name:string mode?:single|range rules?:string[] value?:"YYYY-MM-DD"[] onChange:string|number|boolean|null|Array<unknown>|object
+Slider — Numeric slider input; supports continuous and discrete (stepped) variants name:string variant:continuous|discrete min:number max:number step?:number defaultValue?:number[] label?:string rules?:string[] value?:number[] onChange:string|number|boolean|null|Array<unknown>|object
+CheckBoxGroup — CheckBoxGroup Nested children: items (list) name:string rules?:string[] value?:string[] onChange:string|number|boolean|null|Array<unknown>|object
 CheckBoxItem — CheckBoxItem label:string description:string name:string defaultChecked?:boolean
-RadioGroup — RadioGroup Nested children: items (list) name:string defaultValue?:string rules?:Array<unknown> value?:string onChange:string|number|boolean|null|Array<unknown>|object
+RadioGroup — RadioGroup Nested children: items (list) name:string defaultValue?:string rules?:string[] value?:string onChange:string|number|boolean|null|Array<unknown>|object
 RadioItem — RadioItem label:string description:string value:string
 Steps — Step-by-step guide Nested children: items (list)
 StepsItem — title and details text for one step title:string details:string
@@ -70,7 +70,7 @@ TabItem — value is unique id, trigger is tab label, content is array of compon
 Carousel — Horizontal scrollable carousel Nested children: children (list) variant?:card|sunk onChange:string|number|boolean|null|Array<unknown>|object
 Slice — One slice with label and numeric value category:string value:number
 Label — Text label text:string
-SwitchGroup — Group of switch toggles Nested children: items (list) name:string variant?:clear|card|sunk value?:Array<unknown> onChange:string|number|boolean|null|Array<unknown>|object
+SwitchGroup — Group of switch toggles Nested children: items (list) name:string variant?:clear|card|sunk value?:string[] onChange:string|number|boolean|null|Array<unknown>|object
 SwitchItem — Individual switch toggle label?:string description?:string name:string defaultChecked?:boolean
 Accordion — Collapsible sections Nested children: items (list) onChange:string|number|boolean|null|Array<unknown>|object
 AccordionItem — value is unique id, trigger is section title Nested children: content (list) value:string trigger:string
@@ -78,15 +78,15 @@ Tag — Styled tag/badge with optional icon and variant text:string icon?:string
 FollowUpBlock — List of clickable follow-up suggestions placed at the end of a response Nested children: items (list)
 FollowUpItem — Clickable follow-up suggestion; when clicked, sends text as user message text:string onClick:void
 ListBlock — A list of items with number or image indicators Nested children: items (list) variant?:number|image
-ListItem — List row with a title, optional subtitle and image title:string subtitle?:string image?:Array<unknown> actionLabel?:string onClick:void
+ListItem — List row with a title, optional subtitle and image title:string subtitle?:string image?:[string,string] actionLabel?:string onClick:void
 SectionBlock — Collapsible accordion sections; use SectionItem for each section Nested children: sections (list) isFoldable?:boolean onChange:string|number|boolean|null|Array<unknown>|object
 SectionItem — Section with a label and collapsible content, used inside SectionBlock Nested children: content (list) value:string trigger:string
 Alert — Alert banner with icon, title, and description title:string description:string variant?:default|destructive|info|success|warning
 Avatar — Avatar image with a text fallback src?:string alt?:string fallback:string
 Badge — Small status or category badge text:string variant?:default|secondary|destructive|outline|ghost|link
-Progress — Progress bar with an optional label value:number label?:string
-PaginationBlock — Page navigation for long result sets currentPage:number totalPages:number onChange:string|number|boolean|null|Array<unknown>|object
-CalendarBlock — Inline calendar mode?:single|multiple|range defaultMonth?:string numberOfMonths?:number captionLayout?:label|dropdown onChange:string|number|boolean|null|Array<unknown>|object
+Progress — Progress bar with an optional label value:number[0..100] label?:string
+PaginationBlock — Page navigation for long result sets currentPage:positive integer totalPages:positive integer onChange:string|number|boolean|null|Array<unknown>|object
+CalendarBlock — Inline calendar mode?:single|multiple|range defaultMonth?:"YYYY-MM-DD" numberOfMonths?:integer[1..3] captionLayout?:label|dropdown onChange:string|number|boolean|null|Array<unknown>|object
 DialogBlock — Button that opens a modal dialog with content Nested children: content? (list) triggerLabel:string title:string description?:string triggerVariant?:default|destructive|outline|secondary|ghost|link
 DrawerBlock — Button that opens a slide-out drawer with content Nested children: content? (list) triggerLabel:string title:string description?:string
 AlertDialogBlock — Button that opens a confirm/cancel dialog triggerLabel:string title:string description:string confirmLabel?:string cancelLabel?:string triggerVariant?:default|destructive|outline|secondary|ghost|link onClick:void
@@ -120,18 +120,18 @@ notice — Notice tone?:info|success|warning
 button — Run a callback on click value?:string|number|boolean active?:boolean name?:string onClick:void onPress:void
 input — Single-line text input value?:string|number placeholder?:string onChange:string bind→value
 checkbox — Checkbox with a boolean value checked?:boolean lineThrough?:boolean onChange:boolean bind→checked
-slider — Drag to select a value in a range min?:number max?:number step?:number value?:number ticks?:Array<string|number> onChange:number bind→value
-stepper — Adjust a quantity with plus and minus buttons min?:number max?:number step?:number value?:number ticks?:Array<string|number> onChange:number bind→value
-select — Dropdown that returns a single string options?:Array<string|number|object> value?:string|number onChange:string bind→value
-segmented-control — Segmented control that returns a single string options?:Array<string|number|object> value?:string|number onChange:string bind→value
+slider — Drag to select a value in a range min?:number max?:number step?:number value?:number ticks?:(string|number)[] onChange:number bind→value
+stepper — Adjust a quantity with plus and minus buttons min?:number max?:number step?:number value?:number ticks?:(string|number)[] onChange:number bind→value
+select — Dropdown that returns a single string options?:(string|number|{label:string,value:string|number})[] value?:string|number onChange:string bind→value
+segmented-control — Segmented control that returns a single string options?:(string|number|{label:string,value:string|number})[] value?:string|number onChange:string bind→value
 radio-group — Radio group with a shared value gap?:string|number pad?:string|number padding?:string|number radius?:string|number justify?:string clip?:boolean border?:boolean wrap?:string dir?:string columns?:integer[1..8] direction?:string value?:string|number|boolean marker?:string onChange:string bind→value
 radio — Option inside a radio group value?:string|number|boolean active?:boolean name?:string
 stat — A metric with a label value?:string|number|boolean active?:boolean name?:string
-progress — Progress toward a goal min?:number max?:number step?:number value?:number ticks?:Array<string|number>
-linechart — Line chart for trends. Clicks return a one-based index as a string content?:object data?:Array<unknown> series?:Array<unknown> xAxis?:unknown yAxis?:unknown selected?:string|number chartType?:string xKey?:string onChange:string
-barchart — Bar chart for comparisons. Clicks return a one-based index as a string content?:object data?:Array<unknown> series?:Array<unknown> xAxis?:unknown yAxis?:unknown selected?:string|number chartType?:string xKey?:string onChange:string
-chart — Chart with configurable data series. Clicks return a one-based index as a string content?:object data?:Array<unknown> series?:Array<unknown> xAxis?:unknown yAxis?:unknown selected?:string|number chartType?:string xKey?:string onChange:string
-Chart — Legacy chart using a content object. Clicks return a one-based index as a string content?:object data?:Array<unknown> series?:Array<unknown> xAxis?:unknown yAxis?:unknown selected?:string|number chartType?:string xKey?:string onChange:string
+progress — Progress toward a goal min?:number max?:number step?:number value?:number ticks?:(string|number)[]
+linechart — Line chart for trends. Clicks return a one-based index as a string content?:object data?:unknown[] series?:unknown[] xAxis?:unknown yAxis?:unknown selected?:string|number chartType?:string xKey?:string onChange:string
+barchart — Bar chart for comparisons. Clicks return a one-based index as a string content?:object data?:unknown[] series?:unknown[] xAxis?:unknown yAxis?:unknown selected?:string|number chartType?:string xKey?:string onChange:string
+chart — Chart with configurable data series. Clicks return a one-based index as a string content?:object data?:unknown[] series?:unknown[] xAxis?:unknown yAxis?:unknown selected?:string|number chartType?:string xKey?:string onChange:string
+Chart — Legacy chart using a content object. Clicks return a one-based index as a string content?:object data?:unknown[] series?:unknown[] xAxis?:unknown yAxis?:unknown selected?:string|number chartType?:string xKey?:string onChange:string
 image — Look up an image asynchronously by keyword query:string alt?:string
 html — Wrap sandboxed HTML in paired tags
 star-trails — Simulate star trails with an exposure in minutes minutes?:number onChange:number

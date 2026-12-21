@@ -13,7 +13,7 @@ npm run --silent prompt -- --display --components=card,stat,button --detailed
 npm run --silent prompt -- --components=text,slider --compact
 ```
 
-Display uses **Markdown + UI** by default. Call `promptFor({ mode: "display" })` for the 70 standard tags. The model can answer in plain Markdown or insert a live JSX block between paragraphs. The current renderer accepts both composed and short forms. Set `displayTemplate: "preferred"` for the single-recommendation template from study C, or `displayTemplate: "compatibility"` for the lowercase catalog. Supplying legacy `displayActions` without a component list selects that compatibility path. Interactive mode is unchanged.
+Display uses **Markdown + UI** by default. Call `promptFor({ mode: "display" })` for the 70 standard tags. The model can answer in plain Markdown or insert a live JSX block between paragraphs. The current renderer accepts both composed and short forms. Set `displayTemplate: "preferred"` for the single-recommendation template from study C, or `displayTemplate: "compatibility"` for the lowercase catalog. Supplying legacy `displayActions` without a component list selects that compatibility path. Interactive prompts share the same field descriptions.
 
 The [standard introduction](standard-display.md) and generated catalog produce the [default prompt](generated-display.txt). Use `npm run --silent prompt -- --display` to inspect it in a default environment. The historical [A/B/C study](../benchmarks/ABC.md) retains its original prompts. With the standard catalog, omitted verbosity and explicit `minimal` use the new introduction. Compact and detailed still expose the per-component syntax preferences. Passing an explicit empty allowlist requests Markdown only. Registering a custom Display component can add instructions to the unfiltered default. Supply a component list to pin the catalog.
 
@@ -21,9 +21,11 @@ The [five-prompt study](../benchmarks/README.md) gives the first three benchmark
 
 ## Contracts and token budget
 
-The [child contract](../docs/child-contracts.md) defines accepted child roles and syntax independently of generation. The 70-tag Markdown First prompt uses 1,059 system tokens with o200k_base. The [previous mixed version](../benchmarks/everyday/previous.txt) used 1,068. The archived A prompt used 1,008, and the single-recommendation preset uses 1,062. The [offline output measurement](../benchmarks/SHORTHAND.md) is separate from these system counts.
+The [child contract](../docs/child-contracts.md) defines accepted child roles and syntax independently of generation. The default 70-tag Markdown First prompt matches the [release message](../benchmarks/everyday/first.txt) at 1,059 system tokens with o200k_base. Set `displayTemplate: "typed"` with the standard minimal catalog to opt into [more specific prop shapes](generated-display-typed.txt) at 1,100 tokens. See the [264-response type study](../benchmarks/v1/prompt-types.md). The [previous mixed version](../benchmarks/everyday/previous.txt) used 1,068. The archived A prompt used 1,008, and the single-recommendation preset uses 1,062. The [offline output measurement](../benchmarks/SHORTHAND.md) is separate from these system counts.
 
 ## Generation preferences
+
+The SDK derives types from Zod schemas. Set [`promptTypes`](../docs/integration.md#recommended-input-types) on a component to describe a narrower shape for generation. It leaves validation, accepted values, optionality and local repairs unchanged.
 
 Each `defineComponent` declaration can specify `prompt.preferred` as `props`, `composed` or `shorthand`, with an optional English `example`, `hint` or `requires` list. This metadata affects generation only. A scoped example takes priority over the hint. Restricted catalogs omit examples that need unavailable tags. The JSX parser, normalizer and adapters retain the same input grammar.
 

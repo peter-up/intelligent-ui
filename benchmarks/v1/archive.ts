@@ -198,6 +198,7 @@ export function replay(group?: Group, edition: Edition = "original") {
       "benchmarks/openui/visual.ts",
       id,
       "--v1",
+      "--frozen-series",
       ...(group ? ["--only=" + selected.join(",")] : []),
     ],
     {

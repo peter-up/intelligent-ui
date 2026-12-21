@@ -65,6 +65,7 @@ export function readTag(
   s: string,
   allowEnum?: (key: string, value: string) => boolean,
   onSeparatedData?: (raw: string) => void,
+  recoverValues?: (raw: string) => number[] | undefined,
 ) {
   let recoveredData: string | undefined;
   const match = /^<[A-Za-z][\w-]*/.exec(s)!;
@@ -114,7 +115,11 @@ export function readTag(
         if (s[at] !== "{") throw error;
         const token = raw.trim();
         if (allowEnum?.(attr, token)) props[attr] = token;
-        else {
+        else if (attr === "values" && recoverValues) {
+          const values = recoverValues(token);
+          if (!values) throw error;
+          props[attr] = values;
+        } else {
           const numbers =
             onSeparatedData && attr === "data"
               ? separatedIntegers(token)

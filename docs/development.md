@@ -9,7 +9,7 @@
 | `npm run dev` | 启动 Express 和 Vite 开发服务 |
 | `npm run prompt` | 打印交互系统消息。追加 `-- --display` 查看纯展示版本 |
 | `npm run generate` 或 `npm run docs` | 生成系统消息、组件参考和 Playground 清单 |
-| `npm run docs:check` | 检查六个生成文件和本地文档链接 |
+| `npm run docs:check` | 检查七个生成文件和本地文档链接 |
 | `npm run format` | 使用 Prettier 格式化代码，不改写 DIL 和抓包样本 |
 | `npm run typecheck` · `npm test` | 类型检查与 Node 测试 |
 | `npm run check` | 依次执行格式检查、文档检查、自动化测试和生产构建 |

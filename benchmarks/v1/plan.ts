@@ -50,10 +50,13 @@ export const frozenFiles = [
   "third_party/generative-ui-bench/catalog/public-catalog.json",
   "package-lock.json",
 ];
-export function prompts(): Record<Format, string> {
+export function prompts(typed = false): Record<Format, string> {
   const p = {
     ...systems,
-    display: promptFor({ mode: "display" }),
+    display: promptFor({
+      mode: "display",
+      displayTemplate: typed ? "typed" : "mixed",
+    }),
     mdocui: mdocPromptV1(),
     a2ui: systems.a2ui.replace(
       "The Card root",
@@ -63,7 +66,12 @@ export function prompts(): Record<Format, string> {
   assert.match(p.a2ui, /UAX #31/);
   assert.equal(
     p.display,
-    readFileSync("prompts/generated-display.txt", "utf8").trim(),
+    readFileSync(
+      typed
+        ? "prompts/generated-display-typed.txt"
+        : "prompts/generated-display.txt",
+      "utf8",
+    ).trim(),
   );
   for (const f of allFormats) {
     assert.doesNotMatch(p[f], /\p{Script=Han}/u);
@@ -103,13 +111,24 @@ export function buildPlan() {
   assert.equal(plan.filter((r) => track(r.brief) === "ui").length, 920);
   return plan;
 }
-export function manifest() {
-  const systems = prompts(),
+export function manifest(typed = false) {
+  const available = prompts(typed),
     encoder = getEncoding("o200k_base");
+  const formats: readonly Format[] = typed ? ["display"] : allFormats;
+  const systems = Object.fromEntries(formats.map((f) => [f, available[f]]));
   const systemTokens = Object.fromEntries(
-    allFormats.map((f) => [f, encoder.encode(systems[f]).length]),
+    formats.map((f) => [f, encoder.encode(systems[f]).length]),
   );
-  assert.equal(systemTokens.display, 1059);
+  if (!typed) assert.equal(systemTokens.display, 1059);
+  const plan = buildPlan().filter((t) => !typed || t.format === "display");
+  if (typed) {
+    assert.equal(plan.length, 264);
+    assert.match(
+      systems.display,
+      /Series\(category:string,values:number\[\]\)/,
+    );
+    assert.doesNotMatch(systems.display, /:(array|unknown)\b/);
+  }
   const lock = JSON.parse(readFileSync("package-lock.json", "utf8")).packages;
   const versions = Object.fromEntries(
     Object.keys(pkg.dependencies).map((k) => {
@@ -122,7 +141,7 @@ export function manifest() {
     }),
   );
   return {
-    experiment: "benchmark-v1",
+    experiment: typed ? "display-types" : "benchmark-v1",
     version: "1.0",
     model: "gpt-6-luna",
     temperature: 0.7,
@@ -133,7 +152,7 @@ export function manifest() {
     systems,
     systemTokens,
     questions,
-    plan: buildPlan(),
+    plan,
     versions,
     names,
     freeze: Object.fromEntries(

@@ -104,13 +104,16 @@ export function summarize(rows: RecordV1[]) {
   };
 }
 export type Summary = ReturnType<typeof summarize>;
-export function aggregate(rows: RecordV1[]) {
+export function aggregate(
+  rows: RecordV1[],
+  formats: readonly Format[] = allFormats,
+) {
   const summary: Summary[] = [];
   const bands: (Summary & { band: string })[] = [];
   for (const group of groups) {
     const selected = rows.filter((r) => r.track === group);
     if (!selected.length) continue;
-    for (const f of allFormats) {
+    for (const f of formats) {
       const subset = selected.filter((r) => r.format === f);
       assert.equal(subset.length, group === "ui" ? 184 : 80);
       summary.push(summarize(subset));
@@ -144,13 +147,19 @@ export function csv(records: object[]) {
     "\r\n"
   );
 }
-export function score(dir: string, id: string, filter?: Group) {
+export function score(dir: string, id: string, filter?: Group, only?: Format) {
   const m: Manifest = JSON.parse(read(join(dir, "manifest.json")));
-  assert.equal(m.experiment, "benchmark-v1");
-  assert.deepEqual(m.plan, buildPlan());
+  const typed = m.experiment === "display-types";
+  const formats: readonly Format[] = typed ? ["display"] : allFormats;
+  if (!typed) assert.equal(m.experiment, "benchmark-v1");
+  assert.deepEqual(
+    m.plan,
+    buildPlan().filter((t) => formats.includes(t.format)),
+  );
+  assert.deepEqual(Object.keys(m.systems).sort(), [...formats].sort());
   assert.deepEqual(m.questions, questions);
   const encoder = getEncoding("o200k_base");
-  for (const f of allFormats)
+  for (const f of formats)
     assert.equal(m.systemTokens[f], encoder.encode(m.systems[f]).length);
   const original = trials(dir);
   const reviews: Record<string, Decision> = JSON.parse(
@@ -171,7 +180,7 @@ export function score(dir: string, id: string, filter?: Group) {
     assert.equal(format, r.format);
     assert.deepEqual({ brief, repeat, band, format }, m.plan[i]);
     const group = track(brief);
-    if (filter && group !== filter) continue;
+    if ((filter && group !== filter) || (only && format !== only)) continue;
     const views = pair(dir, r);
     const key = keyOf(id, r);
     const issues = browserIssues(r, views);
@@ -222,7 +231,7 @@ export function score(dir: string, id: string, filter?: Group) {
       Object.keys(reviews).length,
       rows.filter((r) => r.browser).length,
     );
-  const { summary, bands } = aggregate(rows);
+  const { summary, bands } = aggregate(rows, only ? [only] : formats);
   const result = { id, rows, summary, bands };
   const write = (f: string, s: string) =>
     writeFileSync(join(dir, "rendered", f), s);

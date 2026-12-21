@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { promptFor } from "@intelligent-ui/react/server";
 import { standardNames } from "@intelligent-ui/react/protocol";
 import { everydayBriefs, bands } from "./questions";
 
@@ -15,7 +14,7 @@ export function everydayPrompts() {
     "benchmarks/everyday/previous.txt",
     "utf8",
   ).trim();
-  const first = promptFor({ mode: "display" });
+  const first = readFileSync("benchmarks/everyday/first.txt", "utf8").trim();
   assert.notEqual(first, previous);
   assert.deepEqual(previous.split("\n").slice(3), first.split("\n").slice(3));
   assert.equal(standardNames.length, 70);

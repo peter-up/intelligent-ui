@@ -17,6 +17,15 @@ Valid nodes retain their original references and generate no repair records. On 
 
 Your schema still controls defaults, conversions and unknown fields. Repairs do not establish business correctness. Use strict mode to turn them off.
 
+## Chart data in Display mode
+
+The `Series` contract opts into `normalize.seriesData`. Strict parsing rejects malformed input. The tolerant Display parser uses only data present in the output for these two repairs.
+
+- `array-brackets` can recover `values={14, 9, 22, 17}` on a self-closing series directly inside a chart with four labels. It requires at least two exact decimal literals, one per label. It skips expressions, strings, unsafe numbers, ambiguous thousands separators and mismatched counts. A valid array always wins.
+- `nest-data` uses the same adjacency checks at the document root and inside a Card. Only an empty chart immediately followed by a complete group of matching series can take those children. Duplicate series, conflicting data, intervening content or the wrong number of values prevent the move. Root grouping waits for the final chunk.
+
+No missing points or select options are inferred. The optional request-based behavior remains separate. [Replay the two archived batches](../benchmarks/v1/prompt-types.md#renderer-replay).
+
 ## Declare rules with defineComponent
 
 Use the [shared contract](../packages/react/src/protocol/catalog/custom.ts) on both sides and register the React view separately.

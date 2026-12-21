@@ -1,5 +1,5 @@
 import type { NormalizationRules } from "../../normalizer/rules";
-import { standardPrompt } from "./presentation";
+import { promptTypes, standardPrompt } from "./presentation";
 import { z } from "zod";
 import source from "../../../../../third_party/generative-ui-bench/catalog/public-catalog.json";
 import { defineComponent } from "./define";
@@ -36,9 +36,20 @@ function field(p: Field) {
 const bars = {
   singleChildDefault: { field: "variant", child: "Series", value: "grouped" },
 };
+export const seriesGroup = {
+  owners: [
+    "BarChart",
+    "HorizontalBarChart",
+    "AreaChart",
+    "LineChart",
+    "RadarChart",
+  ],
+  child: "Series",
+  kind: "series",
+} as const;
 const rules: Partial<Record<StandardName, NormalizationRules>> = {
   CheckBoxGroup: { transparentWrappers: ["Checklist"] },
-  Series: { aliases: { name: "category" } },
+  Series: { seriesData: true, aliases: { name: "category" } },
   Col: { numericColumn: true, aliases: { header: "label" } },
   BarChart: bars,
   HorizontalBarChart: bars,
@@ -64,17 +75,7 @@ const rules: Partial<Record<StandardName, NormalizationRules>> = {
     },
   },
   Card: {
-    adjacentData: {
-      owners: [
-        "BarChart",
-        "HorizontalBarChart",
-        "AreaChart",
-        "LineChart",
-        "RadarChart",
-      ],
-      child: "Series",
-      kind: "series",
-    },
+    adjacentData: seriesGroup,
     group: { tag: "div", props: { variant: "clear" } },
     enumAliases: {
       variant: {
@@ -178,6 +179,7 @@ export const standardContracts = standardNames.map((name) => {
           : ["PieChart", "RadialChart", "SingleStackedBarChart"].includes(name)
             ? "values"
             : undefined,
+    promptTypes: promptTypes[name],
     prompt: standardPrompt(
       name,
       ["single", "collection", "slots", "content"].includes(

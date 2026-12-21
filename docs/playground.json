@@ -354,7 +354,8 @@
       {
         "name": "images",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "{src:string,alt:string}[]"
       }
     ],
     "events": []
@@ -423,7 +424,8 @@
       {
         "name": "labels",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       },
       {
         "name": "variant",
@@ -475,7 +477,8 @@
       {
         "name": "values",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "number[]"
       }
     ],
     "events": []
@@ -510,7 +513,8 @@
       {
         "name": "labels",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       }
     ],
     "events": []
@@ -544,12 +548,14 @@
       {
         "name": "labels",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       },
       {
         "name": "values",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "number[]"
       },
       {
         "name": "variant",
@@ -586,12 +592,14 @@
       {
         "name": "labels",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       },
       {
         "name": "values",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "number[]"
       }
     ],
     "events": []
@@ -618,12 +626,14 @@
       {
         "name": "labels",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       },
       {
         "name": "values",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "number[]"
       }
     ],
     "events": []
@@ -766,7 +776,8 @@
       {
         "name": "labels",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       },
       {
         "name": "variant",
@@ -818,7 +829,8 @@
       {
         "name": "labels",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       },
       {
         "name": "variant",
@@ -870,7 +882,8 @@
       {
         "name": "labels",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       },
       {
         "name": "variant",
@@ -951,7 +964,8 @@
       {
         "name": "data",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "(string|number)[]"
       },
       {
         "name": "type",
@@ -987,7 +1001,8 @@
       {
         "name": "tags",
         "type": "Array<unknown>",
-        "required": true
+        "required": true,
+        "promptType": "string[]"
       }
     ],
     "events": []
@@ -1168,7 +1183,8 @@
       {
         "name": "action",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "string[]"
       },
       {
         "name": "variant",
@@ -1281,7 +1297,8 @@
       {
         "name": "rules",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "\"required\"[]"
       },
       {
         "name": "value",
@@ -1330,12 +1347,14 @@
       {
         "name": "rows",
         "type": "number",
-        "required": false
+        "required": false,
+        "promptType": "integer[1..25]"
       },
       {
         "name": "rules",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "\"required\"[]"
       },
       {
         "name": "value",
@@ -1403,7 +1422,8 @@
       {
         "name": "rules",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "\"required\"[]"
       },
       {
         "name": "value",
@@ -1488,12 +1508,14 @@
       {
         "name": "rules",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "string[]"
       },
       {
         "name": "value",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "\"YYYY-MM-DD\"[]"
       }
     ],
     "events": [
@@ -1555,7 +1577,8 @@
       {
         "name": "defaultValue",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "number[]"
       },
       {
         "name": "label",
@@ -1565,12 +1588,14 @@
       {
         "name": "rules",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "string[]"
       },
       {
         "name": "value",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "number[]"
       }
     ],
     "events": [
@@ -1610,12 +1635,14 @@
       {
         "name": "rules",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "string[]"
       },
       {
         "name": "value",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "string[]"
       }
     ],
     "events": [
@@ -1705,7 +1732,8 @@
       {
         "name": "rules",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "string[]"
       },
       {
         "name": "value",
@@ -2009,7 +2037,8 @@
       {
         "name": "value",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "string[]"
       }
     ],
     "events": [
@@ -2308,7 +2337,8 @@
       {
         "name": "image",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "[string,string]"
       },
       {
         "name": "actionLabel",
@@ -2521,7 +2551,8 @@
       {
         "name": "value",
         "type": "number",
-        "required": true
+        "required": true,
+        "promptType": "number[0..100]"
       },
       {
         "name": "label",
@@ -2553,12 +2584,14 @@
       {
         "name": "currentPage",
         "type": "number",
-        "required": true
+        "required": true,
+        "promptType": "positive integer"
       },
       {
         "name": "totalPages",
         "type": "number",
-        "required": true
+        "required": true,
+        "promptType": "positive integer"
       }
     ],
     "events": [
@@ -2597,12 +2630,14 @@
       {
         "name": "defaultMonth",
         "type": "string",
-        "required": false
+        "required": false,
+        "promptType": "\"YYYY-MM-DD\""
       },
       {
         "name": "numberOfMonths",
         "type": "number",
-        "required": false
+        "required": false,
+        "promptType": "integer[1..3]"
       },
       {
         "name": "captionLayout",
@@ -6297,7 +6332,8 @@
       {
         "name": "ticks",
         "type": "Array<string|number>",
-        "required": false
+        "required": false,
+        "promptType": "(string|number)[]"
       }
     ],
     "events": [
@@ -6435,7 +6471,8 @@
       {
         "name": "ticks",
         "type": "Array<string|number>",
-        "required": false
+        "required": false,
+        "promptType": "(string|number)[]"
       }
     ],
     "events": [
@@ -6553,7 +6590,8 @@
       {
         "name": "options",
         "type": "Array<string|number|object>",
-        "required": false
+        "required": false,
+        "promptType": "(string|number|{label:string,value:string|number})[]"
       },
       {
         "name": "value",
@@ -6676,7 +6714,8 @@
       {
         "name": "options",
         "type": "Array<string|number|object>",
-        "required": false
+        "required": false,
+        "promptType": "(string|number|{label:string,value:string|number})[]"
       },
       {
         "name": "value",
@@ -7233,7 +7272,8 @@
       {
         "name": "ticks",
         "type": "Array<string|number>",
-        "required": false
+        "required": false,
+        "promptType": "(string|number)[]"
       }
     ],
     "events": []
@@ -7345,12 +7385,14 @@
       {
         "name": "data",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "unknown[]"
       },
       {
         "name": "series",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "unknown[]"
       },
       {
         "name": "xAxis",
@@ -7492,12 +7534,14 @@
       {
         "name": "data",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "unknown[]"
       },
       {
         "name": "series",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "unknown[]"
       },
       {
         "name": "xAxis",
@@ -7639,12 +7683,14 @@
       {
         "name": "data",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "unknown[]"
       },
       {
         "name": "series",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "unknown[]"
       },
       {
         "name": "xAxis",
@@ -7786,12 +7832,14 @@
       {
         "name": "data",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "unknown[]"
       },
       {
         "name": "series",
         "type": "Array<unknown>",
-        "required": false
+        "required": false,
+        "promptType": "unknown[]"
       },
       {
         "name": "xAxis",

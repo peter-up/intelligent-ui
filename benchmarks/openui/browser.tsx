@@ -80,6 +80,11 @@ const historicalViews: HostViews = {
     <DefaultView {...props} children={null} />
   ),
 };
+// Archived runs predate recovery of omitted brackets and root-level series.
+if (snapshot === "release") {
+  const series = catalog.get("Series")!;
+  series.normalize = { ...series.normalize, seriesData: false };
+}
 if (archive || snapshot === "v3") {
   for (const name of standardNames) catalog.get(name)!.chartData = undefined;
 }

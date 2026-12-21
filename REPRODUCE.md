@@ -26,6 +26,12 @@ Open [the v1.0 explorer](http://127.0.0.1:4174/v1/). It includes raw English tas
 
 Run the published model outputs through up to five React renderers on your own machine. Check the visible UI, compare the scores and inspect the failures. No model credentials are needed. The included outputs are synthetic examples.
 
+## Compare the SDK type descriptions
+
+Run `npm run benchmark:series` for the current [renderer replay](benchmarks/v1/prompt-types.md#renderer-replay) on both sets of 264 responses. This uses no API key. It applies the recorded review changes only after both viewport checks pass and rejects unexpected changes in browser eligibility.
+
+Run `npm run benchmark:types` to render 264 archived Intelligent UI responses from each batch without an API key. The [study](benchmarks/v1/prompt-types.md) lists the run ID, report path and limitations. `npm run benchmark:types:check` validates the plan offline. `npm run benchmark:types:live` starts a new billable batch of up to 264 calls using the opt-in typed preset.
+
 ## Compare the updated renderer
 
 Run `npm run benchmark:v1:fixed` to render the first run’s inputs with the new SDK. It verifies both widths and checks all previously cramped headers and poll actions at four viewport sizes. After `npm run benchmark:build` and `npm run benchmark:preview`, open [the comparison](http://127.0.0.1:4174/v1/renderer/). The [review and remaining limitations](benchmarks/v1/README.md#renderer-replay) are separate from the frozen v1.0 results.

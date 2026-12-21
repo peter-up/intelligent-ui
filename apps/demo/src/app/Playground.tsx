@@ -244,7 +244,11 @@ function Workbench({ entry }: { entry: ComponentEntry }) {
             <b>属性</b>
             <div>
               {fields.length
-                ? fields.map((f) => <code key={f.name}>{signature(f)}</code>)
+                ? fields.map((f) => (
+                    <code key={f.name}>
+                      {signature({ ...f, type: f.promptType ?? f.type })}
+                    </code>
+                  ))
                 : "无"}
             </div>
           </div>

@@ -2,7 +2,7 @@
 
 Generated from the [component definitions](../packages/react/src/protocol/catalog/index.ts). Run `npm run generate` to refresh the prompts, documentation and Playground.
 
-113 public tags. A trailing `?` marks an optional prop. Events with a `void` argument take no value. Binding fields support the `bind` shorthand.
+113 public tags. Props show recommended generation types. Runtime schemas can accept additional values. A trailing `?` marks an optional prop. Events with a `void` argument take no value. Binding fields support the `bind` shorthand.
 
 [Using DIL](dil.md) · [Adding components](development.md) · [Playground manifest](playground.json) · [Interactive prompt](../prompts/generated.txt) · [Display prompt](../prompts/generated-display.txt)
 
@@ -214,7 +214,7 @@ tags is an array of strings · [Run example](http://127.0.0.1:5173/#playground/T
 
 Display mode accepts literal props only.
 
-**Props**  `tags:Array<unknown>`
+**Props**  `tags:string[]`
 
 **Children**  None
 
@@ -278,7 +278,7 @@ Progress bar with an optional label · [Run example](http://127.0.0.1:5173/#play
 
 Display mode accepts literal props only.
 
-**Props**  `value:number`, `label?:string`
+**Props**  `value:number[0..100]`, `label?:string`
 
 **Children**  None
 
@@ -328,7 +328,7 @@ Gallery grid of images with modal preview · [Run example](http://127.0.0.1:5173
 
 Display mode accepts literal props only.
 
-**Props**  `images:Array<unknown>`
+**Props**  `images:{src:string,alt:string}[]`
 
 **Children**  None
 
@@ -362,7 +362,7 @@ Horizontal bars; prefer when category labels are long or for ranked lists Nested
 
 Display mode accepts literal props only.
 
-**Props**  `labels:Array<unknown>`, `variant?:grouped|stacked`, `xLabel?:string`, `yLabel?:string`
+**Props**  `labels:string[]`, `variant?:grouped|stacked`, `xLabel?:string`, `yLabel?:string`
 
 **Children**  series=Series* (data)
 
@@ -380,7 +380,7 @@ One data series · [Run example](http://127.0.0.1:5173/#playground/Series)
 
 Display mode accepts literal props only.
 
-**Props**  `category:string`, `values:Array<unknown>`
+**Props**  `category:string`, `values:number[]`
 
 **Children**  None
 
@@ -396,7 +396,7 @@ Spider/web chart; use for comparing multiple variables across one or more entiti
 
 Display mode accepts literal props only.
 
-**Props**  `labels:Array<unknown>`
+**Props**  `labels:string[]`
 
 **Children**  series=Series* (data)
 
@@ -414,7 +414,7 @@ Circular slices; use plucked arrays: PieChart(data.categories, data.values) · [
 
 Display mode accepts literal props only.
 
-**Props**  `labels:Array<unknown>`, `values:Array<unknown>`, `variant?:pie|donut`, `appearance?:circular|semiCircular`
+**Props**  `labels:string[]`, `values:number[]`, `variant?:pie|donut`, `appearance?:circular|semiCircular`
 
 **Children**  slices=Slice* (data)
 
@@ -430,7 +430,7 @@ Radial bars; use plucked arrays: RadialChart(data.categories, data.values) · [R
 
 Display mode accepts literal props only.
 
-**Props**  `labels:Array<unknown>`, `values:Array<unknown>`
+**Props**  `labels:string[]`, `values:number[]`
 
 **Children**  None
 
@@ -446,7 +446,7 @@ Single horizontal stacked bar; use plucked arrays: SingleStackedBarChart(data.ca
 
 Display mode accepts literal props only.
 
-**Props**  `labels:Array<unknown>`, `values:Array<unknown>`
+**Props**  `labels:string[]`, `values:number[]`
 
 **Children**  None
 
@@ -510,7 +510,7 @@ Filled area under lines; use for cumulative totals or volume trends over time Ne
 
 Display mode accepts literal props only.
 
-**Props**  `labels:Array<unknown>`, `variant?:linear|natural|step`, `xLabel?:string`, `yLabel?:string`
+**Props**  `labels:string[]`, `variant?:linear|natural|step`, `xLabel?:string`, `yLabel?:string`
 
 **Children**  series=Series* (data)
 
@@ -528,7 +528,7 @@ Vertical bars; use for comparing values across categories with one or more serie
 
 Display mode accepts literal props only.
 
-**Props**  `labels:Array<unknown>`, `variant?:grouped|stacked`, `xLabel?:string`, `yLabel?:string`
+**Props**  `labels:string[]`, `variant?:grouped|stacked`, `xLabel?:string`, `yLabel?:string`
 
 **Children**  series=Series* (data)
 
@@ -546,7 +546,7 @@ Lines over categories; use for trends and continuous data over time Nested child
 
 Display mode accepts literal props only.
 
-**Props**  `labels:Array<unknown>`, `variant?:linear|natural|step`, `xLabel?:string`, `yLabel?:string`
+**Props**  `labels:string[]`, `variant?:linear|natural|step`, `xLabel?:string`, `yLabel?:string`
 
 **Children**  series=Series* (data)
 
@@ -582,7 +582,7 @@ Column definition — holds label + data array · [Run example](http://127.0.0.1
 
 Display mode accepts literal props only.
 
-**Props**  `label:string`, `data:Array<unknown>`, `type?:string|number|action`
+**Props**  `label:string`, `data:(string|number)[]`, `type?:string|number|action`
 
 **Children**  None
 
@@ -652,7 +652,7 @@ Clickable button · [Run example](http://127.0.0.1:5173/#playground/Button)
 
 Display mode accepts literal props only.
 
-**Props**  `label:string`, `action?:Array<unknown>`, `variant?:primary|secondary|tertiary`, `type?:normal|destructive`, `size?:extra-small|small|medium|large`
+**Props**  `label:string`, `action?:string[]`, `variant?:primary|secondary|tertiary`, `type?:normal|destructive`, `size?:extra-small|small|medium|large`
 
 **Children**  text → label
 
@@ -684,7 +684,7 @@ Input · [Run example](http://127.0.0.1:5173/#playground/Input)
 
 Display mode accepts literal props only.
 
-**Props**  `name:string`, `placeholder?:string`, `type?:text|email|password|number|url`, `rules?:Array<unknown>`, `value?:string`
+**Props**  `name:string`, `placeholder?:string`, `type?:text|email|password|number|url`, `rules?:"required"[]`, `value?:string`
 
 **Children**  None
 
@@ -700,7 +700,7 @@ TextArea · [Run example](http://127.0.0.1:5173/#playground/TextArea)
 
 Display mode accepts literal props only.
 
-**Props**  `name:string`, `placeholder?:string`, `rows?:number`, `rules?:Array<unknown>`, `value?:string`
+**Props**  `name:string`, `placeholder?:string`, `rows?:integer[1..25]`, `rules?:"required"[]`, `value?:string`
 
 **Children**  None
 
@@ -716,7 +716,7 @@ Select Nested children: items (list) · [Run example](http://127.0.0.1:5173/#pla
 
 Display mode accepts literal props only.
 
-**Props**  `name:string`, `placeholder?:string`, `rules?:Array<unknown>`, `value?:string`, `size?:small|medium|large`
+**Props**  `name:string`, `placeholder?:string`, `rules?:"required"[]`, `value?:string`, `size?:small|medium|large`
 
 **Children**  items=SelectItem* (data)
 
@@ -750,7 +750,7 @@ DatePicker · [Run example](http://127.0.0.1:5173/#playground/DatePicker)
 
 Display mode accepts literal props only.
 
-**Props**  `name:string`, `mode?:single|range`, `rules?:Array<unknown>`, `value?:Array<unknown>`
+**Props**  `name:string`, `mode?:single|range`, `rules?:string[]`, `value?:"YYYY-MM-DD"[]`
 
 **Children**  None
 
@@ -766,7 +766,7 @@ Numeric slider input; supports continuous and discrete (stepped) variants · [Ru
 
 Display mode accepts literal props only.
 
-**Props**  `name:string`, `variant:continuous|discrete`, `min:number`, `max:number`, `step?:number`, `defaultValue?:Array<unknown>`, `label?:string`, `rules?:Array<unknown>`, `value?:Array<unknown>`
+**Props**  `name:string`, `variant:continuous|discrete`, `min:number`, `max:number`, `step?:number`, `defaultValue?:number[]`, `label?:string`, `rules?:string[]`, `value?:number[]`
 
 **Children**  None
 
@@ -782,7 +782,7 @@ CheckBoxGroup Nested children: items (list) · [Run example](http://127.0.0.1:51
 
 Display mode accepts literal props only.
 
-**Props**  `name:string`, `rules?:Array<unknown>`, `value?:Array<unknown>`
+**Props**  `name:string`, `rules?:string[]`, `value?:string[]`
 
 **Children**  items=CheckBoxItem*
 
@@ -814,7 +814,7 @@ RadioGroup Nested children: items (list) · [Run example](http://127.0.0.1:5173/
 
 Display mode accepts literal props only.
 
-**Props**  `name:string`, `defaultValue?:string`, `rules?:Array<unknown>`, `value?:string`
+**Props**  `name:string`, `defaultValue?:string`, `rules?:string[]`, `value?:string`
 
 **Children**  items=RadioItem*
 
@@ -846,7 +846,7 @@ Group of switch toggles Nested children: items (list) · [Run example](http://12
 
 Display mode accepts literal props only.
 
-**Props**  `name:string`, `variant?:clear|card|sunk`, `value?:Array<unknown>`
+**Props**  `name:string`, `variant?:clear|card|sunk`, `value?:string[]`
 
 **Children**  items=SwitchItem|Label*
 
@@ -878,7 +878,7 @@ Inline calendar · [Run example](http://127.0.0.1:5173/#playground/CalendarBlock
 
 Display mode accepts literal props only.
 
-**Props**  `mode?:single|multiple|range`, `defaultMonth?:string`, `numberOfMonths?:number`, `captionLayout?:label|dropdown`
+**Props**  `mode?:single|multiple|range`, `defaultMonth?:"YYYY-MM-DD"`, `numberOfMonths?:integer[1..3]`, `captionLayout?:label|dropdown`
 
 **Children**  None
 
@@ -1062,7 +1062,7 @@ List row with a title, optional subtitle and image · [Run example](http://127.0
 
 Display mode accepts literal props only.
 
-**Props**  `title:string`, `subtitle?:string`, `image?:Array<unknown>`, `actionLabel?:string`
+**Props**  `title:string`, `subtitle?:string`, `image?:[string,string]`, `actionLabel?:string`
 
 **Children**  text → title
 
@@ -1110,7 +1110,7 @@ Page navigation for long result sets · [Run example](http://127.0.0.1:5173/#pla
 
 Display mode accepts literal props only.
 
-**Props**  `currentPage:number`, `totalPages:number`
+**Props**  `currentPage:positive integer`, `totalPages:positive integer`
 
 **Children**  None
 
@@ -1632,7 +1632,7 @@ Drag to select a value in a range · [Run example](http://127.0.0.1:5173/#playgr
 
 Interactive mode only.
 
-**Props**  Shared props plus `bind?:string`, `min?:number`, `max?:number`, `step?:number`, `value?:number`, `ticks?:Array<string|number>`
+**Props**  Shared props plus `bind?:string`, `min?:number`, `max?:number`, `step?:number`, `value?:number`, `ticks?:(string|number)[]`
 
 **Children**  None
 
@@ -1651,7 +1651,7 @@ Adjust a quantity with plus and minus buttons · [Run example](http://127.0.0.1:
 
 Interactive mode only.
 
-**Props**  Shared props plus `bind?:string`, `min?:number`, `max?:number`, `step?:number`, `value?:number`, `ticks?:Array<string|number>`
+**Props**  Shared props plus `bind?:string`, `min?:number`, `max?:number`, `step?:number`, `value?:number`, `ticks?:(string|number)[]`
 
 **Children**  None
 
@@ -1676,7 +1676,7 @@ Dropdown that returns a single string · [Run example](http://127.0.0.1:5173/#pl
 
 Interactive mode only.
 
-**Props**  Shared props plus `bind?:string`, `options?:Array<string|number|object>`, `value?:string|number`
+**Props**  Shared props plus `bind?:string`, `options?:(string|number|{label:string,value:string|number})[]`, `value?:string|number`
 
 **Children**  None
 
@@ -1696,7 +1696,7 @@ Segmented control that returns a single string · [Run example](http://127.0.0.1
 
 Interactive mode only.
 
-**Props**  Shared props plus `bind?:string`, `options?:Array<string|number|object>`, `value?:string|number`
+**Props**  Shared props plus `bind?:string`, `options?:(string|number|{label:string,value:string|number})[]`, `value?:string|number`
 
 **Children**  None
 
@@ -1807,7 +1807,7 @@ Progress toward a goal · [Run example](http://127.0.0.1:5173/#playground/progre
 
 Display mode accepts literal props only.
 
-**Props**  Shared props plus `min?:number`, `max?:number`, `step?:number`, `value?:number`, `ticks?:Array<string|number>`
+**Props**  Shared props plus `min?:number`, `max?:number`, `step?:number`, `value?:number`, `ticks?:(string|number)[]`
 
 **Children**  None
 
@@ -1823,7 +1823,7 @@ Line chart for trends. Clicks return a one-based index as a string · [Run examp
 
 Display mode accepts literal props only.
 
-**Props**  Shared props plus `content?:object`, `data?:Array<unknown>`, `series?:Array<unknown>`, `xAxis?:unknown`, `yAxis?:unknown`, `selected?:string|number`, `chartType?:string`, `xKey?:string`
+**Props**  Shared props plus `content?:object`, `data?:unknown[]`, `series?:unknown[]`, `xAxis?:unknown`, `yAxis?:unknown`, `selected?:string|number`, `chartType?:string`, `xKey?:string`
 
 **Children**  None
 
@@ -1843,7 +1843,7 @@ Bar chart for comparisons. Clicks return a one-based index as a string · [Run e
 
 Display mode accepts literal props only.
 
-**Props**  Shared props plus `content?:object`, `data?:Array<unknown>`, `series?:Array<unknown>`, `xAxis?:unknown`, `yAxis?:unknown`, `selected?:string|number`, `chartType?:string`, `xKey?:string`
+**Props**  Shared props plus `content?:object`, `data?:unknown[]`, `series?:unknown[]`, `xAxis?:unknown`, `yAxis?:unknown`, `selected?:string|number`, `chartType?:string`, `xKey?:string`
 
 **Children**  None
 
@@ -1863,7 +1863,7 @@ Chart with configurable data series. Clicks return a one-based index as a string
 
 Display mode accepts literal props only.
 
-**Props**  Shared props plus `content?:object`, `data?:Array<unknown>`, `series?:Array<unknown>`, `xAxis?:unknown`, `yAxis?:unknown`, `selected?:string|number`, `chartType?:string`, `xKey?:string`
+**Props**  Shared props plus `content?:object`, `data?:unknown[]`, `series?:unknown[]`, `xAxis?:unknown`, `yAxis?:unknown`, `selected?:string|number`, `chartType?:string`, `xKey?:string`
 
 **Children**  None
 
@@ -1883,7 +1883,7 @@ Legacy chart using a content object. Clicks return a one-based index as a string
 
 Display mode accepts literal props only.
 
-**Props**  Shared props plus `content?:object`, `data?:Array<unknown>`, `series?:Array<unknown>`, `xAxis?:unknown`, `yAxis?:unknown`, `selected?:string|number`, `chartType?:string`, `xKey?:string`
+**Props**  Shared props plus `content?:object`, `data?:unknown[]`, `series?:unknown[]`, `xAxis?:unknown`, `yAxis?:unknown`, `selected?:string|number`, `chartType?:string`, `xKey?:string`
 
 **Children**  None
 

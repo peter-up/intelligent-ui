@@ -4,7 +4,13 @@ const Markdown = lazy(() =>
 );
 export function Prose({ children }: { children: string }) {
   return (
-    <Suspense fallback={<div className="prose">{children}</div>}>
+    <Suspense
+      fallback={
+        <div className="prose" aria-busy="true">
+          {children}
+        </div>
+      }
+    >
       <Markdown>{children}</Markdown>
     </Suspense>
   );

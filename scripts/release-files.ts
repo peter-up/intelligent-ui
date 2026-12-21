@@ -48,7 +48,7 @@ const textFile =
   /(?:\.(?:ts|tsx|js|mjs|md|css|html|json|dil|txt|svg|yml)|\/LICENSE)$/;
 
 const archive = (f: string) =>
-  /^benchmarks\/archive\/(138|552|920|prompts|sdk|sdk-v2|abc|mixed|daily|everyday|syntax-replay|v1|v1-original|v1-release)\.json\.gz$/.test(
+  /^benchmarks\/archive\/(138|552|920|prompts|sdk|sdk-v2|abc|mixed|daily|everyday|syntax-replay|v1|v1-original|v1-release|display-types)\.json\.gz$/.test(
     f,
   );
 export function checkContents(file: string, bytes: Buffer) {

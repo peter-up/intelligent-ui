@@ -12,6 +12,7 @@ export interface NodeContext {
   column?: number;
   bare?: readonly string[];
   separatedData?: string;
+  seriesLiteral?: string;
   group?: string;
 }
 
@@ -100,6 +101,13 @@ export function normalizeNode(node: VNode, ctx: NodeContext) {
       "data",
       ctx.separatedData,
       JSON.stringify(node.props.data),
+    );
+  if (ctx.seriesLiteral !== undefined && rules.seriesData)
+    record(
+      "array-brackets",
+      "values",
+      ctx.seriesLiteral,
+      JSON.stringify(node.props.values),
     );
   if (ctx.group) record("group", "type", ctx.group, type);
   for (const name of ctx.bare ?? []) {

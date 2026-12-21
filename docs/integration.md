@@ -305,6 +305,28 @@ Run `npm run generate` and restart the server. Client-only registration can also
 
 The optional star scene uses files in [public](../public). The image slot expects the demo's `/api/images` endpoint. Provide these assets and services or remove their catalog entries when adapting the source. The [architecture guide](architecture.md) covers the wire protocol and state strategy in Chinese.
 
+### Recommended input types
+
+For the 70 standard tags, `promptFor({ mode: "display" })` keeps the short release signatures. To opt into the [typed prompt](../prompts/generated-display-typed.txt), use `promptFor({ mode: "display", displayTemplate: "typed" })`. You can switch prompts without changing the renderer. Detailed documentation and custom component signatures use the recommended input types.
+
+For a new component, prefer precise Zod schemas in `props`. The SDK formats arrays, unions, object fields, fixed tuples, dates and numeric ranges in the generated catalog. When older clients already supply multiple shapes, `promptTypes` can recommend one shape while `props` continues to validate the existing inputs.
+
+```ts
+import { defineComponent } from "@intelligent-ui/react/protocol"
+import { z } from "zod"
+
+export const readings = defineComponent({
+  name: "Readings",
+  description: "A sequence of temperature readings",
+  display: true,
+  props: z.object({ values: z.array(z.union([z.number(), z.string()])).optional() }),
+  promptTypes: { values: z.array(z.number()) },
+  example: '<Readings values={[12,15,18]}/>',
+})
+```
+
+The generated field is `values?:number[]`. The question mark comes from `props`. A string array still passes validation and reaches the view unchanged. The registration rejects unknown prop keys. Keep the recommended values compatible with the view and runtime schema. This field does not enable repairs or change the JSX grammar. A numeric array still needs brackets inside braces. See the [standard declarations](../packages/react/src/protocol/catalog/presentation.ts).
+
 ## Host design systems
 
 Keep the model-facing component name, props, events and action contracts stable. The host supplies the React views. The default adapter combines shadcn/ui, Radix, React DayPicker, Recharts and native controls. The package includes compiled Tailwind v4 styles. Import `@intelligent-ui/react/shadcn/styles.css` once. See the [standard dashboard](../apps/demo/examples/standard.tsx) for host events. To change only colors, override the scoped CSS variables on a parent. For a design system, use the same provider around either `Display` or `Renderer`. See the [complete Radix Themes demo](../apps/demo/examples/themes.tsx).

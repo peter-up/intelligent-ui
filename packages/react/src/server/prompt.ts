@@ -11,7 +11,11 @@ import {
   commonProps,
   publicComponents,
 } from "../protocol/catalog";
-import { playgroundExamples, signature } from "../protocol/catalog/reference";
+import {
+  playgroundExamples,
+  promptSignature as signature,
+  signature as runtimeSignature,
+} from "../protocol/catalog/reference";
 import type {
   HistoryEntry,
   PromptVerbosity,
@@ -53,8 +57,8 @@ export type DisplayActionDescriptions = Readonly<
   Record<string, string | ActionContract>
 >;
 export interface PromptOptions {
-  /** Standard Display defaults to Markdown and UI. Preferred keeps the syntax study template. */
-  displayTemplate?: "mixed" | "preferred" | "compatibility";
+  /** Standard Display defaults to Markdown and UI. Typed opts into precise prop shapes. */
+  displayTemplate?: "mixed" | "typed" | "preferred" | "compatibility";
   components?: readonly string[];
   verbosity?: PromptVerbosity;
 }
@@ -308,6 +312,12 @@ function contractInstructions(
     ...Array.from(groups, ([syntax, tags]) => tags.join("/") + " → " + syntax),
   ];
 }
+// Keep the default catalog lean. The model can choose the literal shapes
+// it knows. Detailed signatures and the typed preset retain recommendations.
+function briefSignature(field: Parameters<typeof runtimeSignature>[0]) {
+  return runtimeSignature(field).replace("Array<unknown>", "array");
+}
+
 // Every standard tag carries its own required fields. Optional styling and
 // prose can be removed independently without dropping the data contract.
 function standardDisplayCatalog(
@@ -342,9 +352,7 @@ function standardDisplayCatalog(
           (minimal ? minimalProps : compactProps)?.includes(f.name),
       )
       .map((f) =>
-        minimal
-          ? signature(f).replace("Array<unknown>", "array")
-          : f.name + (f.required ? "" : "?"),
+        minimal ? briefSignature(f) : f.name + (f.required ? "" : "?"),
       );
     return attrs.length ? name + "(" + attrs.join(",") + ")" : name;
   });
@@ -358,7 +366,7 @@ const mixedDisplay = readFileSync(
 
 // Keep the A signatures derived from the live catalog. Unlike the preferred
 // syntax templates they describe only the original nesting and typed props.
-function mixedCatalog(allowed: readonly string[]) {
+function mixedCatalog(allowed: readonly string[], typed: boolean) {
   const names = new Set(allowed);
   const rules = [
     "Set every required prop on its tag. Quote plain labels directly, using & for an ampersand.",
@@ -392,7 +400,7 @@ function mixedCatalog(allowed: readonly string[]) {
             f.required ||
             !["size", "variant", "triggerVariant"].includes(f.name),
         )
-        .map((f) => signature(f).replace("Array<unknown>", "array"));
+        .map(typed ? signature : briefSignature);
       return attrs.length ? name + "(" + attrs.join(",") + ")" : name;
     });
   return [...rules, ...lines].join("\n");
@@ -426,7 +434,7 @@ export function buildDisplayPrompt(
     if (mixed)
       return [
         mixedDisplay,
-        mixedCatalog(allowed),
+        mixedCatalog(allowed, options.displayTemplate === "typed"),
         ...(extensions.length
           ? [
               "Additional components",

@@ -4,6 +4,8 @@
 
 This independent project run compares five complete React integrations. Results describe these packages, prompts and adapters. They are not the upstream leaderboard. The screen tasks have informed earlier tuning. The 20 everyday tasks have also been used during development. The two tracks are kept separate.
 
+See the separate [prompt type experiment](prompt-types.md) for 264 new Intelligent UI responses with the updated SDK.
+
 ## Frozen release run
 
 Run `2026-12-21T02-15-25-658Z` contains **1,320 fresh English responses** from GPT-6 Luna. Every request completed with a stop finish reason, response timing and usage. The archive accounts for 5,464,156 input tokens (5,446,491 cached) and 1,310,306 output tokens. All requests were newly submitted. The system prompts, task text, parameters, dependency versions and request order exactly match the original run. Identical output text can recur across short tasks.
@@ -44,7 +46,7 @@ Intelligent UI, OpenUI Lang, A2UI and mdocui each passed 60/60 static attempts. 
 
 | Format and installed version        | System | Prompt and execution                                                                                                                                                                                                                                            |
 | ----------------------------------- | -----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Intelligent UI 0.1.0                |  1,059 | Unmodified [SDK default](../../prompts/generated-display.txt), standard allowlist, strict-first local normalization and React Display.                                                                                                                          |
+| Intelligent UI 0.1.0                |  1,059 | Unmodified [release SDK prompt](../everyday/first.txt), standard allowlist, strict-first local normalization and React Display.                                                                                                                                 |
 | OpenUI Lang 1.3.1                   |  3,380 | `createLibrary().prompt()` with static reference guidance and the two shared examples. Native permissive parser and React Renderer.                                                                                                                             |
 | A2UI React 0.17.1 / web_core 0.18.0 |  3,228 | Project-built static version 1.0 catalog with createSurface and updateComponents, both examples and explicit UAX #31 ID rules. MessageProcessor and A2uiSurface. No live answer needed the adapter's unique-ID remapping.                                       |
 | json-render 0.24.0                  |  8,212 | Upstream benchmark `catalog.prompt()` rules and examples. Omitted the extra user-side reminder to keep identical user messages. Guarded JSONL patch compiler, reference slot mapping, default `autoFixSpec`, provider and React renderer.                       |

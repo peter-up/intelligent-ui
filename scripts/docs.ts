@@ -11,7 +11,7 @@ import {
 import { base } from "../packages/react/src/protocol/catalog/schemas";
 import {
   playgroundExamples,
-  signature,
+  promptSignature as signature,
   describeFields,
 } from "../packages/react/src/protocol/catalog/reference";
 
@@ -72,7 +72,7 @@ const docs =
     "Generated from the [component definitions](../packages/react/src/protocol/catalog/index.ts). Run `npm run generate` to refresh the prompts, documentation and Playground.",
     "" +
       examples.length +
-      " public tags. A trailing `?` marks an optional prop. Events with a `void` argument take no value. Binding fields support the `bind` shorthand.",
+      " public tags. Props show recommended generation types. Runtime schemas can accept additional values. A trailing `?` marks an optional prop. Events with a `void` argument take no value. Binding fields support the `bind` shorthand.",
     "[Using DIL](dil.md) · [Adding components](development.md) · [Playground manifest](playground.json) · [Interactive prompt](../prompts/generated.txt) · [Display prompt](../prompts/generated-display.txt)",
     "## Shared props",
     inline(common.map(signature)),
@@ -88,6 +88,8 @@ const artifacts = {
   "prompts/generated-interactive-minimal.txt":
     buildPrompt(undefined, "interactive", undefined, { verbosity: "minimal" }) +
     "\n",
+  "prompts/generated-display-typed.txt":
+    buildDisplayPrompt(undefined, { displayTemplate: "typed" }) + "\n",
   "prompts/generated-display.txt": buildDisplayPrompt() + "\n",
 };
 const check = process.argv.includes("--check");

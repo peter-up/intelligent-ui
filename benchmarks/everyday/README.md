@@ -6,7 +6,7 @@
 
 ## What changed
 
-The baseline is the [mixed prompt immediately before this change](previous.txt), which already recommends Markdown for prose and static lists. [Markdown First](../../prompts/generated-display.txt) makes Markdown the default for text, headings, lists and simple tables. Only the introductory paragraph differs. Both prompt bodies retain the same 70 standard components, signatures, example, safety instructions and nesting guidance. This comparison is separate from [the earlier UI-only A control](../MIXED.md).
+The baseline is the [mixed prompt immediately before this change](previous.txt), which already recommends Markdown for prose and static lists. [Markdown First](first.txt) makes Markdown the default for text, headings, lists and simple tables. Only the introductory paragraph differs. Both prompt bodies retain the same 70 standard components, signatures, example, safety instructions and nesting guidance. This comparison is separate from [the earlier UI-only A control](../MIXED.md).
 
 ## Renderer replay
 

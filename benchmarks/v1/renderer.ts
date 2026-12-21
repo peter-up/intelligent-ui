@@ -35,7 +35,7 @@ function run() {
         "tsx",
         "benchmarks/" + task + ".ts",
         id,
-        ...(task === "openui/visual" ? ["--v1"] : []),
+        ...(task === "openui/visual" ? ["--v1", "--frozen-series"] : []),
       ],
       {
         env: { ...process.env, IUI_REPLAY_ROOT: root, OPENAI_API_KEY: "" },

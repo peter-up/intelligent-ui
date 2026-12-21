@@ -26,6 +26,31 @@ export function matchesSeries(
   );
 }
 
+// Only consider an invalid literal on a declared chart series. An exact
+// decimal round trip excludes leading zeroes, precision loss and JS syntax.
+export function seriesLiteral(raw: string, labels: unknown) {
+  if (!Array.isArray(labels) || labels.length < 2 || labels.length > 4500)
+    return;
+  // A digit group can also be a thousands separator, e.g. 1,234.
+  if (/\d,\d{3}(?!\d)/.test(raw)) return;
+  const tokens = raw.split(",");
+  if (tokens.length !== labels.length) return;
+  const values: number[] = [];
+  for (const part of tokens) {
+    const token = part.trim();
+    if (!/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(token)) return;
+    const value = Number(token);
+    if (
+      !Number.isFinite(value) ||
+      (Number.isInteger(value) && !Number.isSafeInteger(value)) ||
+      String(value) !== token
+    )
+      return;
+    values.push(value);
+  }
+  return values;
+}
+
 // Only consume a contiguous, complete group of otherwise orphaned data.
 // Do not extend an existing data series or move controls across fields.
 export function nestData(

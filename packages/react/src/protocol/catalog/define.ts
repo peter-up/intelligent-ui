@@ -44,6 +44,10 @@ export type ContractConfig<S extends z.ZodObject, E extends Events> = {
   displayDescription?: string;
   category?: string;
   props: S;
+  /** Recommended input shapes for generation only. Optionality always comes from props. */
+  promptTypes?: {
+    readonly [K in keyof z.input<S>]?: z.ZodType<unknown, z.input<S>[K]>;
+  };
   /** Optional fields to advertise in minimal prompts. Required fields always remain. */
   compactProps?: readonly string[];
   minimalProps?: readonly (keyof z.input<S> & string)[];
@@ -73,6 +77,7 @@ export interface ComponentEntry {
   displayDescription?: string;
   category: string;
   props: z.ZodObject;
+  promptTypes?: Readonly<Partial<Record<string, z.ZodType>>>;
   compactProps?: readonly string[];
   minimalProps?: readonly string[];
   events: Events;
@@ -131,6 +136,10 @@ export function defineComponent<S extends z.ZodObject, E extends Events = {}>(
       !events[event].safeParse(initial).success
     )
       throw Error("Invalid initial binding value for " + name);
+  }
+  for (const [key, schema] of Object.entries(spec.promptTypes ?? {})) {
+    if (!Object.hasOwn(spec.props.shape, key) || !(schema instanceof z.ZodType))
+      throw Error("Invalid prompt type for " + name + "." + key);
   }
   if (spec.prompt) {
     const { preferred, example, requires } = spec.prompt;

@@ -113,6 +113,10 @@ export function Tracking() {
 
 ## Benchmark
 
+**当前渲染器** · 默认保留 1,059 Token 的发布版提示词。用新渲染器[重放同一批回答](benchmarks/v1/prompt-types.md#renderer-replay)，复杂 UI 通过 179/184，日常展示通过 79/80。运行 `npm run benchmark:series` 可查看每次修复和渲染截图。
+
+**新版 SDK 提示词实验** · [单独重测 Intelligent UI 的 264 次请求](benchmarks/v1/prompt-types.md)。细化属性类型后，复杂 UI 从 178/184 降至 170/184，日常展示仍为 77/80，系统提示词从 1,059 增至 1,100 Token。运行 `npm run benchmark:types` 可离线对比两轮的原始回答和渲染截图。下面的五框架表格保留发布版成绩。
+
 **发布候选版实测** 使用 GPT-6 Luna 重新生成了 1,320 份英文回答，全部完成并返回用量。每题每框架独立生成 4 次。五份系统提示词、70 个组件、题库和采样参数与上轮一致。五个框架分别使用自己的协议与 React 渲染路径，共用修复后的 shadcn/ui 视图。渲染器只接收模型输出。所有回答均在 1,100 和 390 像素宽度下检查。
 
 ### 复杂 UI · 46 道题，920 次请求
@@ -151,7 +155,7 @@ Intelligent UI 首轮实测为 174/184 和 79/80。修复后重放首轮原文�
 
 ### SDK 默认提示词和原始回答重放
 
-Display 默认使用 [Markdown 与 UI 混排提示词](prompts/generated-display.txt)。调用 `promptFor({ mode: "display" })` 可直接使用 70 个标准组件。默认采用 **Markdown First，Components When Needed**，正文、标题、列表和简单表格优先用 Markdown，图表和交互按需使用组件。System Prompt 从 1,068 降至 1,059 Token。
+Display 默认使用 [Markdown 与 UI 混排提示词](prompts/generated-display.txt)。调用 `promptFor({ mode: "display" })` 可直接使用 70 个标准组件。默认采用 **Markdown First，Components When Needed**，正文、标题、列表和简单表格优先用 Markdown，图表和交互按需使用组件。默认 System Prompt 为 1,059 Token，可通过 `displayTemplate: "typed"` 选用 1,100 Token 的精确类型版本。
 
 独立评测使用 20 道新英文题，每题 4 次。新旧两版静态展示均通过 60/60，平均输出从 46.07 降至 44.93 Token。计入控件和图表后，使用同一批原文重放，[两项语法修复](docs/normalizer.md#display-tag-recovery)让 Markdown First 从 75/80 提升到 **79/80（98.75%）**，连续四次都通过的题目从 18/20 增至 19/20。旧版仍为 80/80。剩余的单选投票使用了三个独立的追问按钮，保留原语义。[日常展示报告](benchmarks/everyday/README.md) · [查看双端截图](http://127.0.0.1:4174/everyday.html)。执行 `npm run benchmark:legacy:everyday` 可以单独离线复现。
 

@@ -113,6 +113,10 @@ Use `UIProvider` to override one view or `@intelligent-ui/react/headless-react` 
 
 ## Benchmarks
 
+**Current renderer** · The 70-component Display prompt keeps the 1,059-token release wording. [Replaying the same responses](benchmarks/v1/prompt-types.md#renderer-replay) with chart recovery yielded 179/184 screen passes and 79/80 everyday passes. Run `npm run benchmark:series` to inspect the screenshots and repairs. The 1,100-token version is opt-in with `displayTemplate: "typed"`.
+
+**SDK prompt experiment** · [264 fresh Intelligent UI responses](benchmarks/v1/prompt-types.md) used more specific prop types. Screen results fell from 178/184 to 170/184, everyday results stayed at 77/80 and the system message grew from 1,059 to 1,100 tokens. Run `npm run benchmark:types` to compare both prompts and rendered answers offline. The five-framework tables below retain the release prompt.
+
 **Release candidate results** come from 1,320 fresh GPT-6 Luna responses. All calls completed and returned usage. Each framework received the same English questions, four attempts per task. We froze all five prompts, the updated renderer, 70 components and the original sampling plan. Each integration uses its own protocol and React rendering path with shared shadcn/ui views. Each renderer received only the output. We checked every answer at 1,100 and 390 px.
 
 ### Screen tasks · 46 Generative UI Bench briefs, 920 requests
@@ -151,7 +155,7 @@ The following historical studies are separate from the v1.0 results.
 
 ### SDK configuration and historical replays
 
-Display follows **Markdown First, Components When Needed**. It uses Markdown for text, headings, lists and simple tables. Charts, polls, checklists and forms can use components. Call `promptFor({ mode: "display" })` for the 70 standard tags. The model can answer in plain Markdown or insert a live JSX block between paragraphs. The current renderer accepts both composed and short forms. Set `displayTemplate: "preferred"` for the single-recommendation template from study C, or `displayTemplate: "compatibility"` for the lowercase catalog. Supplying legacy `displayActions` without a component list selects that compatibility path. Interactive mode is unchanged.
+Display follows **Markdown First, Components When Needed**. It uses Markdown for text, headings, lists and simple tables. Charts, polls, checklists and forms can use components. Call `promptFor({ mode: "display" })` for the 70 standard tags. The model can answer in plain Markdown or insert a live JSX block between paragraphs. The current renderer accepts both composed and short forms. Set `displayTemplate: "preferred"` for the single-recommendation template from study C, or `displayTemplate: "compatibility"` for the lowercase catalog. Supplying legacy `displayActions` without a component list selects that compatibility path. Interactive mode shares the type descriptions.
 
 ```ts
 import { standardNames } from "@intelligent-ui/react/protocol"
@@ -175,7 +179,7 @@ In [368 fresh English requests](benchmarks/SDK-SHORTHAND.md), 90.8% of Minimal a
 
 ### Earlier two-prompt study
 
-The [default prompt](prompts/generated-display.txt) uses **1,059 system tokens**. We compared it with the [previous mixed prompt](benchmarks/everyday/previous.txt) on 20 new English questions, four attempts each. Both passed 60/60 static requests. Markdown First averaged 44.93 output tokens on that subset, down from 46.07. On the same archived responses, two [Display syntax repairs](docs/normalizer.md#display-tag-recovery) raised Markdown First from 75/80 to **79/80 (98.75%)**, with 19/20 tasks passing on all four attempts. The previous prompt retained 80/80. One poll still used independent follow-up buttons. No new generations were used for this replay. [See results and limitations](benchmarks/everyday/README.md) · [Inspect both versions](http://127.0.0.1:4174/everyday.html). Run `npm run benchmark:legacy:everyday` for this separate offline replay.
+The [release prompt](benchmarks/everyday/first.txt) used **1,059 system tokens**. We compared it with the [previous mixed prompt](benchmarks/everyday/previous.txt) on 20 new English questions, four attempts each. Both passed 60/60 static requests. Markdown First averaged 44.93 output tokens on that subset, down from 46.07. On the same archived responses, two [Display syntax repairs](docs/normalizer.md#display-tag-recovery) raised Markdown First from 75/80 to **79/80 (98.75%)**, with 19/20 tasks passing on all four attempts. The previous prompt retained 80/80. One poll still used independent follow-up buttons. No new generations were used for this replay. [See results and limitations](benchmarks/everyday/README.md) · [Inspect both versions](http://127.0.0.1:4174/everyday.html). Run `npm run benchmark:legacy:everyday` for this separate offline replay.
 
 ### Earlier Markdown and UI comparison
 

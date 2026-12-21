@@ -5,6 +5,8 @@ export interface NormalizationRules {
   coerce?: Readonly<Record<string, "number" | "string">>;
   /** Recover safe decimal integer separators only in a numeric column. */
   numericColumn?: boolean;
+  /** Allow literal series data to be recovered against an explicit chart. */
+  seriesData?: boolean;
   bareEnums?: Readonly<Record<string, readonly string[]>>;
   enumAliases?: Readonly<
     Record<
@@ -36,6 +38,7 @@ export type RepairCode =
   | "coerce"
   | "bare-enum"
   | "numeric-separator"
+  | "array-brackets"
   | "enum-alias"
   | "schema-default"
   | "child-text"
@@ -101,6 +104,10 @@ export function checkRules(
       !["series", "options"].includes(kind)
     )
       throw Error("Invalid adjacent data rule");
+  }
+  if (rules.seriesData) {
+    field("category");
+    field("values");
   }
   if (rules.numericColumn) {
     field("data");
