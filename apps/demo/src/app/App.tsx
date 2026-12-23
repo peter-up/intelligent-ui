@@ -14,6 +14,7 @@ import {
   type Inspect,
 } from "./threads";
 import type { RenderMode } from "@intelligent-ui/react/protocol";
+import { displayExample } from "../examples/display";
 import summary from "../examples/summary.dil?raw";
 import starter from "../examples/bagels.dil?raw";
 export default function App() {
@@ -109,6 +110,7 @@ export default function App() {
     if (!q.trim() || working) return;
     const id = crypto.randomUUID();
     const turns = s ? [] : thread.turns;
+    const profile = preferredProfile(selectedMode);
     const t = {
       id: s || builtins.includes(thread) ? crypto.randomUUID() : thread.id,
       title: turns.length ? thread.title : q.slice(0, 26),
@@ -120,7 +122,7 @@ export default function App() {
           source: s,
           stream: true,
           mode: selectedMode,
-          profile: s ? undefined : preferredProfile(),
+          profile: s && profile === "standard" ? undefined : profile,
           verbosity: promptPreference(),
         },
       ],
@@ -152,7 +154,10 @@ export default function App() {
         question: "运行自定义界面",
         modelRequest: null,
       },
-      source: (mode === "display" ? summary : starter).trimEnd(),
+      source: (mode === "display"
+        ? (displayExample(preferredProfile(mode)) ?? summary)
+        : starter
+      ).trimEnd(),
     });
     open("");
   }
@@ -239,6 +244,7 @@ export default function App() {
       {(modal || studio) && (
         <Dialogs
           {...navigation}
+          onDisplay={() => setMode("display")}
           modal={modal}
           studio={studio}
           close={close}

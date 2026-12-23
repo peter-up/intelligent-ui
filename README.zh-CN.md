@@ -74,6 +74,16 @@ export function Message({ text, streaming = false }: {
 
 [接入指南](docs/integration.md)说明了如何使用 `promptFor`、`useUIStream`、组件白名单及事件。可直接参考[咖啡摊完整示例](apps/demo/examples/embed.tsx)。
 
+## 展示组件预设
+
+| 预设 | 组件数量 | System Token | 适用场景 |
+| --- | ---: | ---: | --- |
+| [Basic 基础](prompts/generated-display-basic.txt) | 8 | 158 | Markdown、确认卡片、进度和折叠详情 |
+| [Enhanced 增强](prompts/generated-display-enhanced.txt) | 16 | 273 | 基础能力加图片、柱状图、折线图、单选和多选 |
+| [Standard 标准](prompts/generated-display.txt) | 70 | 1,059 | 完整表单、仪表盘、复杂布局 |
+
+从 `@intelligent-ui/react/protocol` 导入 `displayPresets`，服务端调用 `promptFor(displayPresets.basic)`，前端使用 `<Display {...displayPresets.basic} source={text} />`。三档都复用 Display，Interactive 单独保留。上表按 `o200k_base` 统计系统提示词，下面的模型评测使用 Standard。[接入说明](docs/integration.md#display-presets)
+
 ## 组件简写
 
 70 个标准组件通过 `defineComponent` 声明子节点与属性规则，共同驱动提示词、校验、归一化和 React 渲染。可以在 Playground 对照[简写](https://peter-up.github.io/intelligent-ui/#/playground/shorthand)和[组合式](https://peter-up.github.io/intelligent-ui/#/playground/composed)。

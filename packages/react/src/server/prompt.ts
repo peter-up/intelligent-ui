@@ -58,7 +58,8 @@ export type DisplayActionDescriptions = Readonly<
 >;
 export interface PromptOptions {
   /** Standard Display defaults to Markdown and UI. Typed opts into precise prop shapes. */
-  displayTemplate?: "mixed" | "typed" | "preferred" | "compatibility";
+  displayTemplate?:
+    "concise" | "mixed" | "typed" | "preferred" | "compatibility";
   components?: readonly string[];
   verbosity?: PromptVerbosity;
 }
@@ -406,10 +407,56 @@ function mixedCatalog(allowed: readonly string[], typed: boolean) {
   return [...rules, ...lines].join("\n");
 }
 
+// Smaller Display catalogs describe only the enabled tags. Reuse the same
+// contracts for required fields, optional props and nested component roles.
+function conciseCatalog(allowed: readonly string[]) {
+  const tags = playgroundExamples().filter(
+    (e) => allowed.includes(e.name) && e.display && !e.displayAction,
+  );
+  if (!tags.length)
+    return "Answer in Markdown only. Do not generate components.";
+  const names = new Set(tags.map((t) => t.name));
+  const lines = tags.map(({ name, fields, minimalProps, children }) => {
+    const props = fields
+      .filter(
+        (f) =>
+          f.required ||
+          (minimalProps
+            ? minimalProps.includes(f.name)
+            : !commonProps.includes(f.name)),
+      )
+      .map(isStandard(name) ? briefSignature : signature);
+    const nested =
+      children.kind === "collection"
+        ? children.accept.filter((k) => names.has(k))
+        : [];
+    return (
+      name +
+      (props.length ? "(" + props.join(",") + ")" : "") +
+      (nested.length ? " > " + nested.join("|") : "")
+    );
+  });
+  return [
+    "Answer in the user's language. Use Markdown for prose, headings, lists and tables. Use only the listed static JSX tags, and only when useful. Quote strings and wrap other JSON literals in braces. No scripts, HTML or handlers. ? marks optional props. > marks nested children.",
+    ...lines,
+    ...(names.has("Series") ? ["Use one number per chart label."] : []),
+    ...(names.has("Card") && names.has("CardHeader")
+      ? ['Example: <Card><CardHeader title="Weekly update"/></Card>']
+      : []),
+  ].join("\n");
+}
+
 export function buildDisplayPrompt(
   actions?: DisplayActionDescriptions,
   options: PromptOptions = {},
 ) {
+  if (
+    options.displayTemplate === "concise" &&
+    options.components &&
+    (!actions || options.components.every(isStandard)) &&
+    options.verbosity !== "detailed"
+  )
+    return conciseCatalog(options.components);
   // Supplying a legacy action catalog opts into lowercase button syntax.
   const implicit =
     !options.components &&

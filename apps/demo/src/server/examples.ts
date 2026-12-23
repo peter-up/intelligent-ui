@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { setTimeout as delay } from "node:timers/promises";
 import { examples as metadata } from "../examples";
-import type { Program, RenderMode } from "@intelligent-ui/react/protocol";
+import { displayExample } from "../examples/display";
+import type {
+  Program,
+  RenderMode,
+  DisplayProfile,
+} from "@intelligent-ui/react/protocol";
 
 function fixture(name: string) {
   return readFileSync(
@@ -51,6 +56,7 @@ export function localAnswer(
   question: string,
   previous?: Record<string, unknown>,
   mode: RenderMode = "interactive",
+  profile?: DisplayProfile,
 ) {
   if (/^\s*(?:\{@body|%%js|<[a-zA-Z])/.test(question)) return question;
   if (mode === "display") {
@@ -58,6 +64,7 @@ export function localAnswer(
       (e) => e.mode === "display" && e.match.test(question),
     );
     return (
+      (example && displayExample(profile)) ??
       example?.source ??
       "当前为本地纯展示模式。试试「本周订单简报」，或在源码编辑器中输入 Markdown 和静态组件。"
     );

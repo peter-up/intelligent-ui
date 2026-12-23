@@ -77,6 +77,15 @@ export function Answer({
                 action.component === "FollowUpItem"
               )
                 suggest(String(action.value));
+              else if (
+                action.type === "click" &&
+                (turn.profile === "basic" || turn.profile === "enhanced") &&
+                action.component === "Button" &&
+                Array.isArray(action.value) &&
+                action.value[0] === "suggest" &&
+                typeof action.value[1] === "string"
+              )
+                suggest(action.value[1]);
               else if (action.type !== "change")
                 toast("本地演示 · " + (action.name || action.component));
             }}
@@ -136,7 +145,15 @@ export function Answer({
               <RotateCcw />
             </button>
           )}
-          {turn.mode === "display" && <small className="mode">纯展示</small>}
+          {turn.mode === "display" && (
+            <small className="mode">
+              {turn.profile === "basic"
+                ? "基础展示"
+                : turn.profile === "enhanced"
+                  ? "增强展示"
+                  : "纯展示"}
+            </small>
+          )}
           <button
             aria-label="查看源码"
             title="查看源码、Prompt、编译产物和状态"

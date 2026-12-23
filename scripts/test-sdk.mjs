@@ -67,11 +67,16 @@ write(
 );
 write(
   "server.mjs",
-  `import {createUIResponse,promptFor} from "@intelligent-ui/react/server"
+  `import {createUIResponse,promptFor,displayPresets} from "@intelligent-ui/react/server"
 import {writeFileSync} from "node:fs"
 import assert from "node:assert/strict"
 import {defineComponent,standardNames,catalog} from "@intelligent-ui/react/protocol"
 import {parseDisplay} from "@intelligent-ui/react/runtime"
+assert.equal(displayPresets.basic.components.length,8)
+assert.equal(displayPresets.enhanced.components.length,16)
+assert.equal(promptFor(displayPresets.standard),promptFor({mode:"display"}))
+assert.doesNotMatch(promptFor(displayPresets.basic),/BarChart|Table|FormControl/)
+assert.match(promptFor(displayPresets.enhanced),/BarChart/)
 assert.equal(catalog.get("Table").children.kind,"collection")
 assert.match(promptFor({mode:"display"}),/Default to Markdown/)
 assert.equal(promptFor({mode:"display"}),promptFor({mode:"display",components:standardNames}))

@@ -1,5 +1,8 @@
 import { preferredProfile, promptPreference, save } from "./storage";
-import type { RenderMode } from "@intelligent-ui/react/protocol";
+import {
+  displayPresets,
+  type RenderMode,
+} from "@intelligent-ui/react/protocol";
 import { Check, FileCode2, FlaskConical, SquarePen, X } from "lucide-react";
 import { useState } from "react";
 import { Permissions } from "../../../../packages/react/src/renderer/permissions";
@@ -13,6 +16,7 @@ import {
 } from "./threads";
 export function Dialogs({
   modal,
+  onDisplay,
   studio,
   submit,
   close,
@@ -24,6 +28,7 @@ export function Dialogs({
   sourceEditor,
 }: Navigation & {
   modal: Modal;
+  onDisplay: () => void;
   studio?: Inspect;
   submit: (q: string, s?: string, mode?: RenderMode) => void;
   close: () => void;
@@ -72,10 +77,22 @@ export function Dialogs({
                   className="render-mode"
                   aria-label="组件目录"
                   defaultValue={preferredProfile() ?? ""}
-                  onChange={(e) => save("catalog-profile", e.target.value)}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    save("catalog-profile", value);
+                    if (value === "basic" || value === "enhanced") onDisplay();
+                  }}
                 >
                   <option value="">兼容现有应用</option>
-                  <option value="standard">标准组件 · 70</option>
+                  <option value="basic">
+                    基础展示 · {displayPresets.basic.components.length}
+                  </option>
+                  <option value="enhanced">
+                    增强展示 · {displayPresets.enhanced.components.length}
+                  </option>
+                  <option value="standard">
+                    标准组件 · {displayPresets.standard.components.length}
+                  </option>
                 </select>
               </label>
               <label className="bar">

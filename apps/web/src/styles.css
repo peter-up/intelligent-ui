@@ -494,6 +494,7 @@ select {
   border-color: #323448;
   color: #c3c9e3;
 }
+.editor .catalogPicker,
 .editor .replaySpeed {
   color-scheme: dark;
   font-size: 12px;

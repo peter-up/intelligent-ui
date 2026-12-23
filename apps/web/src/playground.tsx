@@ -19,7 +19,8 @@ import {
 } from "@intelligent-ui/react";
 import {
   standardContracts,
-  standardNames,
+  displayPresets,
+  type DisplayProfile,
 } from "@intelligent-ui/react/protocol";
 import { portfolio } from "./portfolio";
 import { Tabs, CopyButton } from "./shared";
@@ -27,7 +28,14 @@ import { samples } from "./samples";
 
 import { opened, presets } from "./examples";
 export type EditorInput = { source: string; interactive: boolean };
-function get(name: string) {
+function get(name: string, profile: DisplayProfile) {
+  // The standard Button and Buttons examples also contain a signup form.
+  if (profile !== "standard" && (name === "Button" || name === "Buttons"))
+    return {
+      name,
+      source:
+        '<Buttons>\n  <Button label="Continue" action={["continue"]}/>\n</Buttons>',
+    };
   return presets[name] ?? { name, source: samples[name] ?? portfolio };
 }
 function Interactive({
@@ -73,15 +81,23 @@ export default function Playground({
     (Object.hasOwn(presets, initial) || Object.hasOwn(samples, initial))
       ? initial
       : "portfolio";
+  const [profile, setProfile] = useState<DisplayProfile>(
+    key === "basic" || key === "enhanced" ? key : "standard",
+  );
+  const drafts = useRef<
+    Partial<Record<DisplayProfile, { id: string; source: string }>>
+  >({});
   const [id, setId] = useState(answer ? "answer" : key);
-  const [draft, edit] = useState(answer?.source ?? get(key).source),
+  const [draft, edit] = useState(answer?.source ?? get(key, profile).source),
     [view, setView] = useState("Desktop"),
     [theme, style] = useState("Default");
   const [elapsed, seek] = useState<number | null>(null),
     [speed, setSpeed] = useState(1),
     [revision, setRevision] = useState(0);
   const [mode, switchMode] = useState(
-    (answer?.interactive ?? get(key).interactive) ? "Interactive" : "Display",
+    (answer?.interactive ?? get(key, profile).interactive)
+      ? "Interactive"
+      : "Display",
   );
   const [message, report] = useState(""),
     [repairs, setRepairs] = useState<readonly Repair[]>([]),
@@ -102,10 +118,29 @@ export default function Playground({
     setRepairs([]);
     setRevision((n) => n + 1);
   }
+  function changeProfile(next: DisplayProfile) {
+    clear();
+    drafts.current[profile] = { id, source: draft };
+    const saved = drafts.current[next];
+    const selected = saved?.id ?? (next === "standard" ? "portfolio" : next);
+    const source = saved?.source ?? get(selected, next).source;
+    setProfile(next);
+    setId(selected);
+    edit(source);
+    commit(source);
+    switchMode("Display");
+    toggle(false);
+  }
   function pick(value: string) {
     clear();
     setId(value);
-    const entry = value === "answer" && answer ? answer : get(value);
+    const next =
+      mode === "Interactive" && value !== profile ? "standard" : profile;
+    if (next !== profile) {
+      drafts.current[profile] = { id, source: draft };
+      setProfile(next);
+    }
+    const entry = value === "answer" && answer ? answer : get(value, next);
     edit(entry.source);
     commit(entry.source);
     switchMode(entry.interactive ? "Interactive" : "Display");
@@ -132,6 +167,8 @@ export default function Playground({
   }, [running, displayed]);
   const interactive = mode === "Interactive";
   const custom = theme === "Custom";
+  const limited = !interactive && profile !== "standard";
+  const tags = displayPresets[limited ? profile : "standard"].components;
   return (
     <div className="wrap playground">
       <h1 className="srOnly">Playground</h1>
@@ -140,16 +177,25 @@ export default function Playground({
           <label>
             <span>Example</span>
             <select value={id} onChange={(e) => pick(e.target.value)}>
-              {answer && <option value="answer">Chat response</option>}
+              {!limited && answer && (
+                <option value="answer">Chat response</option>
+              )}
               <optgroup label="Featured">
-                {Object.entries(presets).map(([k, c]) => (
-                  <option key={k} value={k}>
-                    {c.name}
-                  </option>
-                ))}
+                {Object.entries(presets)
+                  .filter(([key]) =>
+                    limited
+                      ? key === profile
+                      : key === profile ||
+                        (key !== "basic" && key !== "enhanced"),
+                  )
+                  .map(([k, c]) => (
+                    <option key={k} value={k}>
+                      {c.name}
+                    </option>
+                  ))}
               </optgroup>
-              <optgroup label="70 standard components">
-                {[...standardNames].sort().map((n) => (
+              <optgroup label={tags.length + " standard components"}>
+                {[...tags].sort().map((n) => (
                   <option key={n} value={n}>
                     {n}
                   </option>
@@ -197,7 +243,27 @@ export default function Playground({
         <div className="panes">
           <div className="editor">
             <div className="bar">
-              <CodeXml /> {interactive ? "Interactive DIL" : "Display source"}
+              <CodeXml />
+              {interactive ? (
+                "Interactive DIL"
+              ) : (
+                <select
+                  className="catalogPicker"
+                  aria-label="Display catalog"
+                  title="Display catalog"
+                  value={profile}
+                  onChange={(e) =>
+                    changeProfile(e.target.value as DisplayProfile)
+                  }
+                >
+                  {(["basic", "enhanced", "standard"] as const).map((k) => (
+                    <option key={k} value={k}>
+                      {k[0].toUpperCase() + k.slice(1)} ·{" "}
+                      {displayPresets[k].components.length}
+                    </option>
+                  ))}
+                </select>
+              )}
               <div className="spacer" />
               {!interactive && (
                 <select
@@ -369,7 +435,7 @@ export default function Playground({
                     ) : (
                       <Display
                         key={revision}
-                        components={opened}
+                        components={limited ? tags : opened}
                         strict={strict}
                         source={displayed}
                         streaming={running}

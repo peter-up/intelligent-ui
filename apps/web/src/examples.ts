@@ -5,6 +5,44 @@ export const presets: Record<
   string,
   { name: string; source: string; interactive?: boolean }
 > = {
+  basic: {
+    name: "Project update",
+    source: `## Launch checklist
+
+The preview is ready for review.
+
+<Card gap="m">
+  <CardHeader title="Website launch" subtitle="3 of 4 milestones complete"/>
+  <Progress label="Project progress" value={75}/>
+  <Accordion>
+    <AccordionItem value="next" trigger="What's left?">
+      <TextContent text="Review the mobile layout before publishing."/>
+    </AccordionItem>
+  </Accordion>
+  <Buttons>
+    <Button label="Approve" action={["approve"]}/>
+    <Button label="Request changes" variant="secondary" action={["revise"]}/>
+  </Buttons>
+</Card>`,
+  },
+  enhanced: {
+    name: "Sales and feedback",
+    source: `## Weekly sales
+
+We sold **157 cups** in three days.
+
+<Card>
+  <CardHeader title="Daily volume" subtitle="Cups sold"/>
+  <BarChart labels={["Mon","Tue","Wed"]}>
+    <Series category="Cups" values={[40,55,62]}/>
+  </BarChart>
+  <TextContent text="Which drink should we feature next?"/>
+  <RadioGroup name="drink">
+    <RadioItem label="Oolong" value="oolong" description="Roasted tea"/>
+    <RadioItem label="Jasmine" value="jasmine" description="Floral tea"/>
+  </RadioGroup>
+</Card>`,
+  },
   portfolio: {
     name: "Portfolio chart",
     source:

@@ -219,7 +219,62 @@ try {
     if (["Image", "ImageBlock", "ImageGallery"].includes(tag))
       await page.locator(".stage img").first().waitFor();
   }
+  const catalog = page.getByLabel("Display catalog");
+  const originalDraft = await editor.inputValue();
+  for (const [profile, n] of [
+    ["basic", 8],
+    ["enhanced", 16],
+  ]) {
+    await catalog.selectOption(profile);
+    const list = await options
+      .locator("optgroup")
+      .last()
+      .locator("option")
+      .allTextContents();
+    assert.equal(list.length, n);
+    if (profile === "basic") {
+      await btn("Approve").click();
+      await page.getByText(/click · Button · Approve/).waitFor();
+      await btn("What's left?").click();
+      await shot("basic");
+      await editor.fill('<BarChart labels={["A"]} values={[2]}/>');
+      await stage.locator('[role="alert"]').first().waitFor();
+      await btn("Reset").click();
+      await btn("Approve").waitFor();
+    } else {
+      await stage.locator(".iui-chart svg.recharts-surface").first().waitFor();
+      const choice = stage.getByRole("radio").first();
+      await choice.click();
+      assert.equal(await choice.getAttribute("aria-checked"), "true");
+      await shot("enhanced");
+    }
+    for (const tag of list) {
+      await options.selectOption(tag);
+      await page.waitForFunction(
+        () => !document.querySelector(".stage .iui-loading"),
+      );
+      assert.equal(
+        await stage.locator('[role="alert"],.iui-issue').count(),
+        0,
+        profile + " " + tag,
+      );
+    }
+  }
+  await btn("Interactive").click();
+  assert.equal(
+    await options.locator("optgroup").last().locator("option").count(),
+    70,
+  );
+  await btn("Display").click();
+  assert.equal(await catalog.inputValue(), "enhanced");
+  await catalog.selectOption("standard");
+  assert.equal(await editor.inputValue(), originalDraft);
+  assert.equal(
+    await options.locator("optgroup").last().locator("option").count(),
+    70,
+  );
   await options.selectOption("counter");
+  assert.equal(await catalog.count(), 0);
   assert.equal(await speed.count(), 0);
   await btn("Add one").click();
   await text("2");
@@ -280,9 +335,25 @@ try {
       if (width === 390 && section) await shot("mobile-" + section);
     }
   }
+  for (const profile of ["basic", "enhanced"]) {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto(url + "#/playground/" + profile);
+    await page.waitForFunction(
+      (name) =>
+        document.querySelector('[aria-label="Display catalog"]')?.value ===
+        name,
+      profile,
+    );
+    assert.ok(await fits());
+    assert.ok(
+      await page
+        .locator(".editor .bar")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+  }
   assert.deepEqual(errors, []);
   console.log(
-    "PASS static subpath · assets · Playground · chat state and follow-ups · 70 components · custom adapter · worker · 5 viewports",
+    "PASS static subpath · assets · Playground · chat state and follow-ups · 8/16/70 catalogs · custom adapter · worker · 5 viewports",
   );
 } catch (e) {
   console.error(

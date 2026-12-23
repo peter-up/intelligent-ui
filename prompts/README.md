@@ -8,6 +8,8 @@ Run from the repository root. These commands print only the system message.
 
 ```sh
 npm run --silent prompt
+npm run --silent prompt -- --basic
+npm run --silent prompt -- --enhanced
 npm run --silent prompt -- --display --components=card,stat,button --minimal
 npm run --silent prompt -- --display --components=card,stat,button --detailed
 npm run --silent prompt -- --components=text,slider --compact
@@ -18,6 +20,10 @@ Display uses **Markdown + UI** by default. Call `promptFor({ mode: "display" })`
 The [standard introduction](standard-display.md) and generated catalog produce the [default prompt](generated-display.txt). Use `npm run --silent prompt -- --display` to inspect it in a default environment. The historical [A/B/C study](../benchmarks/ABC.md) retains its original prompts. With the standard catalog, omitted verbosity and explicit `minimal` use the new introduction. Compact and detailed still expose the per-component syntax preferences. Passing an explicit empty allowlist requests Markdown only. Registering a custom Display component can add instructions to the unfiltered default. Supply a component list to pin the catalog.
 
 The [five-prompt study](../benchmarks/README.md) gives the first three benchmark-specific templates distinct names. Its Minimal treatment differs from the SDK's minimal setting.
+
+## Smaller Display catalogs
+
+Use [Basic](generated-display-basic.txt) for 8 tags (158 tokens) or [Enhanced](generated-display-enhanced.txt) for 16 tags (273 tokens). Both use a short catalog derived from component fields and declared child groups. The [preset guide](../docs/integration.md#display-presets) shows how to share the exact allowlist with the renderer. The 70-tag Standard prompt is unchanged.
 
 ## Contracts and token budget
 

@@ -1,16 +1,12 @@
 import { localOnly, apiHeaders, apiError } from "./middleware";
-import { buildPrompt } from "@intelligent-ui/react/server";
+import { profileSchema, withProfile } from "./profile";
+import { promptFor } from "@intelligent-ui/react/server";
 import express from "express";
 import { z } from "zod";
 import { imageQuery, lookupImage } from "./images";
 import { conversation } from "./conversation";
 import type { ModelConfig } from "@intelligent-ui/react/server";
-import {
-  standardNames,
-  isStandard,
-  promptLevels,
-  type State,
-} from "@intelligent-ui/react/protocol";
+import { promptLevels, type State } from "@intelligent-ui/react/protocol";
 
 const viewUpdate = z.object({
   updates: z.array(
@@ -31,27 +27,17 @@ export function createApp(config: ModelConfig) {
       .safeParse(req.query.verbosity);
     if (!level.success)
       return res.status(400).json({ error: "无效的 Prompt 详略级别" });
+    const profile = profileSchema.optional().safeParse(req.query.profile);
+    if (!profile.success)
+      return res.status(400).json({ error: "无效的组件目录" });
+    const mode =
+      config.mode ?? (req.query.mode === "display" ? "display" : "interactive");
     res.set("Cache-Control", "no-store").json({
-      system: buildPrompt(
-        config.stateInjection,
-        config.mode ??
-          (req.query.mode === "display" ? "display" : "interactive"),
-        config.displayActions,
-        {
-          ...config,
-          displayTemplate:
-            config.displayTemplate ??
-            (req.query.profile !== "standard" && !config.components
-              ? "compatibility"
-              : undefined),
-          components:
-            req.query.profile === "standard"
-              ? (config.components?.filter((n) => isStandard(n)) ??
-                standardNames)
-              : config.components,
-          verbosity: level.data ?? config.verbosity,
-        },
-      ),
+      system: promptFor({
+        ...withProfile(config, profile.data, mode),
+        mode,
+        verbosity: level.data ?? config.verbosity,
+      }),
     });
   });
   app.get("/api/config", (_, res) =>

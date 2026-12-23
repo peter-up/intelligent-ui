@@ -1,6 +1,7 @@
 import type {
   PromptVerbosity,
   RenderMode,
+  DisplayProfile,
   Program,
   State,
   ModelRequest,
@@ -8,7 +9,7 @@ import type {
 import { examples } from "../examples";
 import { load, copy } from "./storage";
 export type Turn = {
-  profile?: "standard";
+  profile?: DisplayProfile;
   verbosity?: PromptVerbosity;
   mode?: RenderMode;
   id: string;

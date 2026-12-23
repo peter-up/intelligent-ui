@@ -1,3 +1,4 @@
+import { displayPresets } from "@intelligent-ui/react/protocol";
 import { promptFor } from "../packages/react/src/server/prompt";
 import assert from "node:assert/strict";
 import { once } from "node:events";
@@ -25,9 +26,11 @@ const upstream = createServer(async (req, res) => {
   requests.push(JSON.parse(body));
   const content = requests
     .at(-1)!
-    .messages[0].content.startsWith("# Display mode")
-    ? '<card><text>本周 128 单</text><button action="suggest" value="按天看">查看趋势</button></card>'
-    : "{@body const [n,setN]=DIL.useState(3)}<button onClick={()=>setN(n+1)}>计数 {n}</button>";
+    .messages[0].content.startsWith("Answer in the user")
+    ? '<Card><CardHeader title="周报"/><Button label="确认周报" action={["suggest","继续"]}/></Card>'
+    : requests.at(-1)!.messages[0].content.startsWith("# Display mode")
+      ? '<card><text>本周 128 单</text><button action="suggest" value="按天看">查看趋势</button></card>'
+      : "{@body const [n,setN]=DIL.useState(3)}<button onClick={()=>setN(n+1)}>计数 {n}</button>";
   res.writeHead(200, { "Content-Type": "text/event-stream" });
   res.end(
     "data: " +
@@ -200,6 +203,34 @@ try {
   assert.equal(standard.system, promptFor({ mode: "display" }));
   assert.match(standard.system, /Default to Markdown/);
   assert.equal((await fetch(base + "/api/prompt?verbosity=bad")).status, 400);
+  for (const profile of ["basic", "enhanced"] as const) {
+    const preset = displayPresets[profile];
+    const preview = await (
+      await fetch(base + "/api/prompt?mode=display&profile=" + profile)
+    ).json();
+    assert.equal(preview.system, promptFor(preset));
+    await button("Intelligent UI").click();
+    await page.getByLabel("组件目录").selectOption(profile);
+    await button("关闭").click();
+    assert.equal(await page.getByLabel("回答模式").inputValue(), "display");
+    await send("展示周报 " + profile);
+    assert.equal(outbound.at(-1)?.profile, profile);
+    assert.equal(requests.at(-1)?.messages[0].content, preview.system);
+    await button("确认周报").last().click();
+    assert.equal(
+      await page.getByLabel("消息", { exact: true }).inputValue(),
+      "继续",
+    );
+  }
+  await page.reload();
+  await inspectTurn("展示周报 basic");
+  assert.equal(await prompt.inputValue(), promptFor(displayPresets.basic));
+  await button("关闭").click();
+  await page.getByLabel("回答模式").selectOption("interactive");
+  await send("恢复完整交互");
+  assert.equal(outbound.at(-1)?.profile, undefined);
+  assert.equal(requests.at(-1)?.messages[0].content, minimal);
+  console.log("✓ Basic and Enhanced share the request and preview catalog");
   console.log("✓ 手机切换 minimal，实际请求与刷新后的历史提示均正确");
   console.log(
     "✓ Prompt 与上游请求逐条一致，历史、快照、刷新、移动端及本地模板均已核验",

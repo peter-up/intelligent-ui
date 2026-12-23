@@ -84,7 +84,7 @@ export type Asset = { src: string; title: string; credit?: string };
 export type HistoryEntry = { role: "user" | "assistant"; content: string };
 export type Snapshot = { message_id: string; root: State };
 export type ConversationRequest = {
-  profile?: "standard";
+  profile?: import("./catalog/presets").DisplayProfile;
   verbosity?: PromptVerbosity;
   mode?: RenderMode;
   question: string;

@@ -72,6 +72,12 @@ Pass the accumulated response to `text` as it streams. A model can mix Markdown 
 
 The [integration guide](docs/integration.md) covers the Node API, `promptFor`, `useUIStream`, event handling and component allowlists. The [coffee planner](apps/demo/examples/embed.tsx) shows a complete interactive integration.
 
+## Display presets
+
+Use a smaller catalog when plain Markdown can handle most of the response. The [Basic prompt](prompts/generated-display-basic.txt) exposes 8 tags for cards, actions, progress and expandable details. [Enhanced](prompts/generated-display-enhanced.txt) adds 8 tags for images, charts, radio choices and checklists. [Standard](prompts/generated-display.txt) keeps all 70. The three system messages use 158, 273 and 1,059 tokens respectively with `o200k_base`.
+
+Use `promptFor(displayPresets.basic)` on the server and `<Display {...displayPresets.basic} source={text} />` in React. Import `displayPresets` from `@intelligent-ui/react/protocol`. See [examples and catalog selection](docs/integration.md#display-presets). The benchmark tables below use Standard.
+
 ## Shorter component output
 
 The 70 standard components support a shared child contract. A model can use nested components or a short form that expands into the same typed tree. The same rules drive prompts, validation, normalization and React views. Try the [short form](https://peter-up.github.io/intelligent-ui/#/playground/shorthand) and [composed form](https://peter-up.github.io/intelligent-ui/#/playground/composed) in the Playground.

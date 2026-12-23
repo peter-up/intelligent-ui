@@ -1,8 +1,16 @@
-import { promptLevels } from "@intelligent-ui/react/protocol";
-export const preferredProfile = () =>
-  load<string>("catalog-profile", "") === "standard"
-    ? ("standard" as const)
-    : undefined;
+import {
+  promptLevels,
+  type RenderMode,
+  type DisplayProfile,
+} from "@intelligent-ui/react/protocol";
+export function preferredProfile(
+  mode?: RenderMode,
+): DisplayProfile | undefined {
+  const profile = load<string>("catalog-profile", "");
+  if (profile === "standard") return profile;
+  if (mode !== "interactive" && (profile === "basic" || profile === "enhanced"))
+    return profile;
+}
 export function promptPreference() {
   const saved = load<unknown>("prompt-verbosity", "");
   return promptLevels.find((level) => level === saved);

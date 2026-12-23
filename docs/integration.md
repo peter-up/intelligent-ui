@@ -102,6 +102,46 @@ export function StreamedReport({ id, openOrder }: { id: string, openOrder: (id: 
 
 The demo accepts `mode` on `POST /api/conversation`. Choose `display` or `interactive` per turn. An explicit display session ignores executable metadata. The default for ordinary requests is `interactive`, preserving existing clients.
 
+## Display presets
+
+The three presets use the same Display parser and shadcn/ui adapter. Choose one per response and share it between prompt generation, the streaming transport and the view. Markdown handles prose, headings, lists and simple tables in every preset.
+
+| Preset | Included tags | Default system tokens |
+| --- | --- | ---: |
+| [Basic](../prompts/generated-display-basic.txt) | Card, CardHeader, TextContent, Button, Buttons, Progress, Accordion, AccordionItem | 158 |
+| [Enhanced](../prompts/generated-display-enhanced.txt) | Basic plus Image, BarChart, LineChart, Series, RadioGroup, RadioItem, CheckBoxGroup and CheckBoxItem | 273 |
+| [Standard](../prompts/generated-display.txt) | All 70 standard tags | 1,059 |
+
+The totals use `o200k_base` on the generated system text. They exclude user input, history and tool specifications. The presets reduce the component vocabulary and enforce an allowlist. They share the same SDK bundle. Interactive remains a separate execution mode.
+
+```ts
+// Node
+import { displayPresets, promptFor, createUIResponse } from "@intelligent-ui/react/server"
+
+const preset = displayPresets.basic
+const system = promptFor(preset)
+// After you pass system to your model, stream its text chunks.
+const response = createUIResponse(chunks, preset)
+```
+
+```tsx
+// React
+import { Display, displayPresets, ShadcnProvider } from "@intelligent-ui/react/display"
+import "@intelligent-ui/react/styles.css"
+
+export function Answer({ text, streaming }: { text: string, streaming: boolean }) {
+  return (
+    <ShadcnProvider onAction={event => console.log(event.name, event.value)}>
+      <Display {...displayPresets.basic} source={text} streaming={streaming} />
+    </ShadcnProvider>
+  )
+}
+```
+
+Set `components` to a new array when adding a registered custom Display component, for example `{ ...preset, components: [...preset.components, "Shipment"] }`. Use that same configuration on both sides. Keep child tags such as Series alongside their parent charts. Handle button actions in the host. The presets never execute model-provided code.
+
+The two small presets use a concise prompt generated from `defineComponent` fields and child rules. Detailed verbosity requests the longer component descriptions. `displayPresets.standard` pins the standard catalog, while the existing `promptFor({ mode: "display" })` can also include locally registered Display extensions.
+
 ## Choosing components and validating actions
 
 Use `defineComponent` from `@intelligent-ui/react/protocol` for a shared definition. The React entry also accepts a `render` view. Only public components with `display: true` can appear in display content. Set `displayDescription` when the interactive description mentions clicks or callbacks. The optional `components` list narrows the public catalog for either mode. An empty list allows Markdown alone. Each response owns its list. The session intersects the host list with the server list and enforces it while parsing or validating a worker frame, including frames produced by events.

@@ -18,7 +18,8 @@ export function PromptPanel({
     if (request) return;
     const controller = new AbortController();
     const params = new URLSearchParams({ mode });
-    if (preferredProfile()) params.set("profile", "standard");
+    const profile = preferredProfile(mode);
+    if (profile) params.set("profile", profile);
     const verbosity = promptPreference();
     if (verbosity) params.set("verbosity", verbosity);
     fetch("/api/prompt?" + params, {

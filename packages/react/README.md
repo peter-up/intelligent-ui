@@ -23,6 +23,12 @@ export function Message({ source }: { source: string }) {
 
 The stylesheet is prebuilt. No Tailwind plugin is required. Built-in controls default to English. Use `ShadcnProvider locale="zh"` to opt into localized Chinese labels. Content is supplied by the host or model.
 
+## Smaller Display catalogs
+
+Import `displayPresets` from `@intelligent-ui/react/protocol`. Choose `basic` (8 tags), `enhanced` (16 tags) or `standard` (70 tags). Basic covers cards, text, buttons, progress and expandable details. Enhanced adds images, bar and line charts, single choices and checklists. Use Markdown for simple tables. The existing Display default and Interactive runtime are unchanged.
+
+Call `promptFor(displayPresets.basic)` on the server. Pass the same preset to `createUIResponse(chunks, displayPresets.basic)` or use `<Display {...displayPresets.basic} source={text} />` to render the accumulated text in React. The host controls any button actions through `ShadcnProvider`.
+
 ## Standard display prompts
 
 Display defaults to **Markdown First, Components When Needed**. It favors Markdown for text, lists and simple tables. Call `promptFor({ mode: "display" })` for the 70 standard tags. The model can answer in plain Markdown or insert a live JSX block between paragraphs. The current renderer accepts both composed and short forms. Set `displayTemplate: "preferred"` for the single-recommendation template from study C, or `displayTemplate: "compatibility"` for the lowercase catalog. Supplying legacy `displayActions` without a component list selects that compatibility path. Interactive mode is unchanged.

@@ -26,3 +26,8 @@ export {
 } from "./state-injection";
 
 export { defineAction, type ActionContract } from "../protocol/actions";
+
+export {
+  displayPresets,
+  type DisplayProfile,
+} from "../protocol/catalog/presets";

@@ -37,3 +37,8 @@ export {
   standardSlots,
   type StandardName,
 } from "./catalog/standard";
+
+export {
+  displayPresets,
+  type DisplayProfile,
+} from "../protocol/catalog/presets";

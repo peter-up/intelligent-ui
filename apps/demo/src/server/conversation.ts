@@ -2,8 +2,6 @@ import type { RequestHandler } from "express";
 import { z } from "zod";
 import {
   latestSnapshot,
-  isStandard,
-  standardNames,
   promptLevels,
   type State,
   type ConversationRequest,
@@ -19,6 +17,7 @@ import {
   localAnswer,
   capturedStream,
 } from "./examples";
+import { profileSchema, withProfile } from "./profile";
 import { compileStream, streamHeaders } from "@intelligent-ui/react/server";
 
 const messageId = z.string().trim().min(1);
@@ -33,7 +32,7 @@ const candidate = z.union([
 ]);
 
 const request = z.object({
-  profile: z.literal("standard").optional(),
+  profile: profileSchema.optional(),
   verbosity: z.enum(promptLevels).optional(),
   mode: z.enum(["display", "interactive"]).optional(),
   question: z.string().default(""),
@@ -80,7 +79,7 @@ function responseSource(
   if (local !== undefined || !config.key) {
     return compileStream(
       replay(
-        local ?? localAnswer(question, snapshots[0]?.root, mode),
+        local ?? localAnswer(question, snapshots[0]?.root, mode, input.profile),
         !!stream,
       ),
       options,
@@ -120,16 +119,11 @@ export function conversation(
     res.on("close", () => abort.abort());
     res.writeHead(200, streamHeaders);
 
-    const policy =
-      input.profile === "standard" && !input.example
-        ? {
-            ...config,
-            components:
-              config.components?.filter((n) => isStandard(n)) ?? standardNames,
-          }
-        : config.components || config.displayTemplate
-          ? config
-          : { ...config, displayTemplate: "compatibility" as const };
+    const policy = withProfile(
+      config,
+      input.example ? undefined : input.profile,
+      input.mode,
+    );
     for await (const block of responseSource(input, policy, abort.signal)) {
       if (abort.signal.aborted) return;
       res.write(block);

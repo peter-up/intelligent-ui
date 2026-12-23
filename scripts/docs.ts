@@ -8,6 +8,7 @@ import {
   describeChildren,
   describeShorthand,
 } from "../packages/react/src/protocol/catalog/children";
+import { displayPresets } from "../packages/react/src/protocol/catalog/presets";
 import { base } from "../packages/react/src/protocol/catalog/schemas";
 import {
   playgroundExamples,
@@ -90,6 +91,10 @@ const artifacts = {
     "\n",
   "prompts/generated-display-typed.txt":
     buildDisplayPrompt(undefined, { displayTemplate: "typed" }) + "\n",
+  "prompts/generated-display-basic.txt":
+    buildDisplayPrompt(undefined, displayPresets.basic) + "\n",
+  "prompts/generated-display-enhanced.txt":
+    buildDisplayPrompt(undefined, displayPresets.enhanced) + "\n",
   "prompts/generated-display.txt": buildDisplayPrompt() + "\n",
 };
 const check = process.argv.includes("--check");

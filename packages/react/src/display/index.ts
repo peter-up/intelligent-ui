@@ -20,3 +20,8 @@ export {
 export { ShadcnProvider, type UIAction } from "../adapters/shadcn";
 
 export type { Repair, NormalizationRules } from "../normalizer";
+
+export {
+  displayPresets,
+  type DisplayProfile,
+} from "../protocol/catalog/presets";

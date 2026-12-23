@@ -9,7 +9,7 @@
 | `npm run dev` | 启动 Express 和 Vite 开发服务 |
 | `npm run prompt` | 打印交互系统消息。追加 `-- --display` 查看纯展示版本 |
 | `npm run generate` 或 `npm run docs` | 生成系统消息、组件参考和 Playground 清单 |
-| `npm run docs:check` | 检查七个生成文件和本地文档链接 |
+| `npm run docs:check` | 检查九个生成文件和本地文档链接 |
 | `npm run format` | 使用 Prettier 格式化代码，不改写 DIL 和抓包样本 |
 | `npm run typecheck` · `npm test` | 类型检查与 Node 测试 |
 | `npm run check` | 依次执行格式检查、文档检查、自动化测试和生产构建 |
@@ -33,6 +33,12 @@
 | `npm run landscape` | 重新生成星轨场景的本地纹理 |
 
 生产版使用 `npm run build` 和 `npm start`。仅提供 dist 目录无法处理流式请求。服务端还需要源码、Prompt、DIL 示例和 fixtures。修改服务器、配置或 Prompt 后请重启进程。
+
+## 切换展示组件
+
+本地聊天中，点击顶部 Intelligent UI，在「组件目录」里选择「基础展示 · 8」或「增强展示 · 16」。选择后自动切到纯展示，切回交互模式不会限制交互组件。已保存的请求保留原 Prompt。离线可试「本周订单简报」。用 `npm run --silent prompt -- --basic` 或 `--enhanced` 检查系统消息。
+
+在静态 Playground 的 Display 编辑器左上角切换目录。每档独立保留当前草稿，切换目录会停止回放。可直接打开本地 [Basic](http://127.0.0.1:4173/#/playground/basic) 或 [Enhanced](http://127.0.0.1:4173/#/playground/enhanced)。
 
 ## 添加一个对话示例
 
