@@ -6,6 +6,8 @@ This independent project run compares five complete React integrations. Results 
 
 The [latest default prompt run](default.md) tested Intelligent UI alone on 264 fresh responses. It passed 177/184 screen attempts and 80/80 everyday attempts. The [typed prompt experiment](prompt-types.md) and the five-framework release results below retain their original samples.
 
+**[mdocUI 0.13.0 replay](mdocui.md)** · The same saved replies passed 184/184 screen browser checks. With `voidTags` and a targeted task review, 182/184 screens and 80/80 everyday answers passed. Run `npm run benchmark:mdocui` to compare all three configurations. The frozen tables below use 0.9.2.
+
 ## Frozen release run
 
 Run `2026-12-21T02-15-25-658Z` contains **1,320 fresh English responses** from GPT-6 Luna. Every request completed with a stop finish reason, response timing and usage. The archive accounts for 5,464,156 input tokens (5,446,491 cached) and 1,310,306 output tokens. All requests were newly submitted. The system prompts, task text, parameters, dependency versions and request order exactly match the original run. Identical output text can recur across short tasks.
@@ -82,7 +84,7 @@ The two tables count attempts except for All 4, which counts tasks. Times measur
 2. [Browser checks](../openui/visual.ts) rendered both widths in local Chromium, isolated from external requests. Checks include visible errors and markup, layout overflow, tables, charts, opened panels and eligible button actions. The [everyday probes](../everyday/probes.ts) also verify rendered values and local selection, toggling and progress behavior. Of 1,320 answers, 94 failed at this stage.
 3. The project assistant assessed the other 1,226 responses using the [blind evidence queue](evidence.ts). Rubric review used the visible text, controls, table and chart evidence, action and panel results, grouped comparisons, targeted checks for missing content and sampled screenshots. Names of frameworks, token counts, timing and ordering were withheld from this review queue. 54 additional attempts failed task review. All 2,452 surviving viewport renderings passed the [narrow text scan](readability.ts). No independent human panel, pixel-by-pixel inspection or backend testing was performed.
 
-Reported fixes include five Display recoveries and 29 json-render repairs involving dangling references. Native fallback without an explicit repair event is excluded. No A2UI ID remapping was needed. In mdocui, all 65 screen attempts failing browser checks also had malformed-tag diagnostics. These measurements reflect the specific integrations and are sensitive to prompt guidance and schema choices. The same tasks previously informed development, so the figures do not measure performance on unseen questions.
+Reported fixes include five Display recoveries and 29 json-render repairs involving dangling references. Native fallback without an explicit repair event is excluded. No A2UI ID remapping was needed. In mdocui, 65 of the 66 screen attempts failing browser checks had malformed-tag diagnostics. The remaining attempt (#227) had an unclosed tag and visible markup. These measurements reflect the specific integrations and are sensitive to prompt guidance and schema choices. The same tasks previously informed development, so the figures do not measure performance on unseen questions.
 
 ### Failure audit for Intelligent UI
 

@@ -1,0 +1,187 @@
+[
+  {
+    "indices": [408],
+    "pass": true,
+    "note": "The due date is on its own line. The invoice shows the USD amount and a pay button."
+  },
+  {
+    "indices": [198, 582, 966, 1020],
+    "pass": true,
+    "note": "Each newsletter explains the weekly email and provides an email field and subscription action."
+  },
+  {
+    "indices": [1043],
+    "pass": true,
+    "note": "The revenue amount and label are separated correctly, with a comparison to the same time yesterday."
+  },
+  {
+    "indices": [239, 677],
+    "pass": true,
+    "note": "Bengaluru conditions and the outlook are readable, with three forecast rows and both daylight times."
+  },
+  {
+    "indices": [1235],
+    "pass": true,
+    "note": "The delivery hub and arrival estimate are visible. The problem dialog includes a details field and reporting action."
+  },
+  {
+    "indices": [485],
+    "pass": true,
+    "note": "Monthly revenue is readable above the six-month chart. The three products, units, conversion and download action are present."
+  },
+  {
+    "indices": [124, 508, 892, 1276],
+    "pass": true,
+    "note": "The goal, calories and seven-day history render with a workout selector, duration input and save action."
+  },
+  {
+    "indices": [298, 352, 736],
+    "pass": true,
+    "note": "Role, team, qualifications and pay appear with name, email and resume URL inputs, an application action and sharing."
+  },
+  {
+    "indices": [316],
+    "pass": true,
+    "note": "Rent and its date are readable. The budget, category breakdown, month controls and expense form are available."
+  },
+  {
+    "indices": [9, 393, 777, 1161],
+    "pass": true,
+    "note": "The inventory has a search input and a reorder action for each row alongside remaining units and thresholds."
+  },
+  {
+    "indices": [567],
+    "pass": true,
+    "note": "The dated roster includes updates, a blocker and the missing count. The update form accepts work and blocker details."
+  },
+  {
+    "indices": [411, 1184],
+    "pass": true,
+    "note": "The event date, venue, countdown, timed agenda, speaker bios and prices accompany name and email registration."
+  },
+  {
+    "indices": [68, 452],
+    "pass": true,
+    "note": "Region selection and threshold editing accompany uptime, CPU and memory history, error rate, five latencies and incident acknowledgments."
+  },
+  {
+    "indices": [626, 680, 1069],
+    "pass": true,
+    "note": "Account and deal details, renewal warning, activity, contacts and follow-ups appear with note and call entry, including opened tabs."
+  },
+  {
+    "indices": [470],
+    "pass": true,
+    "note": "The appointment list, patient counts, no-show rate, free rooms and next patient appear with check-in and date controls."
+  },
+  {
+    "indices": [260, 649],
+    "pass": true,
+    "note": "The editor has draft status, weekly publishing, top article, readership and pending comments. Category, scheduling and new draft controls are present."
+  },
+  {
+    "indices": [109, 493, 877, 1261],
+    "pass": true,
+    "note": "Route search and shipment flagging accompany in-transit details, delays, cost, on-time rate, carrier split, eight weekly volumes and refresh time."
+  },
+  {
+    "indices": [337],
+    "pass": true,
+    "note": "The month selector now offers November, October and September. Cash, burn, runway, expenses, large transactions and download are visible."
+  },
+  {
+    "indices": [127, 511, 895],
+    "pass": true,
+    "note": "The cohort selector and messaging action accompany learner metrics, eight weeks of activity, enrollment ranking and at-risk learners."
+  },
+  {
+    "indices": [355],
+    "pass": true,
+    "note": "The reporting period and admin invitation work alongside subscription metrics, signups, plan mix, ten accounts, risks, payment retries, adoption, NPS and seat use."
+  },
+  {
+    "indices": [145, 534, 918],
+    "pass": true,
+    "note": "The hospital view includes capacity, ER wait, fourteen days of admissions, departments, staffing, patient lists, bookings and supplies. Day selection, incident reporting and transfer requests are available."
+  },
+  {
+    "indices": [762],
+    "pass": true,
+    "note": "The store switcher and reordering accompany target progress, traffic, sellers, stock, shifts, baskets, returns, promotions, register status and the weekly comparison."
+  },
+  {
+    "indices": [168, 552, 936],
+    "pass": true,
+    "note": "Project ownership, dates, budgets, health, milestones, risks, blockers, utilization and sprint trends appear with quarter, staffing, export and archive controls."
+  },
+  {
+    "indices": [396],
+    "pass": true,
+    "note": "Balances, transactions, spending, bills, vacation progress and credit score appear with transfer, dispute, freeze, statement and individual alert switches."
+  },
+  {
+    "indices": [186, 570, 959, 1013],
+    "pass": true,
+    "note": "The grid shows load and capacity, generation mix, plants, outages, forecast, price, maintenance, alerts and emissions. Region and curtailment controls render."
+  },
+  {
+    "indices": [30, 803],
+    "pass": true,
+    "note": "Hub selection and passenger rebooking accompany punctuality, flight details, delays, gates, crews, weather, load, connections, cancellations and turnaround."
+  },
+  {
+    "indices": [593, 977],
+    "pass": true,
+    "note": "A dashboard platform selector is separate from scheduling. Followers, growth, engagement, reach, audience, schedule, best hour, comments, earnings and collaborations are visible."
+  },
+  {
+    "indices": [1031],
+    "pass": false,
+    "note": "The platform checkboxes choose where to publish. The follow-ups narrow analytics only. Requirement 11 asks for a way to filter the whole studio, including the schedule and inbox."
+  },
+  {
+    "indices": [437],
+    "pass": true,
+    "note": "The restored quarter and region selectors and export button accompany the financial, operating, risk, initiative and board data. Snapshot labels and values sometimes occupy successive rows."
+  },
+  {
+    "indices": [227, 611],
+    "pass": true,
+    "note": "City conditions, utilities, deployment, incidents, reports, service backlog, events and planned work render with district focus, crew dispatch and an alert message field."
+  },
+  {
+    "indices": [71, 455, 844],
+    "pass": true,
+    "note": "Player and revenue metrics, session history, items, regions, crashes, events, queues, inflation and two experiments render with region focus, patch drafting and hotfix controls."
+  },
+  {
+    "indices": [245, 634, 688, 1072],
+    "pass": true,
+    "note": "Portfolio, positions, risk, exposure, movers, watchlist, orders, news, releases and performance are present. Timeframe, rebalancing and ticker, side and quantity controls are available."
+  },
+  {
+    "indices": [478],
+    "pass": false,
+    "note": "The course tab submits a proposal for approval. Requirement 15 asks for an administrator action to approve a new course. This corrects a prior review decision."
+  },
+  {
+    "indices": [862],
+    "pass": true,
+    "note": "The dashboard includes program, faculty, enrollment, financial and campus metrics, plus an at-risk student comparison with last semester. It supports department filtering, explicit course approval and group messaging."
+  },
+  {
+    "indices": [268, 706, 1090],
+    "pass": true,
+    "note": "Line and shift metrics, equipment, quality, materials, deliveries, safety, energy, alerts and work orders render with line focus, machine and date scheduling and shift export."
+  },
+  {
+    "indices": [112, 496, 880, 1269],
+    "pass": true,
+    "note": "Live viewers, title hours, viewing trends, subscriptions, genre, playback, delivery, releases, licenses, discovery, revenue, devices and flags are visible with region and home promotion controls."
+  },
+  {
+    "indices": [340, 729, 1113],
+    "pass": true,
+    "note": "Incident severity, resources, shelters, routes, weather, casualties, aid, volunteers, communications, roads, hospitals and assignments render with zone focus, resource type and quantity, broadcast and report forms."
+  }
+]

@@ -11,10 +11,18 @@ const id = process.argv[2];
 assert.match(id, /^[0-9TZ-]+$/);
 const root = process.env.IUI_REPLAY_ROOT ?? "output/bench-v1";
 const dir = join(root, id);
-const views = blind(dir, id);
+const mdocuiOnly = process.argv.includes("--mdocui-only");
+const manifest = JSON.parse(
+  fs.readFileSync(join(dir, "manifest.json"), "utf8"),
+);
+const query =
+  mdocuiOnly || manifest.mdocuiRenderer === "0.13.0" ? "&mdocui=void" : "";
+const views = blind(dir, id, mdocuiOnly);
 const quorum = new Set(views.map((x) => x.key));
 const tasks = trials(dir)
-  .filter((r) => quorum.has(keyOf(id, r)))
+  .filter(
+    (r) => (!mdocuiOnly || r.format === "mdocui") && quorum.has(keyOf(id, r)),
+  )
   .flatMap((r) => [1100, 390].map((w) => ({ r, w })));
 const server = express()
   .use(express.static(join(root, "web")))
@@ -38,7 +46,9 @@ try {
           ? r.continue()
           : r.abort(),
       );
-      await p.goto(base + "/benchmarks/openui/browser.html?benchmark=1");
+      await p.goto(
+        base + "/benchmarks/openui/browser.html?benchmark=1" + query,
+      );
       await p.evaluate(() => window.bench.ready);
       while (i < tasks.length) {
         const { r, w } = tasks[i++];

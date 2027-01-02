@@ -1,3 +1,4 @@
+import mdocReviews from "../benchmarks/v1/mdocui-review.json";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -117,5 +118,39 @@ test("archived v1 has 1320 distinct attempts, untouched generation records and i
   assert.equal(
     sha("benchmarks/v1/policy.md"),
     saved.freeze["benchmarks/v1/policy.md"],
+  );
+});
+
+test("mdocUI replay keeps release inputs and requires an explicit decision for each recovered screen", () => {
+  const { files, report } = unpack("release");
+  const plan = manifest();
+  const frozen = JSON.parse(files["manifest.json"]);
+  assert.equal(plan.mdocuiRenderer, "0.13.0");
+  assert.equal(frozen.mdocuiRenderer, undefined);
+  assert.equal(plan.systems.mdocui, frozen.systems.mdocui);
+  const decisions = new Map<number, boolean>();
+  for (const { indices, pass, note } of mdocReviews) {
+    assert.ok(note.trim());
+    for (const i of indices) {
+      assert.equal(report.rows[i].format, "mdocui");
+      assert.equal(report.rows[i].track, "ui");
+      assert.ok(!decisions.has(i));
+      decisions.set(i, pass);
+    }
+  }
+  assert.equal(decisions.size, 81);
+  const rows = report.rows
+    .filter((r) => r.format === "mdocui")
+    .map((r) => {
+      if (!r.browser) assert.ok(decisions.has(r.index));
+      return { ...r, browser: true, pass: decisions.get(r.index) ?? r.pass };
+    });
+  const { summary } = aggregate(rows, ["mdocui"]);
+  assert.deepEqual(
+    summary.map((s) => [s.track, s.n, s.pass, s.stable]),
+    [
+      ["ui", 184, 182, 44],
+      ["everyday", 80, 80, 20],
+    ],
   );
 });

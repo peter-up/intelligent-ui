@@ -115,7 +115,9 @@ export async function check() {
             ? r.continue()
             : r.abort(),
         );
-        await page.goto(origin + "/benchmarks/openui/browser.html?benchmark=1");
+        await page.goto(
+          origin + "/benchmarks/openui/browser.html?benchmark=1&mdocui=void",
+        );
         await page.evaluate(() => window.bench.ready);
         const cases = allFormats.flatMap((format) =>
           scripts.flatMap(({ name, s }) =>

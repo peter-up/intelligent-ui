@@ -4,6 +4,10 @@
 
 [264 fresh GPT-6 Luna answers](benchmarks/v1/default.md) cover 46 screen tasks and 20 everyday tasks, four attempts each. After installing dependencies and Chromium as shown below, run `npm run benchmark:default` to reproduce the grades and screenshots without a key. Open `output/replay-v1/2026-12-21T08-35-19-356Z/rendered/index.html`. The [archive](benchmarks/archive/display-default.json.gz) includes prompts, replies, timing, token usage and review decisions.
 
+## mdocUI 0.13.0 replay
+
+After the setup below, run `npm run benchmark:mdocui` to render the same 264 mdocUI replies with 0.9.2, 0.13.0 alone and 0.13.0 with `voidTags`. The [results and review](benchmarks/v1/mdocui.md) include the report path. This command makes no model requests and leaves the frozen replay intact.
+
 ## Benchmark v1.0
 
 Run from the root with Node 24. The release candidate is the default dataset. The default path does not call the model. Both tracks share the same frozen inputs as the live run. Use the [full method and review procedure](benchmarks/v1/README.md) for prompt sources, dependencies and a new paid experiment.
