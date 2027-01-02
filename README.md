@@ -138,6 +138,8 @@ The tables below preserve the original five-framework run. The latest batch test
 
 **Release candidate results** come from 1,320 fresh GPT-6 Luna responses. All calls completed and returned usage. Each framework received the same English questions, four attempts per task. We froze all five prompts, the updated renderer, 70 components and the original sampling plan. Each integration uses its own protocol and React rendering path with shared shadcn/ui views. Each renderer received only the output. We checked every answer at 1,100 and 390 px.
 
+**[mdocUI 0.13.0 replay](benchmarks/v1/mdocui.md)** · On the same replies, browser checks rose from 118/184 to 184/184. With `voidTags` and task review, screen passes rose from 112/184 to **182/184 (98.91%)** and everyday passes stayed at **80/80**. The tables retain the frozen 0.9.2 results.
+
 ### Screen tasks · 46 Generative UI Bench briefs, 920 requests
 
 | Framework | Task pass | All 4 | System | Input | Output | Total | Tokens / pass | Mean | P95 |
@@ -146,7 +148,7 @@ The tables below preserve the original five-framework run. The latest batch test
 | OpenUI Lang | 168/184 (91.30%) | 36/46 | 3,380 | 3,485 | 922 | 4,407 | 4,827 | 6.36 s | 14.27 s |
 | A2UI | 160/184 (86.96%) | 32/46 | 3,228 | 3,333 | 1,124 | 4,457 | 5,125 | 7.68 s | 17.15 s |
 | json-render | 158/184 (85.87%) | 26/46 | 8,212 | 8,317 | 2,878 | 11,195 | 13,038 | 15.12 s | 33.05 s |
-| mdocui | 112/184 (60.87%) | 17/46 | 4,390 | 4,495 | 1,037 | 5,532 | 9,088 | 6.92 s | 15.31 s |
+| mdocui 0.9.2 | 112/184 (60.87%) | 17/46 | 4,390 | 4,495 | 1,037 | 5,532 | 9,088 | 6.92 s | 15.31 s |
 
 Intelligent UI passed 178 attempts and all four tries on 42 tasks. It used 54.6% fewer total tokens per request than OpenUI Lang on this run.
 
@@ -158,7 +160,7 @@ Intelligent UI passed 178 attempts and all four tries on 42 tasks. It used 54.6%
 | OpenUI Lang | 80/80 (100.00%) | 20/20 | 3,380 | 3,421 | 106 | 3,527 | 3,527 | 1.46 s | 1.97 s |
 | A2UI | 80/80 (100.00%) | 20/20 | 3,228 | 3,269 | 209 | 3,478 | 3,478 | 2.01 s | 2.81 s |
 | json-render | 79/80 (98.75%) | 19/20 | 8,212 | 8,253 | 316 | 8,569 | 8,677 | 2.42 s | 3.59 s |
-| mdocui | 80/80 (100.00%) | 20/20 | 4,390 | 4,431 | 64 | 4,495 | 4,495 | 1.16 s | 1.45 s |
+| mdocui 0.9.2 | 80/80 (100.00%) | 20/20 | 4,390 | 4,431 | 64 | 4,495 | 4,495 | 1.16 s | 1.45 s |
 
 OpenUI Lang, A2UI and mdocui each passed 80/80. Intelligent UI passed all 60 static answers, averaging 46.75 output tokens. It passed 17/20 requests for widgets. Two bar charts omitted the brackets around their value arrays. One checklist rendered as disabled Markdown checkboxes.
 

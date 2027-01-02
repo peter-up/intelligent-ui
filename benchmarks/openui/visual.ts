@@ -47,6 +47,18 @@ const base = join(process.env.IUI_REPLAY_ROOT ?? "output/openui", run);
 const out = join(base, "rendered");
 const pageRoot = join(process.env.IUI_REPLAY_ROOT ?? "output/openui", "web");
 const preview = process.argv.includes("--preview");
+const manifest = JSON.parse(readFileSync(join(base, "manifest.json"), "utf8"));
+const mdocui =
+  process.argv
+    .find((a) => a.startsWith("--mdocui="))
+    ?.slice("--mdocui=".length) ??
+  (manifest.mdocuiRenderer === "0.13.0" ? "void" : undefined);
+if (mdocui !== undefined) {
+  assert.ok(
+    process.argv.includes("--v1") &&
+      (mdocui === "version" || mdocui === "void"),
+  );
+}
 const pagePath =
   "/benchmarks/openui/browser.html" +
   (process.argv.includes("--v1")
@@ -59,7 +71,8 @@ const pagePath =
         ? "?snapshot=v3"
         : process.argv.includes("--archived-v2")
           ? "?snapshot=v2"
-          : "");
+          : "") +
+  (mdocui ? "&mdocui=" + encodeURIComponent(mdocui) : "");
 const bundle = process.argv.includes("--skip-build");
 const selected = process.argv
   .find((a) => a.startsWith("--only="))
@@ -87,7 +100,6 @@ const rows: Raw[] = readFileSync(join(base, "outputs.jsonl"), "utf8")
   .split("\n")
   .map((s) => JSON.parse(s))
   .sort((a, b) => a.index - b.index);
-const manifest = JSON.parse(readFileSync(join(base, "manifest.json"), "utf8"));
 const displayOnly = ["display-types", "display-default"].includes(
   manifest.experiment,
 );

@@ -81,17 +81,22 @@ export function unpack(edition: Edition = "original") {
   }
   return data;
 }
-function page(
+export function page(
   dir: string,
   report: Report,
   out: string,
   images: boolean,
   comparison = false,
-  edition?: Edition,
+  edition?: Edition | "mdocui",
   linked = false,
 ) {
   const m = JSON.parse(read(join(dir, "manifest.json")));
   const answers = trials(dir);
+  if (edition === "mdocui") {
+    m.systems = { mdocui: m.systems.mdocui };
+    m.systemTokens = { mdocui: m.systemTokens.mdocui };
+    m.mdocuiRenderer = "0.13.0 + voidTags";
+  }
   const content = {
     ...report,
     manifest: m,

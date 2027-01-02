@@ -99,6 +99,7 @@
     "benchmark:ui": "tsx benchmarks/v1/cli.ts replay ui",
     "benchmark:everyday": "tsx benchmarks/v1/cli.ts replay everyday",
     "benchmark:v1:original": "tsx benchmarks/v1/cli.ts original",
+    "benchmark:mdocui": "tsx benchmarks/v1/mdocui.ts",
     "benchmark:v1:fixed": "tsx benchmarks/v1/renderer.ts",
     "benchmark:replay": "tsx benchmarks/v1/cli.ts replay",
     "benchmark": "npm run benchmark:check && npm run benchmark:replay && npm run benchmark:build && npm run test:benchmark"

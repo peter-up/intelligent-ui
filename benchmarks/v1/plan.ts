@@ -130,8 +130,12 @@ export function manifest(typed = false) {
     assert.doesNotMatch(systems.display, /:(array|unknown)\b/);
   }
   const lock = JSON.parse(readFileSync("package-lock.json", "utf8")).packages;
+  // The Display-only study retains its frozen dependency list.
+  const dependencies = Object.keys(pkg.dependencies).filter(
+    (k) => !typed || !["mdocui-core-013", "mdocui-react-013"].includes(k),
+  );
   const versions = Object.fromEntries(
-    Object.keys(pkg.dependencies).map((k) => {
+    dependencies.map((k) => {
       return [
         k,
         lock["benchmarks/node_modules/" + k]?.version ??
@@ -143,6 +147,7 @@ export function manifest(typed = false) {
   return {
     experiment: typed ? "display-types" : "benchmark-v1",
     version: "1.0",
+    ...(!typed && { mdocuiRenderer: "0.13.0" }),
     model: "gpt-6-luna",
     temperature: 0.7,
     reasoning_effort: "none",

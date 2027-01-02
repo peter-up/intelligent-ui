@@ -16,7 +16,9 @@ import {
   type ComponentRegistry,
 } from "@json-render/react";
 import { StreamingParser, type ASTNode } from "@mdocui/core";
-import { Renderer as MdocRenderer, type MdocComponent } from "@mdocui/react";
+import { Renderer as Renderer092, type MdocComponent } from "@mdocui/react";
+import { StreamingParser as Parser013 } from "mdocui-core-013";
+import { Renderer as Renderer013 } from "mdocui-react-013";
 import { z } from "zod";
 import {
   Display,
@@ -151,8 +153,22 @@ const mdComponents: MdocComponent[] = standardContracts.map((entry) => {
       view(name, props, children, props.benchParts as VNode[]),
   };
 });
+// Archived runs keep the original parser, renderer and options.
+const replay = new URLSearchParams(location.search).get("mdocui");
+const updated = replay === "version" || replay === "void";
+const MdocRenderer = updated ? Renderer013 : Renderer092;
+const voidTags = new Set(
+  mdComponents
+    .filter((c) => c.definition.children === "none")
+    .map((c) => c.definition.name),
+);
 function mdoc(text: string) {
-  const parser = new StreamingParser({ knownTags: names });
+  const parser = updated
+    ? new Parser013({
+        knownTags: names,
+        ...(replay === "void" ? { voidTags } : {}),
+      })
+    : new StreamingParser({ knownTags: names });
   parser.write(text);
   parser.flush();
   const nodes = parser.getNodes();
